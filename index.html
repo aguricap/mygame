@@ -1075,6 +1075,58 @@ body.modal-open{overflow:hidden}
 .ddt-go-wrap[hidden]{display:none}
 .ddt-go[hidden]{display:none}
 
+/* ---------- Tournament spectator effects ---------- */
+.ddt-arena-bg{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.ddt-arena-bg span{position:absolute;top:-25%;width:24vmin;height:120vmax;background:linear-gradient(180deg,rgba(243,212,138,.16),rgba(243,212,138,.04) 42%,transparent 74%);filter:blur(12px);opacity:.3;animation:ddtBeam 7.5s ease-in-out infinite}
+.ddt-arena-bg span:nth-child(1){left:7%;transform:rotate(18deg)}
+.ddt-arena-bg span:nth-child(2){left:43%;transform:rotate(-4deg);animation-delay:-2.6s}
+.ddt-arena-bg span:nth-child(3){right:7%;transform:rotate(-18deg);animation-delay:-4.8s}
+@keyframes ddtBeam{0%,100%{opacity:.18}50%{opacity:.72}}
+.ddt-arena-bg i{position:absolute;width:4px;height:4px;border-radius:50%;background:#f3d48a;box-shadow:0 0 12px 3px rgba(243,212,138,.6);opacity:0;animation:ddtSpark 4.6s ease-in-out infinite}
+.ddt-arena-bg i:nth-of-type(1){left:14%;top:31%;animation-delay:-.7s}
+.ddt-arena-bg i:nth-of-type(2){left:83%;top:26%;animation-delay:-2.1s}
+.ddt-arena-bg i:nth-of-type(3){left:64%;top:54%;animation-delay:-3.2s}
+.ddt-arena-bg i:nth-of-type(4){left:27%;top:62%;animation-delay:-1.4s}
+@keyframes ddtSpark{0%,100%{opacity:0;transform:translateY(8px) scale(.6)}50%{opacity:.85;transform:translateY(-10px) scale(1)}}
+.ddt-live{position:absolute;left:50%;bottom:72px;transform:translateX(-50%) translateY(8px);width:min(640px,calc(100% - 28px));z-index:7;pointer-events:none;border-radius:14px;border:1px solid rgba(239,216,156,.42);background:linear-gradient(180deg,rgba(20,32,50,.97),rgba(8,14,24,.97));box-shadow:0 16px 44px rgba(0,0,0,.58), 0 0 28px rgba(201,164,93,.14);padding:8px 12px 9px;opacity:0;transition:opacity .2s ease, transform .2s ease}
+.ddt-live[hidden]{display:none}
+.ddt-live.in{opacity:1;transform:translateX(-50%) translateY(0)}
+.ddt-live.out{opacity:0;transform:translateX(-50%) translateY(6px)}
+.ddt-live.has-me{border-color:rgba(239,216,156,.82);box-shadow:0 18px 50px rgba(0,0,0,.62), 0 0 36px rgba(243,212,138,.26)}
+.ddt-live.is-win{background:linear-gradient(180deg,rgba(55,44,23,.98),rgba(12,18,26,.98))}
+.ddt-live.is-lose{background:linear-gradient(180deg,rgba(55,27,29,.98),rgba(12,16,24,.98));border-color:rgba(207,114,99,.65)}
+.ddt-live-top{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.ddt-live-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;background:rgba(201,164,93,.18);border:1px solid rgba(239,216,156,.25);font-size:9px;letter-spacing:.08em}
+.ddt-live-round{margin-left:auto;color:var(--muted);font-weight:400;letter-spacing:.06em}
+.ddt-live-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:3px 0 2px}
+.ddt-live-team{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 8px;border-radius:8px}
+.ddt-live-team:first-child{justify-content:flex-end;text-align:right}
+.ddt-live-team.win{background:linear-gradient(90deg,rgba(201,164,93,.22),rgba(201,164,93,.05));color:#fff3d4}
+.ddt-live-name{font-family:var(--serif);font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ddt-live-pt{flex:0 0 auto;font-family:var(--serif);font-size:24px;line-height:1;color:var(--gold2);min-width:1.4em;text-align:center}
+.ddt-live-team.win .ddt-live-pt{color:#fff6dd;text-shadow:0 0 12px rgba(243,212,138,.65);animation:ddLivePt .38s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ddLivePt{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.ddt-live-vs{font-family:var(--serif);font-size:11px;color:var(--muted);letter-spacing:.1em}
+.ddt-live-crowd{display:flex;align-items:center;gap:5px;justify-content:center;font-size:11px;color:var(--ink2);text-align:center;min-height:16px}
+.ddt-live-res{color:var(--gold);margin-left:4px;letter-spacing:.05em}
+.ddt-flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%, var(--fl,#f3d48a), transparent 68%)}
+.ddt-flash.on{animation:ddtFlash .55s ease-out both}
+@keyframes ddtFlash{0%{opacity:0}18%{opacity:var(--fa,.16)}100%{opacity:0}}
+.ddt-shake .ddt-inner{animation:ddtShake .42s ease both}
+@keyframes ddtShake{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+@media (max-width:600px){
+  .ddt-live{bottom:56px;width:calc(100% - 16px);padding:6px 8px 7px;border-radius:12px}
+  .ddt-live-board{gap:4px}
+  .ddt-live-team{gap:5px;padding:3px 5px}
+  .ddt-live-name{font-size:12px}
+  .ddt-live-pt{font-size:20px;min-width:1.2em}
+  .ddt-live-crowd{font-size:10px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ddt-arena-bg span,.ddt-arena-bg i{animation:none}
+  .ddt-shake .ddt-inner{animation:none}
+}
+
 /* victory celebration */
 .ddt-celebrate{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 420px at 50% 42%, rgba(239,216,156,.22), rgba(5,8,14,.88) 62%, rgba(4,6,11,.96));overflow:hidden}
 .ddt-celebrate[hidden]{display:none}
@@ -1087,7 +1139,7 @@ body.modal-open{overflow:hidden}
 .ddt-cel-trophy svg{width:clamp(72px,13vw,108px);height:clamp(72px,13vw,108px)}
 @keyframes ddTrophyIn{0%{transform:scale(.2) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 @keyframes ddTrophyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.ddt-cel-eyebrow{font-size:12px;letter-spacing:.2em;color:var(--gold);animation:ddFadeUp .6s ease .35s both}
+.ddt-cel-eyebrow{font-size:12px;letter-spacing:.2em;color:var(--gold);text-shadow:0 1px 6px rgba(0,0,0,.85);animation:ddFadeUp .6s ease .35s both}
 .ddt-cel-title{font-family:var(--serif);font-size:clamp(44px,9vw,84px);line-height:1.05;color:#fff6dd;letter-spacing:.1em;text-shadow:0 0 30px rgba(243,212,138,.6), 0 6px 20px rgba(0,0,0,.6);margin:0;animation:ddTrophyIn .7s cubic-bezier(.2,1.4,.4,1) .15s both}
 .ddt-cel-guild{font-family:var(--serif);font-size:clamp(20px,3.4vw,32px);color:#f8edd2;animation:ddFadeUp .6s ease .5s both}
 .ddt-cel-sub{font-size:clamp(13px,1.8vw,16px);color:var(--gold2);animation:ddFadeUp .6s ease .62s both}
@@ -1129,6 +1181,70 @@ body.modal-open{overflow:hidden}
 .ddt-br{display:none}
 @media (max-width:600px){ .ddt-br{display:inline} .ddt-title b{font-size:13px} }
 
+
+/* ---------- Champion ceremony: golden dragon & cheering members ---------- */
+.ddt-cel-rays{z-index:0}
+.ddt-cel-glow{z-index:1}
+.ddt-cel-dragon{position:absolute;left:50%;top:32%;width:min(90vw,820px);transform:translate(-50%,-50%);z-index:2;pointer-events:none;opacity:.96;filter:drop-shadow(0 0 36px rgba(243,212,138,.42)) drop-shadow(0 16px 30px rgba(0,0,0,.42));animation:ddDragonIn 1.05s cubic-bezier(.2,1.1,.3,1) both, ddDragonFloat 4.6s ease-in-out 1.1s infinite}
+.ddt-cel-dragon svg{display:block;width:100%;height:auto}
+@keyframes ddDragonIn{0%{opacity:0;transform:translate(-50%,-45%) scale(.7) rotate(-4deg)}100%{opacity:.96;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes ddDragonFloat{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-52%) scale(1.025)}}
+.ddt-dragon-wing{transform-origin:200px 160px;animation:ddWingBreath 3.2s ease-in-out infinite}
+.ddt-dragon-wing.dd-dw-r{animation-delay:-.8s}
+@keyframes ddWingBreath{0%,100%{opacity:.94}50%{opacity:1}}
+.ddt-cel-sparks{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.ddt-cel-sparks i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3cf;box-shadow:0 0 14px 4px rgba(243,212,138,.75);animation:ddCelSpark 3.8s ease-in-out infinite}
+.ddt-cel-sparks i:nth-child(1){left:16%;top:34%;animation-delay:-.4s}
+.ddt-cel-sparks i:nth-child(2){left:78%;top:28%;animation-delay:-1.5s}
+.ddt-cel-sparks i:nth-child(3){left:88%;top:58%;animation-delay:-2.6s}
+.ddt-cel-sparks i:nth-child(4){left:24%;top:64%;animation-delay:-3.1s}
+.ddt-cel-sparks i:nth-child(5){left:62%;top:18%;animation-delay:-2.1s}
+.ddt-cel-sparks i:nth-child(6){left:40%;top:76%;animation-delay:-1s}
+@keyframes ddCelSpark{0%,100%{opacity:0;transform:translateY(10px) scale(.5)}45%{opacity:.95;transform:translateY(-12px) scale(1.15)}}
+.ddt-cel-inner{z-index:4;max-width:min(96%,1000px);gap:4px;padding:6px 0}
+.ddt-cel-headline{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 26px 7px;border-radius:18px;background:radial-gradient(ellipse at center, rgba(5,9,16,.78) 0%, rgba(5,9,16,.42) 55%, rgba(5,9,16,0) 78%)}
+.ddt-cel-title{text-shadow:0 3px 0 rgba(58,31,6,.78), 0 0 26px rgba(255,225,150,.65), 0 8px 22px rgba(0,0,0,.78)}
+.ddt-cel-inner.is-other .ddt-cel-title{font-size:clamp(30px,5.2vw,58px);letter-spacing:.05em}
+.ddt-cel-guild{display:flex;align-items:center;gap:10px;justify-content:center;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.ddt-cel-crest{display:inline-flex;line-height:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:ddCrestIn .6s cubic-bezier(.2,1.4,.4,1) .45s both}
+.ddt-cel-crest svg{display:block;width:clamp(28px,3.8vw,40px);height:auto}
+@keyframes ddCrestIn{0%{opacity:0;transform:scale(.5) rotate(-12deg)}100%{opacity:1;transform:none}}
+.ddt-cel-sub{text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.ddt-cel-members{display:flex;align-items:flex-end;justify-content:center;gap:clamp(5px,1.5vw,16px);margin-top:18px;max-width:100%;position:relative;z-index:3}
+.ddt-cel-member{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(72px,9.5vw,98px);padding:7px 5px 6px;border-radius:14px;border:1px solid rgba(243,212,138,.55);background:linear-gradient(180deg,rgba(44,34,19,.92),rgba(12,16,26,.96));box-shadow:0 10px 24px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,244,208,.2);animation:ddMemberPop .55s cubic-bezier(.2,1.4,.4,1) both, ddMemberCheer 1.5s ease-in-out infinite;animation-delay:calc(.24s + var(--i)*.1s), calc(.92s + var(--i)*.17s)}
+.ddt-cel-portrait{width:clamp(50px,7vw,72px);height:clamp(50px,7vw,72px);border-radius:12px;overflow:hidden;border:2px solid rgba(243,212,138,.7);box-shadow:0 0 16px rgba(243,212,138,.24);background:#0d1522}
+.ddt-cel-portrait svg{display:block;width:100%;height:100%}
+.ddt-cel-mname{font-family:var(--serif);font-size:clamp(10px,1.05vw,12px);font-weight:700;color:#fff3d4;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ddt-cel-mcls{font-size:9px;letter-spacing:.07em;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddt-cel-cheer{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(10px,1.05vw,12px);font-weight:700;color:#2a1b05;background:linear-gradient(180deg,#fff3cf,#e8c577);padding:2px 8px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.38);animation:ddCheerBubble 2.1s ease-in-out infinite;animation-delay:calc(.55s + var(--i)*.18s)}
+.ddt-cel-cheer::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:#e8c577;transform:translateX(-50%) rotate(45deg)}
+.ddt-cel-member:nth-child(even) .ddt-cel-cheer{top:-20px;left:46%;transform:translateX(-50%) rotate(2deg)}
+.ddt-cel-member:nth-child(odd) .ddt-cel-cheer{transform:translateX(-50%) rotate(-2deg)}
+@keyframes ddMemberPop{0%{opacity:0;transform:translateY(26px) scale(.72) rotate(-5deg)}68%{opacity:1;transform:translateY(-5px) scale(1.05) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes ddMemberCheer{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-8px) rotate(-2deg)}48%{transform:translateY(0) rotate(0)}72%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes ddCheerBubble{0%,100%{margin-top:0;opacity:.92}50%{margin-top:-3px;opacity:1}}
+.ddt-cel-prize{padding:5px 13px;border-radius:999px;border:1px solid rgba(243,212,138,.28);background:rgba(6,10,17,.68);box-shadow:0 4px 14px rgba(0,0,0,.3);margin-top:4px}
+.ddt-cel-inner .btn{margin-top:12px}
+.ddt-celebrate[hidden]{display:none}
+@media (max-width:600px){
+  .ddt-celebrate{padding:10px}
+  .ddt-cel-dragon{top:30%;width:min(126vw,480px)}
+  .ddt-cel-headline{padding:2px 10px 5px}
+  .ddt-cel-inner.is-other .ddt-cel-title{font-size:clamp(26px,7vw,40px)}
+  .ddt-cel-guild{font-size:clamp(17px,4.8vw,24px);gap:6px}
+  .ddt-cel-members{gap:4px;margin-top:17px}
+  .ddt-cel-member{width:clamp(48px,14vw,72px);padding:5px 3px 4px;border-radius:11px;gap:3px}
+  .ddt-cel-portrait{width:clamp(42px,12.5vw,62px);height:clamp(42px,12.5vw,62px);border-radius:9px;border-width:1.5px}
+  .ddt-cel-mname{font-size:9px}
+  .ddt-cel-mcls{font-size:8px}
+  .ddt-cel-cheer{top:-19px;font-size:9px;padding:1px 6px}
+  .ddt-cel-member:nth-child(even) .ddt-cel-cheer{top:-17px}
+  .ddt-cel-prize{font-size:11px;padding:4px 10px}
+  .ddt-cel-inner .btn{margin-top:9px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ddt-cel-dragon,.ddt-cel-member,.ddt-cel-cheer,.ddt-cel-sparks i,.ddt-dragon-wing{animation:none}
+}
 
 /* ---------- City quests ---------- */
 .quest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1388,9 +1504,9 @@ const CITY_QUEST_POOL = [
   { id: "pilgrim_escort", cat: "escort", title: "巡礼者の同行", desc: "隣町の神殿まで向かう神官や巡礼者の安全な移動のサポート。" }
 ];
 const FACILITIES = [
-  { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。", levels: [{ cost: 0, upkeep: 4, effect: "訓練・遠征の経験値 +0%" }, { cost: 260, upkeep: 7, effect: "訓練・遠征の経験値 +15%" }, { cost: 400, upkeep: 9, effect: "訓練・遠征の経験値 +22%" }, { cost: 540, upkeep: 10, effect: "訓練・遠征の経験値 +28%" }, { cost: 720, upkeep: 11, effect: "訓練・遠征の経験値 +35%" }] },
+  { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。", levels: [{ cost: 0, upkeep: 5, effect: "訓練・遠征の経験値 +0%" }, { cost: 260, upkeep: 10, effect: "訓練・遠征の経験値 +15%" }, { cost: 400, upkeep: 15, effect: "訓練・遠征の経験値 +22%" }, { cost: 540, upkeep: 20, effect: "訓練・遠征の経験値 +28%" }, { cost: 720, upkeep: 25, effect: "訓練・遠征の経験値 +35%" }] },
   { id: "infirmary", name: "療養所", icon: "heart", desc: "傷ついた冒険者を癒やす設備。治療費が下がり、拡張ごとに生還率が+5%ずつ上がる。拡張すると遠征に持ち込める回復薬の数も増える。", levels: [{ cost: 0, upkeep: 4, effect: "生還率 +0%／治療費 -0G／携行薬 3個" }, { cost: 280, upkeep: 8, effect: "生還率 +5%／治療費 -10G／携行薬 4個" }, { cost: 420, upkeep: 9, effect: "生還率 +10%／治療費 -13G／携行薬 5個" }, { cost: 560, upkeep: 11, effect: "生還率 +15%／治療費 -17G／携行薬 6個" }, { cost: 740, upkeep: 12, effect: "生還率 +20%／治療費 -20G・療養が早まる／携行薬 8個" }] },
-  { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。酒場に並ぶ人材の質と数が上がる。", levels: [{ cost: 0, upkeep: 3, effect: "酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 6, effect: "酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 8, effect: "酒場枠 6人／血脈出現 +10%" }, { cost: 530, upkeep: 9, effect: "酒場枠 7人／血脈出現 +12%" }, { cost: 680, upkeep: 10, effect: "酒場枠 7人／血脈出現 +14%" }] },
+  { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。拡張すると売上が5Gずつ上がり、酒場に並ぶ人材の質と数も上がる。Lv.5になると特別な常連客が訪れることがある。", levels: [{ cost: 0, upkeep: 3, effect: "売上 +10G/週／酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 6, effect: "売上 +15G/週／酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 8, effect: "売上 +20G/週／酒場枠 6人／血脈出現 +10%" }, { cost: 530, upkeep: 9, effect: "売上 +25G/週／酒場枠 7人／血脈出現 +12%" }, { cost: 680, upkeep: 10, effect: "売上 +30G/週／酒場枠 7人／血脈出現 +14%／特別な常連客" }] },
   { id: "questdesk", name: "クエスト受付所", icon: "scroll", desc: "街の民から寄せられるおつかい・採集・討伐・雑用・護衛の依頼を受け付ける窓口。拡張すると街のクエストの掲載枠と受付所の売上が増えるが維持費も上がる。売上はギルドの評判が高いほど伸びる（評判100で2倍）。街の依頼は毎週1〜2件追加され、期間は1〜3週間。控えの冒険者がこなすと期間に応じた報酬（1週間100〜150G、2週間180〜220G、3週間270〜310G）を得られる。", levels: QUEST_DESK_REV.map((rev, i) => ({ cost: QUEST_DESK_COST[i], upkeep: QUEST_DESK_UPKEEP[i], effect: `街のクエスト枠 ${QUEST_DESK_SLOTS[i]}件／売上 ${rev}G（評判で最大2倍）` })) },
   { id: "chapel", name: "ギルド礼拝堂", icon: "spark", desc: "英雄たちの武勇を称える聖所。遠征成功時の評判が上がり、信者たちからのお布施が毎週の収入になる。", levels: [{ cost: 0, upkeep: 3, effect: "遠征成功時の評判 +1／お布施 +15G/週" }, { cost: 240, upkeep: 6, effect: "遠征成功時の評判 +2／お布施 +32G/週" }, { cost: 380, upkeep: 7, effect: "遠征成功時の評判 +2・引退勧告がやや和らぐ／お布施 +54G/週" }, { cost: 500, upkeep: 8, effect: "遠征成功時の評判 +3・引退勧告がやや和らぐ／お布施 +80G/週" }, { cost: 640, upkeep: 9, effect: "遠征成功時の評判 +3・引退勧告が和らぐ／お布施 +110G/週" }] },
   { id: "guildhall", name: "ギルド本館", icon: "shield", desc: "ギルドの心臓部。拡張すると団員枠が増えるが、毎週の維持費もかさむ。Lv.2で修練場が併設され、拡張に応じて師範を雇えるようになる（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。", levels: [{ cost: 0, upkeep: 5, effect: "団員枠 6人／維持費 5G/週" }, { cost: 340, upkeep: 10, effect: "団員枠 8人／維持費 10G/週／修練場を併設（師範1人）" }, { cost: 560, upkeep: 15, effect: "団員枠 9人／維持費 15G/週／師範2人" }, { cost: 820, upkeep: 21, effect: "団員枠 10人／維持費 21G/週／師範3人" }, { cost: 1100, upkeep: 28, effect: "団員枠 11人／維持費 28G/週" }, { cost: 1400, upkeep: 36, effect: "団員枠 12人／維持費 36G/週／師範3人" }] }
@@ -1409,6 +1525,15 @@ const TAVERN_LEGACY_CHANCE = [0.04, 0.08, 0.11, 0.125, 0.14];
 /* 冒険者酒場「顔ぶれを変える」の週内料金。4回目以降は1000G、週が変わると30Gに戻る。 */
 const MARKET_REFRESH_COSTS = [30, 100, 500, 1000];
 const TAVERN_POT_BONUS = [0, 0.035, 0.05, 0.06, 0.07];
+/* 酒場《銀の杯》Lv.1〜5の毎週の売上（Lv.1の10Gから5Gずつ増える） */
+const TAVERN_REVENUE = [10, 15, 20, 25, 30];
+/* 酒場Lv.5の特別な常連客：週次精算時に一定確率で訪れ、恵みをもたらす */
+const TAVERN_REGULARS = [
+  { id: "grant", name: "豪商グラント", icon: "coins", gold: 150, text: "常連の豪商グラントが酒場を訪れ、景気づけに祝儀をはずんだ（+150G）。" },
+  { id: "lute", name: "吟遊詩人リュート", icon: "star", rep: 5 },
+  { id: "olban", name: "老騎士オルバン", icon: "spark", xp: 80 },
+  { id: "mireille", name: "薬師ミレーヌ", icon: "potion", potions: 2 }
+];
 const CHAPEL_REP = [1, 2, 2, 3, 3];
 const CHAPEL_CALM = [0, 0.015, 0.021, 0.026, 0.03];
 /* 礼拝堂Lv.1〜5のお布施（毎週の収入） */
@@ -1482,7 +1607,7 @@ const SEASON_NAMES = ["春", "夏", "秋", "冬"];
 const DD_TOURNAMENT_NAME = "Dragon's Dreamトーナメント";
 const DD_ROUND_NAMES = ["1回戦", "準々決勝", "準決勝", "決勝"];
 const DD_TEAM_COUNT = 16;
-const DD_CHAMPION_PRIZE = 1200;
+const DD_CHAMPION_PRIZE = 2000;
 const DD_RUNNERUP_PRIZE = 400;
 const DIVISION_POWER = [120, 102, 86, 70, 54, 38];
 
@@ -2181,6 +2306,7 @@ function injuryWeeksFor(name, adv) {
 }
 /* 礼拝堂のお布施（毎週の収入） */
 function chapelOffering() { return CHAPEL_OFFERING[facilityIdx("chapel")]; }
+function tavernIncome() { return TAVERN_REVENUE[clamp(facilityIdx("tavern"), 0, TAVERN_REVENUE.length - 1)]; }
 function weeklyProjection() {
   const inc = [];
   inc.push({ label: "都市からの補助金", amount: CITY_GRANT });
@@ -2189,6 +2315,8 @@ function weeklyProjection() {
   if (repBonus > 0) inc.push({ label: "評判による寄付", amount: repBonus });
   const qdLv = facilityLevel("questdesk");
   inc.push({ label: `クエスト受付所 Lv.${qdLv}`, amount: questDeskIncome() });
+  const tvLv = facilityLevel("tavern");
+  inc.push({ label: `酒場 Lv.${tvLv}の売上`, amount: tavernIncome() });
   if (hasCityProject("trade_road")) inc.push({ label: "整備された交易路", amount: 18 });
   for (const p of state.activePatrons || []) inc.push({ label: `後援者：${p.name}`, amount: p.weekly });
   const exp = [];
@@ -2230,14 +2358,49 @@ function maybeBenefactorOffering() {
   addActivity(`礼拝堂に富豪の信者から特別なお布施（${fmt(amount)}G）が届いた`);
   return { amount, text: `礼拝堂に、富豪の信者からの特別なお布施が届いた（+${fmt(amount)}G）。` };
 }
+function maybeTavernRegular() {
+  if (state.gameOver) return null;
+  if (facilityLevel("tavern") < facilityMaxLevel("tavern")) return null;
+  const prev = (state.financeHistory || []).filter(h => h && h.tavernEvent).slice(-1)[0];
+  const prob = prev ? 0.30 : 0.55;
+  if (!chance(prob)) return null;
+  const pool = TAVERN_REGULARS.filter(x => !prev || x.id !== prev.tavernEvent.id);
+  const ev = pick(pool.length ? pool : TAVERN_REGULARS);
+  const result = { id: ev.id, name: ev.name, icon: ev.icon || "store", gold: ev.gold || 0, rep: 0, xp: 0, potions: 0, text: "" };
+  if (ev.gold) {
+    recordTx(`常連客「${ev.name}」の祝儀`, ev.gold);
+    result.text = ev.text || `常連の${ev.name}が酒場を訪れ、祝儀をはずんだ（+${fmt(ev.gold)}G）。`;
+  } else if (ev.rep) {
+    const before = state.reputation;
+    state.reputation = clamp(state.reputation + ev.rep, 0, 100);
+    const gain = state.reputation - before;
+    result.rep = gain;
+    result.text = gain > 0 ? `常連の吟遊詩人リュートが即興の歌を披露し、酒場の噂は街へ広まった（評判 +${gain}）。` : "常連の吟遊詩人リュートが即興の歌を披露し、酒場は大いに沸いた（評判は上限に達している）。";
+  } else if (ev.xp) {
+    const ups = [];
+    for (const a of activeAdvs()) { const r = awardXp(a, ev.xp, 1); if (r.levels > 0) ups.push(`${a.name}がLv.${a.level}に上昇`); }
+    result.xp = ev.xp;
+    result.text = `常連の老騎士オルバンが若手に稽古をつけ、団員全員が経験値+${ev.xp}を得た${ups.length ? `（${ups.join("、")}）` : ""}。`;
+  } else if (ev.potions) {
+    const before = state.potions || 0;
+    const gain = Math.min(ev.potions, Math.max(0, 12 - before));
+    state.potions = before + gain;
+    result.potions = gain;
+    result.text = gain > 0 ? `常連の薬師ミレーヌが回復薬を差し入れてくれた（+${gain}個）。` : "常連の薬師ミレーヌが回復薬を差し入れてくれたが、在庫が満杯だったため酒場の皆でいただいた。";
+  }
+  addActivity(`酒場の常連客「${ev.name}」：${result.text}`);
+  return result;
+}
 function processWeeklyFinance() {
   const proj = weeklyProjection();
   for (const x of proj.inc) if (x.amount) recordTx(x.label, x.amount);
   for (const x of proj.exp) if (x.amount) recordTx(x.label, -x.amount);
   const special = maybeBenefactorOffering();
-  const income = proj.income + (special ? special.amount : 0);
+  const regular = maybeTavernRegular();
+  const regularGold = regular && regular.gold ? regular.gold : 0;
+  const income = proj.income + (special ? special.amount : 0) + regularGold;
   const net = income - proj.expense;
-  const summary = { year: state.year, season: state.season, week: state.week, income, expense: proj.expense, net, gold: state.gold, specialOffering: special || null };
+  const summary = { year: state.year, season: state.season, week: state.week, income, expense: proj.expense, net, gold: state.gold, specialOffering: special || null, tavernEvent: regular || null };
   state.financeHistory.push(summary);
   if (state.financeHistory.length > 48) state.financeHistory = state.financeHistory.slice(-48);
   return summary;
@@ -6714,11 +6877,14 @@ function candidateCardHTML(c) {
 }
 function pageMarket() {
   const cap = rosterCap(), count = activeAdvs().length;
+  const lastFin = state.financeHistory && state.financeHistory.length ? state.financeHistory[state.financeHistory.length - 1] : null;
+  const tvEv = lastFin && lastFin.tavernEvent ? lastFin.tavernEvent : null;
   return `<div class="page">
-    <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。「顔ぶれを変える」は1回目30G・2回目100G・3回目500G・4回目以降1000Gで、毎週30Gに戻ります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。敵ギルドが交渉中の人材は契約金が高騰していますが、契約金＋10％で雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。候補の特性は素質Aで2つ、Sで3つ。上位互換の特性・性格は金枠で表示されます。</p></div>
+    <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。「顔ぶれを変える」は1回目30G・2回目100G・3回目500G・4回目以降1000Gで、毎週30Gに戻ります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。敵ギルドが交渉中の人材は契約金が高騰していますが、契約金＋10％で雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。候補の特性は素質Aで2つ、Sで3つ。上位互換の特性・性格は金枠で表示されます。酒場がLv.5になると、特別な常連客が訪れて祝儀や評判、団員の経験値、回復薬などの恵みをもたらすことがあります。</p></div>
       <div class="head-actions"><button class="btn" data-action="refresh_market" title="1回目30G・2回目100G・3回目500G・4回目以降1000G（毎週30Gにリセット）">${icon("refresh", 15)}顔ぶれを変える ${fmt(marketRefreshCost())}G</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー</button></div></div>
     <div class="alert-strip info">${icon("users", 16)}<div>在籍 <b>${count}/${cap}名</b>。${count >= cap ? "団員枠が満員です。ギルド本館の拡張か、誰かの解雇が必要です。" : `あと${cap - count}名まで雇用できます。`} 酒場の設備レベルが高いほど優秀な人材が集まります。</div></div>
     ${marketLeagueLevelHTML()}
+    ${tvEv ? `<div class="alert-strip info">${icon(tvEv.icon || "store", 16)}<div><b>最近の常連客：${esc(tvEv.name)}</b>　${esc(tvEv.text || "")}</div></div>` : ""}
     <div class="market-head"><h3>${icon("users", 16)} フリー冒険者</h3><span class="more">今週の候補 ${state.market.length}名${hasDojo() ? "　／　師範は下の欄" : ""}</span></div>
     <div class="market-grid">${state.market.map(candidateCardHTML).join("") || `<div class="empty">${icon("store", 30)}<b>今日は誰も訪れていない</b><div class="small">「顔ぶれを変える」で酒場に人を集めましょう。</div></div>`}</div>
     ${senseiMarketHTML()}
@@ -6783,6 +6949,7 @@ function pageFacilities() {
     const qd = f.id === "questdesk" ? `<div class="kv dojo-kv"><span>街のクエスト掲載中</span><b>${(state.cityQuests || []).filter(q => q && !q.assigned).length} / ${questDeskSlots()}件</b></div><div class="kv"><span>受付所の売上</span><b class="green">+${fmt(questDeskIncome())}G/週</b></div><div class="row mt8" style="gap:8px;align-items:center"><span class="xs muted grow">毎週1〜2件の新しい依頼が届きます（1週間100〜150G・2週間180〜220G・3週間270〜310G）。派遣中の依頼は掲載枠を占有しません。</span><button class="btn btn-sm" data-action="nav" data-tab="quests">${icon("scroll", 13)}依頼を見る</button></div>` : "";
     const inf = f.id === "infirmary" ? `<div class="kv dojo-kv"><span>遠征に持ち込める回復薬</span><b>${potionCarryCap()}個</b></div><div class="xs muted">決戦で倒れた団員の怪我は、基本${Math.round(DOWNED_INJURY_BASE * 100)}%から生還率${Math.round(infirmarySurvival() * 100)}%を引いた確率（${Math.round(downedInjuryChance() * 100)}%）で抽選されます（どんなに生還率が高くても最低${Math.round(DOWNED_INJURY_MIN * 100)}%）。</div><div class="xs muted" style="margin-top:3px">生還率は拡張ごとに+5%ずつ上がります（Lv.1 +0% → Lv.5 +20%）。</div><div class="xs muted" style="margin-top:3px">療養週数：${MAJOR_INJURY_NAMES.map(n => `${n}${INJURY_WEEKS[n]}週`).join("／")}（罠の傷・祭壇の呪い2週）。不屈の肉体と療養所Lv.5で各1週短縮。王都の療養院への投資でもさらに1週短縮。</div>` : "";
     const chp = f.id === "chapel" ? `<div class="kv dojo-kv"><span>今週のお布施</span><b class="green">+${fmt(chapelOffering())}G</b></div>` : "";
+    const tav = f.id === "tavern" ? `<div class="kv dojo-kv"><span>酒場の売上</span><b class="green">+${fmt(tavernIncome())}G/週</b></div><div class="xs muted">Lv.5まで拡張すると、特別な常連客が訪れることがあります。</div>` : "";
     return `<section class="card facility-card">
       <div class="card-head" style="margin-bottom:8px"><div class="facility-icon">${icon(f.icon, 19)}</div><div class="grow" style="margin-left:4px"><h3>${esc(f.name)}</h3><div class="xs muted">Lv.${lv} / ${maxLv}　維持費 ${cur.upkeep}G/週</div></div></div>
       <div class="p-desc small muted">${esc(f.desc)}</div>
@@ -6792,11 +6959,12 @@ function pageFacilities() {
       ${qd}
       ${inf}
       ${chp}
+      ${tav}
       <div class="row mt12" style="gap:8px;margin-top:auto"><div class="lvl-pips">${Array.from({ length: maxLv }, (_, i) => i + 1).map(n => `<span class="lvl-pip ${n <= lv ? "on" : ""}"></span>`).join("")}</div>${next ? `<button class="btn btn-sm btn-primary" style="margin-left:auto" data-action="upgrade_facility" data-id="${f.id}" ${state.gold < next.cost ? "disabled" : ""}>${icon("hammer", 13)}拡張 ${fmt(next.cost)}G</button>` : `<span class="badge badge-gold" style="margin-left:auto">完成</span>`}</div>
     </section>`;
   }).join("");
   return `<div class="page">
-    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が5→36G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、療養所を拡張すると生還率（拡張ごとに+5%・最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
+    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が5→36G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、酒場《銀の杯》を拡張すると毎週の売上が5Gずつ（10→30G）増えて酒場に並ぶ人材の質と数も上がります。Lv.5になると特別な常連客が訪れることがあります。療養所を拡張すると生還率（拡張ごとに+5%・最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
     <div class="facility-grid">${cards}</div>
   </div>`;
 }
@@ -6880,8 +7048,9 @@ function financeCompareHTML(proj) {
   const prevLbl = last ? `${last.year}年 ${seasonName(last.season)}${last.week}週` : "先週";
   const nowLbl = `${state.year}年 ${seasonName(state.season)}${state.week}週`;
   const special = last && last.specialOffering && typeof last.specialOffering.amount === "number" ? last.specialOffering.amount : 0;
-  const lastIncome = last ? last.income - special : null;
-  const lastNet = last ? last.net - special : null;
+  const tavernGold = last && last.tavernEvent && typeof last.tavernEvent.gold === "number" ? last.tavernEvent.gold : 0;
+  const lastIncome = last ? last.income - special - tavernGold : null;
+  const lastNet = last ? last.net - special - tavernGold : null;
   const items = [
     { label: "収入", last: lastIncome, now: proj.income, goodUp: true },
     { label: "支出", last: last ? last.expense : null, now: proj.expense, goodUp: false },
@@ -6927,7 +7096,7 @@ function pageFinance() {
     <div class="page-head"><div><h2>財務管理</h2><p>毎週の遠征・休養の終了時に、収入と支出が自動で精算されます。所持金が -500G を下回るとギルドは倒産します。</p></div><div class="head-actions"><button class="btn" data-action="save_game">${icon("save", 15)}手動セーブ</button><button class="btn" data-action="open_settings">${icon("settings", 15)}データ管理</button></div></div>
     <div class="stat-grid">
       <div class="stat-tile"><div class="label">${icon("coins", 13)} 現在の所持金</div><div class="value ${state.gold < 0 ? "red" : ""}">${fmt(state.gold)}<small>G</small></div><div class="sub">倒産ライン -500G</div></div>
-      <div class="stat-tile"><div class="label">${icon("arrowUp", 13)} 週次収入</div><div class="value green">${signed(proj.income)}<small>G</small></div><div class="sub">補助金・お布施・寄付・後援者</div></div>
+      <div class="stat-tile"><div class="label">${icon("arrowUp", 13)} 週次収入</div><div class="value green">${signed(proj.income)}<small>G</small></div><div class="sub">補助金・お布施・酒場・寄付・後援者</div></div>
       <div class="stat-tile"><div class="label">${icon("arrowDown", 13)} 週次支出</div><div class="value red">${signed(-proj.expense)}<small>G</small></div><div class="sub">週給・施設維持費</div></div>
       <div class="stat-tile"><div class="label">${icon("activity", 13)} 週次収支</div><div class="value ${proj.net >= 0 ? "green" : "red"}">${signed(proj.net)}<small>G</small></div><div class="sub">遠征報酬は別途加算</div></div>
     </div>
@@ -7275,6 +7444,11 @@ function specialOfferingHTML(fin) {
   const text = ev.text || `礼拝堂に、富豪の信者からの特別なお布施が届いた（+${fmt(ev.amount)}G）。`;
   return `<div class="alert-strip info mt12">${icon("gift", 15)}<div>${esc(text)}</div></div>`;
 }
+function tavernEventHTML(fin) {
+  const ev = fin && fin.tavernEvent;
+  if (!ev) return "";
+  return `<div class="alert-strip info mt12">${icon(ev.icon || "store", 15)}<div><b>特別な常連客：${esc(ev.name)}</b>　${esc(ev.text || "")}</div></div>`;
+}
 function reportModalHTML(rep) {
   if (!rep) return `${modalHeader("遠征レポート", "まだ遠征の記録がありません")}<div class="empty">${icon("compass", 30)}<b>まだ遠征をしていません</b><div class="small">遠征準備から最初の迷宮へ挑みましょう。</div></div><div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
   if (rep.restWeek) return restReportHTML(rep);
@@ -7318,6 +7492,7 @@ function reportModalHTML(rep) {
     ${ld ? `<div class="alert-strip mt12">${icon("swords", 15)}<div><b>リーグ決戦 敗北：</b>${esc((rep.leagueBattle && rep.leagueBattle.oppName) || "敵ギルド")}との決戦に敗れたため、迷宮攻略は失敗扱いです。踏破ボーナス・踏破経験値・評判上昇はなく、リーグ戦も敗北（勝点-1）になります。</div></div>` : ""}
     ${matchHTML}
     ${rep.finance ? specialOfferingHTML(rep.finance) : ""}
+    ${rep.finance ? tavernEventHTML(rep.finance) : ""}
     <div class="stat-grid mt12" style="grid-template-columns:repeat(4,1fr)">
       <div class="stat-tile"><div class="label">${icon("coins", 12)} 獲得ゴールド</div><div class="value gold">${signed(rep.rewards.gold)}<small>G</small></div></div>
       <div class="stat-tile"><div class="label">${icon("star", 12)} 経験値（各）</div><div class="value">${fmt(rep.rewards.xpEach)}</div></div>
@@ -7341,6 +7516,7 @@ function restReportHTML(rep) {
     <div class="report-banner"><div class="eyebrow">休養</div><div class="desc" style="font-size:13px;margin-top:8px">${m ? `${esc(m.label)}：${esc(m.opp.name)}に不戦敗（勝点-1）。` : "王国杯は欠場となり、賞金はありません。"}療養中の怪我は1週分回復し、週次収支が精算されました。</div></div>
     ${rep.finance ? `<div class="stat-grid mt12" style="grid-template-columns:repeat(3,1fr)"><div class="stat-tile"><div class="label">週次収入</div><div class="value green">${signed(rep.finance.income)}<small>G</small></div></div><div class="stat-tile"><div class="label">週次支出</div><div class="value red">${signed(-rep.finance.expense)}<small>G</small></div></div><div class="stat-tile"><div class="label">所持金</div><div class="value ${state.gold < 0 ? "red" : ""}">${fmt(state.gold)}<small>G</small></div></div></div>` : ""}
     ${rep.finance ? specialOfferingHTML(rep.finance) : ""}
+    ${rep.finance ? tavernEventHTML(rep.finance) : ""}
     ${cityQuestReportHTML(rep)}
     ${rep.seasonEnd ? reportSeasonOnly(rep.seasonEnd) : ""}
     <div class="modal-actions"><button class="btn btn-primary" data-action="report_continue">${icon("compass", 15)}次へ進む</button><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
@@ -9296,7 +9472,7 @@ function ddFinish(t) {
   ddAwardPrizes(t);
   const champ = t.teams[t.champion];
   if (champ && champ.isPlayer) {
-    addChronicle("dd", DD_TOURNAMENT_NAME + "制覇", `${dateStr({ year: state.year, season: state.season, week: state.week })}、${state.guild.name}は${t.year}年の${DD_TOURNAMENT_NAME}を制し、Dragon's Dreamトロフィーを掲げた。1部・2部16ギルドの頂点に立つ。`);
+    addChronicle("dd", DD_TOURNAMENT_NAME + "制覇", `${dateStr({ year: state.year, season: state.season, week: state.week })}、${state.guild.name}は${t.year}年の${DD_TOURNAMENT_NAME}を制し、Dragon's Dreamトロフィーを掲げた。1部・2部16ギルドの頂点に立ち、優勝賞金${fmt(DD_CHAMPION_PRIZE)}Gを手にした。`);
   } else if (champ) {
     addChronicle("dd", DD_TOURNAMENT_NAME + "結果", `${dateStr({ year: state.year, season: state.season, week: state.week })}、${t.year}年の${DD_TOURNAMENT_NAME}は${champ.name}が制した。`);
   }
@@ -9318,7 +9494,7 @@ function ddTrophyMarkHTML(size) {
 
 function ddReportBannerHTML(info) {
   if (!info) return "";
-  return `<div class="alert-strip dd-report-banner mt12">${icon("trophy", 16)}<div><b>${DD_TOURNAMENT_NAME} 開幕！</b> ${info.hasPlayer ? "1部・2部の16ギルドが頂点を争います。" : "1部・2部の16ギルドが頂点を争います（今季の自ギルドは出場しませんが、抽選と試合は観戦できます）。"}${icon("trophy", 12)} 優勝ギルドにはDragon's Dreamトロフィー。</div><button class="btn btn-sm btn-primary" data-action="open_tournament">${icon("trophy", 13)}${info.hasPlayer ? "組み合わせ抽選へ" : "トーナメントを見る"}</button></div>`;
+  return `<div class="alert-strip dd-report-banner mt12">${icon("trophy", 16)}<div><b>${DD_TOURNAMENT_NAME} 開幕！</b> ${info.hasPlayer ? "1部・2部の16ギルドが頂点を争います。" : "1部・2部の16ギルドが頂点を争います（今季の自ギルドは出場しませんが、抽選と試合は観戦できます）。"}${icon("trophy", 12)} 優勝ギルドにはDragon's Dreamトロフィーと賞金 ${fmt(DD_CHAMPION_PRIZE)}G。</div><button class="btn btn-sm btn-primary" data-action="open_tournament">${icon("trophy", 13)}${info.hasPlayer ? "組み合わせ抽選へ" : "トーナメントを見る"}</button></div>`;
 }
 
 function openDdTournament() {
@@ -9330,6 +9506,7 @@ function openDdTournament() {
   root.id = "ddt"; root.className = "ddt";
   root.setAttribute("role", "dialog"); root.setAttribute("aria-modal", "true"); root.setAttribute("aria-label", DD_TOURNAMENT_NAME);
   root.innerHTML = `<canvas class="ddt-confetti" aria-hidden="true"></canvas>
+    <div class="ddt-arena-bg" aria-hidden="true"><span></span><span></span><span></span><i></i><i></i><i></i><i></i></div>
     <div class="ddt-inner">
       <header class="ddt-head">
         <div class="ddt-title"><span class="ddt-logo">${icon("trophy", 22)}</span><div><b>Dragon's Dream<br class="ddt-br"> トーナメント</b><small class="ddt-sub"></small></div></div>
@@ -9347,8 +9524,10 @@ function openDdTournament() {
         <div class="ddt-bracket"></div>
       </div>
       <footer class="ddt-foot"><div class="ddt-msg"></div><div class="ddt-go-wrap"><button type="button" class="btn btn-primary ddt-go" data-ddt="go"></button></div></footer>
-      <div class="ddt-celebrate" hidden></div>
-    </div>`;
+    </div>
+    <div class="ddt-live" hidden></div>
+    <div class="ddt-flash"></div>
+    <div class="ddt-celebrate" hidden></div>`;
   document.body.appendChild(root);
   ddUI = {
     root: root,
@@ -9356,7 +9535,8 @@ function openDdTournament() {
     roll: root.querySelector(".ddt-roll"), rollNote: root.querySelector(".ddt-roll-note"), banner: root.querySelector(".ddt-banner"),
     bracket: root.querySelector(".ddt-bracket"), msg: root.querySelector(".ddt-msg"), go: root.querySelector(".ddt-go"), goWrap: root.querySelector(".ddt-go-wrap"),
     skipBtn: root.querySelector(".ddt-skip"), cel: root.querySelector(".ddt-celebrate"), confetti: root.querySelector(".ddt-confetti"),
-    timer: 0, rouletteTimer: 0, reelTimer: 0, confettiRaf: 0, flash: null, flashTimer: 0
+    live: root.querySelector(".ddt-live"), flashEl: root.querySelector(".ddt-flash"),
+    timer: 0, rouletteTimer: 0, reelTimer: 0, confettiRaf: 0, flash: null, flashTimer: 0, liveTimer: 0, liveOutTimer: 0, sfxTimer: 0
   };
   root.addEventListener("click", ddOnClick);
   ddEnter();
@@ -9364,7 +9544,7 @@ function openDdTournament() {
 
 function ddCloseOverlay() {
   if (!ddUI) return;
-  clearTimeout(ddUI.timer); clearTimeout(ddUI.rouletteTimer); clearTimeout(ddUI.reelTimer); clearTimeout(ddUI.flashTimer);
+  clearTimeout(ddUI.timer); clearTimeout(ddUI.rouletteTimer); clearTimeout(ddUI.reelTimer); clearTimeout(ddUI.flashTimer); clearTimeout(ddUI.liveTimer); clearTimeout(ddUI.liveOutTimer); clearTimeout(ddUI.sfxTimer);
   if (ddUI.confettiRaf) cancelAnimationFrame(ddUI.confettiRaf);
   try { ddUI.root.remove(); } catch (err) { /* ignore */ }
   ddUI = null;
@@ -9395,7 +9575,7 @@ function ddEnter() {
     ddSchedule(700);
   } else {
     ddRender();
-    if (t.champion != null && t.teams[t.champion] && t.teams[t.champion].isPlayer && !t.celebrated) ddShowCelebration();
+    if (t.champion != null && t.teams[t.champion]) ddShowCelebration();
   }
 }
 
@@ -9451,6 +9631,57 @@ function ddSchedule(delay) {
   clearTimeout(ddUI.timer);
   ddUI.timer = setTimeout(ddPlayNext, delay);
 }
+function ddHideLive() {
+  if (!ddUI) return;
+  clearTimeout(ddUI.liveTimer); clearTimeout(ddUI.liveOutTimer);
+  if (ddUI.live) { ddUI.live.hidden = true; ddUI.live.className = "ddt-live"; ddUI.live.innerHTML = ""; }
+  if (ddUI.root) ddUI.root.classList.remove("ddt-shake");
+}
+function ddFlash(color, alpha) {
+  if (!ddUI || !ddUI.flashEl) return;
+  const el = ddUI.flashEl;
+  el.style.setProperty("--fl", color); el.style.setProperty("--fa", String(alpha));
+  el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+}
+function ddShowLive(t, pm, m, involvesPlayer, playerWon) {
+  if (!ddUI || !ddUI.live) return;
+  const liveEl = ddUI.live;
+  const A = t.teams[m.a], B = t.teams[m.b];
+  const isFinal = pm.ri === t.rounds.length - 1;
+  const diff = Math.abs(m.sa - m.sb);
+  let crowd = "";
+  if (involvesPlayer) {
+    crowd = playerWon ? (isFinal ? "決勝の大歓声が会場を揺らす！" : "観客席から割れんばかりの拍手！") : (isFinal ? "惜敗…健闘をたたえる拍手が送られた" : "観客席からため息と激励の拍手");
+  } else {
+    const winner = t.teams[m.w], loser = m.w === m.a ? B : A;
+    if (winner.power + 6 < loser.power) crowd = "番狂わせに会場がどよめいた！";
+    else if (diff >= 18) crowd = "圧倒的な強さに観客が沸く！";
+    else if (diff <= 2) crowd = "手に汗握る接戦に会場が沸く！";
+    else crowd = "好勝負に観客席から歓声が上がる！";
+  }
+  liveEl.className = "ddt-live" + (involvesPlayer ? " has-me" : "") + (involvesPlayer ? (playerWon ? " is-win" : " is-lose") : " is-neutral");
+  liveEl.innerHTML = `<div class="ddt-live-top"><span class="ddt-live-tag">${involvesPlayer ? `${icon("eye", 11)} 観戦中` : "LIVE"}</span><span class="ddt-live-round">${esc(DD_ROUND_NAMES[pm.ri] || "")}${isFinal ? "・決勝" : ""}</span></div>
+    <div class="ddt-live-board">
+      <div class="ddt-live-team${m.w === m.a ? " win" : ""}${A.isPlayer ? " me" : ""}"><span class="ddt-live-name">${A.isPlayer ? `<span class="ddt-me">自</span>` : ""}${esc(A.name)}</span><span class="ddt-live-pt">${m.sa}</span></div>
+      <div class="ddt-live-vs">VS</div>
+      <div class="ddt-live-team${m.w === m.b ? " win" : ""}${B.isPlayer ? " me" : ""}"><span class="ddt-live-pt">${m.sb}</span><span class="ddt-live-name">${B.isPlayer ? `<span class="ddt-me">自</span>` : ""}${esc(B.name)}</span></div>
+    </div>
+    <div class="ddt-live-crowd">${icon("users", 12)}<span>${esc(crowd)}</span>${involvesPlayer ? `<b class="ddt-live-res">${playerWon ? "勝利！" : "敗北…"}</b>` : ""}</div>`;
+  liveEl.hidden = false;
+  liveEl.classList.remove("in", "out"); void liveEl.offsetWidth; liveEl.classList.add("in");
+  clearTimeout(ddUI.liveTimer); clearTimeout(ddUI.liveOutTimer);
+  ddUI.liveTimer = setTimeout(() => {
+    if (!ddUI || !ddUI.live) return;
+    ddUI.live.classList.remove("in"); ddUI.live.classList.add("out");
+    ddUI.liveOutTimer = setTimeout(() => { if (!ddUI || !ddUI.live) return; ddUI.live.hidden = true; ddUI.live.className = "ddt-live"; ddUI.live.innerHTML = ""; }, 220);
+  }, involvesPlayer ? 1250 : 620);
+  if (involvesPlayer) {
+    if (ddUI.root) { ddUI.root.classList.remove("ddt-shake"); void ddUI.root.offsetWidth; ddUI.root.classList.add("ddt-shake"); }
+    ddFlash(playerWon ? "#f3d48a" : "#d9534f", playerWon ? 0.20 : 0.15);
+  } else if (ddUI.root) {
+    ddUI.root.classList.remove("ddt-shake");
+  }
+}
 function ddPlayNext() {
   if (!ddUI || !state || !state.tournament) return;
   const t = state.tournament;
@@ -9458,18 +9689,27 @@ function ddPlayNext() {
   const pm = ddPending(t);
   if (!pm) { ddFinish(t); ddRender(); ddFinishUI(); return; }
   const m = pm.m;
-  const involvesPlayer = t.teams[m.a].isPlayer || t.teams[m.b].isPlayer;
+  const A0 = t.teams[m.a], B0 = t.teams[m.b];
+  const involvesPlayer = A0.isPlayer || B0.isPlayer;
+  const pIdx = A0.isPlayer ? m.a : (B0.isPlayer ? m.b : -1);
   ddResolve(t, pm.ri, pm.mi);
+  const playerWon = pIdx >= 0 && m.w === pIdx;
   ddUI.flash = { ri: pm.ri, mi: pm.mi };
-  if (involvesPlayer) { t.userPlayed = true; try { if (typeof thSfx === "function") thSfx("special"); } catch (err) { /* ignore */ } }
-  else { try { if (typeof thSfx === "function") thSfx("hit"); } catch (err) { /* ignore */ } }
+  ddShowLive(t, pm, m, involvesPlayer, playerWon);
+  if (involvesPlayer) {
+    try { if (typeof thSfx === "function") thSfx("special"); } catch (err) { /* ignore */ }
+    clearTimeout(ddUI.sfxTimer);
+    ddUI.sfxTimer = setTimeout(() => { if (!ddUI) return; try { if (typeof thSfx === "function") thSfx(playerWon ? "win" : "lose"); } catch (err) { /* ignore */ } }, 240);
+  } else {
+    try { if (typeof thSfx === "function") thSfx("hit"); } catch (err) { /* ignore */ }
+  }
   ddRenderBracket(); ddUpdateStatus();
   const next = ddPending(t);
   if (!next) {
-    ddUI.timer = setTimeout(() => { if (!ddUI) return; ddFinish(t); ddRender(); ddFinishUI(); }, involvesPlayer ? 1700 : 1050);
+    ddUI.timer = setTimeout(() => { if (!ddUI) return; ddFinish(t); ddRender(); ddFinishUI(); }, involvesPlayer ? 1850 : 1050);
   } else {
     const np = t.teams[next.m.a].isPlayer || t.teams[next.m.b].isPlayer;
-    ddUI.timer = setTimeout(ddPlayNext, involvesPlayer ? 1600 : (np ? 1500 : 900));
+    ddUI.timer = setTimeout(ddPlayNext, involvesPlayer ? 1750 : (np ? 1500 : 900));
   }
   saveGame(true);
 }
@@ -9498,6 +9738,7 @@ function ddSkip() {
   if (t.phase === "ready") { ddBegin(); return; }
   if (t.phase !== "running") return;
   clearTimeout(ddUI.timer);
+  ddHideLive(); clearTimeout(ddUI.sfxTimer);
   let pm = ddPending(t);
   let skipped = 0;
   while (pm) {
@@ -9569,7 +9810,7 @@ function ddRenderBracket() {
   const t = state && state.tournament;
   if (!ddUI || !t) return;
   ddUI.bracket.innerHTML = ddBracketHTML(t);
-  const cur = ddUI.bracket.querySelector(".ddt-match.is-cur");
+  const cur = ddUI.bracket.querySelector(".ddt-match.just.has-me") || ddUI.bracket.querySelector(".ddt-match.is-cur") || ddUI.bracket.querySelector(".ddt-match.just");
   if (cur && typeof cur.scrollIntoView === "function") { try { cur.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) { /* ignore */ } }
 }
 function ddUpdateStatus() {
@@ -9612,7 +9853,7 @@ function ddRender() {
     ddUI.reel.classList.remove("is-lock"); ddUI.reel.classList.add("is-lock", "is-champ");
     ddUI.reelName.textContent = champ ? `${champ.name} 優勝` : "終了";
     ddUI.rollNote.innerHTML = champ && champ.isPlayer
-      ? `おめでとうございます！${icon("trophy", 13)} Dragon's Dreamトロフィーを獲得しました。${t.runnerUp != null ? `決勝で破った相手：${esc(t.teams[t.runnerUp].name)}` : ""}`
+      ? `おめでとうございます！${icon("trophy", 13)} Dragon's Dreamトロフィーと優勝賞金 ${fmt(DD_CHAMPION_PRIZE)}Gを獲得しました。${t.runnerUp != null ? `決勝で破った相手：${esc(t.teams[t.runnerUp].name)}` : ""}`
       : `優勝は${champ ? esc(champ.name) : ""}。${t.runnerUp != null && t.teams[t.runnerUp].isPlayer ? `自ギルドは準優勝（賞金 ${fmt(DD_RUNNERUP_PRIZE)}G）。` : ""}`;
   }
   ddUI.banner.hidden = true;
@@ -9624,28 +9865,118 @@ function ddRender() {
 function ddFinishUI() {
   const t = state && state.tournament;
   if (!ddUI || !t) return;
+  ddHideLive();
   ddRender();
-  if (t.champion != null && t.teams[t.champion] && t.teams[t.champion].isPlayer && !t.celebrated) ddShowCelebration();
+  if (t.champion != null && t.teams[t.champion]) ddShowCelebration();
 }
 
-/* ---------- victory celebration ---------- */
+/* ---------- champion ceremony ---------- */
+function ddGoldenDragonHTML() {
+  return `<svg class="ddt-dragon-svg" viewBox="0 0 420 320" aria-hidden="true">
+    <defs>
+      <linearGradient id="ddgBody" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff8df"/><stop offset=".22" stop-color="#ffe7a6"/><stop offset=".52" stop-color="#f0c35f"/><stop offset=".8" stop-color="#c48a2f"/><stop offset="1" stop-color="#7d4f16"/></linearGradient>
+      <linearGradient id="ddgWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".4" stop-color="#edc361"/><stop offset=".78" stop-color="#c68c31"/><stop offset="1" stop-color="#8d5b1e"/></linearGradient>
+      <linearGradient id="ddgHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d0"/><stop offset=".5" stop-color="#e9b955"/><stop offset="1" stop-color="#996520"/></linearGradient>
+      <radialGradient id="ddgAura"><stop offset="0" stop-color="#ffe7a6" stop-opacity=".5"/><stop offset=".55" stop-color="#d9a84d" stop-opacity=".16"/><stop offset="1" stop-color="#d9a84d" stop-opacity="0"/></radialGradient>
+      <filter id="ddgGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="210" cy="160" rx="196" ry="142" fill="url(#ddgAura)"/>
+    <g class="dd-dragon-wing dd-dw-l">
+      <path d="M198 156 C160 112 108 80 28 68 C66 100 86 130 94 164 C60 146 30 148 4 166 C52 180 98 184 134 176 C112 198 100 226 92 258 C136 238 180 210 204 178 Z" fill="url(#ddgWing)" stroke="#6b4313" stroke-width="2.4" stroke-opacity=".6"/>
+      <path d="M198 156 C160 112 108 80 28 68 C66 100 86 130 94 164 C60 146 30 148 4 166 C52 180 98 184 134 176 C112 198 100 226 92 258 C136 238 180 210 204 178 Z" fill="none" stroke="#ffe9b8" stroke-width="1" stroke-opacity=".7"/>
+      <path d="M28 68 l-7 -12 l15 7 M4 166 l-11 -4 l10 10 M92 258 l-4 12 l11 -7" fill="none" stroke="#ffe9b8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+      <path d="M196 158 C154 126 108 96 48 76 M196 160 C150 148 96 154 24 164 M198 166 C154 180 120 208 98 246" fill="none" stroke="#7d5018" stroke-width="2" opacity=".42" stroke-linecap="round"/>
+      <path d="M194 154 C160 118 118 90 58 74 M192 160 C150 154 102 160 40 165" fill="none" stroke="#fff3cf" stroke-width="1.2" opacity=".55" stroke-linecap="round"/>
+    </g>
+    <g class="dd-dragon-wing dd-dw-r" transform="translate(420 0) scale(-1 1)">
+      <path d="M198 156 C160 112 108 80 28 68 C66 100 86 130 94 164 C60 146 30 148 4 166 C52 180 98 184 134 176 C112 198 100 226 92 258 C136 238 180 210 204 178 Z" fill="url(#ddgWing)" stroke="#6b4313" stroke-width="2.4" stroke-opacity=".6"/>
+      <path d="M198 156 C160 112 108 80 28 68 C66 100 86 130 94 164 C60 146 30 148 4 166 C52 180 98 184 134 176 C112 198 100 226 92 258 C136 238 180 210 204 178 Z" fill="none" stroke="#ffe9b8" stroke-width="1" stroke-opacity=".7"/>
+      <path d="M28 68 l-7 -12 l15 7 M4 166 l-11 -4 l10 10 M92 258 l-4 12 l11 -7" fill="none" stroke="#ffe9b8" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+      <path d="M196 158 C154 126 108 96 48 76 M196 160 C150 148 96 154 24 164 M198 166 C154 180 120 208 98 246" fill="none" stroke="#7d5018" stroke-width="2" opacity=".42" stroke-linecap="round"/>
+      <path d="M194 154 C160 118 118 90 58 74 M192 160 C150 154 102 160 40 165" fill="none" stroke="#fff3cf" stroke-width="1.2" opacity=".55" stroke-linecap="round"/>
+    </g>
+    <path d="M202 118 C228 130 240 154 231 177 C222 199 197 209 177 226 C159 241 156 260 171 274 C185 287 211 285 228 271 C216 288 183 290 162 273 C143 257 140 232 161 212 C181 193 207 184 209 161 C210 144 203 130 190 121 Z" fill="url(#ddgBody)" stroke="#6b4313" stroke-width="2.6" stroke-opacity=".62"/>
+    <path d="M202 118 C228 130 240 154 231 177 C222 199 197 209 177 226 C159 241 156 260 171 274 C185 287 211 285 228 271 C216 288 183 290 162 273 C143 257 140 232 161 212 C181 193 207 184 209 161 C210 144 203 130 190 121 Z" fill="none" stroke="#ffe8b4" stroke-width="1.1" stroke-opacity=".7"/>
+    <g fill="none" stroke="#8a591e" stroke-width="1.35" opacity=".42" stroke-linecap="round">
+      <path d="M214 146c7 4 11 10 11 17"/><path d="M218 164c8 5 10 13 7 21"/><path d="M210 185c8 4 11 12 8 20"/><path d="M198 204c7 5 10 12 7 19"/><path d="M180 223c7 4 10 11 7 18"/><path d="M164 244c6 4 8 11 5 17"/><path d="M164 264c6 3 10 7 11 13"/><path d="M184 280c6 2 12 1 18-2"/>
+    </g>
+    <path d="M226 284 C244 278 262 282 278 296 C260 297 246 306 238 318 C238 304 233 292 226 284 Z" fill="url(#ddgHorn)" stroke="#ffe8b4" stroke-width="1.3"/>
+    <path d="M200 170 C218 176 230 190 231 206 C223 198 213 194 202 195 C192 196 183 203 177 214 C173 194 182 177 200 170 Z" fill="url(#ddgBody)" stroke="#ffe8b4" stroke-width="1.3"/>
+    <path d="M180 212 l-6 7 -1-8 -7 4" fill="none" stroke="#ffe8b4" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M234 82 C216 55 190 38 158 31 C180 50 194 72 202 100 Z" fill="url(#ddgHorn)" stroke="#ffe8b4" stroke-width="1"/>
+    <path d="M252 74 C242 48 222 27 196 15 C208 38 216 59 218 82 Z" fill="url(#ddgHorn)" stroke="#ffe8b4" stroke-width="1"/>
+    <path d="M204 102 C190 90 174 86 158 90 C174 98 184 108 190 120 Z" fill="#f1c96f" stroke="#ffe8b4" stroke-width=".8"/>
+    <path d="M196 116 C181 107 165 105 151 109 C166 115 176 124 182 135 Z" fill="#e9bc5c" stroke="#ffe8b4" stroke-width=".8" opacity=".9"/>
+    <path d="M194 121 C196 99 212 82 236 74 C256 67 278 71 292 82 L311 92 L326 96 L312 104 L320 114 L300 114 L286 129 L266 125 L250 133 L230 124 Z" fill="url(#ddgBody)" stroke="#6b4313" stroke-width="2.6" stroke-opacity=".62"/>
+    <path d="M194 121 C196 99 212 82 236 74 C256 67 278 71 292 82 L311 92 L326 96 L312 104 L320 114 L300 114 L286 129 L266 125 L250 133 L230 124 Z" fill="none" stroke="#ffe8b4" stroke-width="1.1" stroke-opacity=".75"/>
+    <path d="M326 97 C346 84 364 90 380 74 C376 96 360 108 342 108 C358 116 372 118 390 112 C374 132 346 132 328 114 Z" fill="url(#ddgHorn)" stroke="#ffe8b4" stroke-width="1" opacity=".86"/>
+    <path d="M338 101 C352 98 364 100 374 94 M340 113 C354 116 366 117 378 113" fill="none" stroke="#fff3cf" stroke-width="1.1" opacity=".65" stroke-linecap="round"/>
+    <path d="M267 82 C277 78 288 80 296 86" fill="none" stroke="#8f5d20" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+    <ellipse cx="280" cy="90" rx="5.5" ry="2.8" transform="rotate(14 280 90)" fill="#3a2104"/><circle cx="281" cy="89" r="1.3" fill="#fff6d8"/>
+    <path d="M288 110 C300 115 311 112 319 105" fill="none" stroke="#8a591e" stroke-width="1.6" opacity=".62" stroke-linecap="round"/>
+    <path d="M305 108 l2.5 7 3-7.5 2.5 7 3-8" fill="none" stroke="#fff6dc" stroke-width="1.4" opacity=".9" stroke-linejoin="round"/>
+    <g fill="#fff3cf" opacity=".9">
+      <path d="M66 44l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4Z"/>
+      <path d="M344 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+      <circle cx="118" cy="234" r="2.2"/><circle cx="322" cy="232" r="2.4"/><circle cx="302" cy="48" r="1.8"/>
+    </g>
+  </svg>`;
+}
+function ddChampionMembers(t, champ) {
+  const cheers = ["やったー！", "優勝だー！", "最高だ！", "ありがとう！", "信じてた！", "僕らが一番！"];
+  if (champ && champ.isPlayer) {
+    let list = (typeof partyAdvs === "function" ? partyAdvs() : []).slice(0, 6);
+    if (!list.length && typeof activeAdvs === "function") list = activeAdvs().slice(0, 6);
+    if (list.length) return list.map((a, i) => ({ adv: a, name: a.name, cls: a.cls, cheer: cheers[i % cheers.length] }));
+  }
+  const rng = (typeof deterministicRng === "function" ? deterministicRng(String((champ && champ.id) || "champ") + "|" + String((champ && champ.name) || "") + "|" + String((t && t.year) || 1)) : Math.random);
+  const races = ["human", "elf", "dwarf", "beast", "lizard", "halfling"];
+  const clss = ["warrior", "knight", "ranger", "mage", "priest", "bard"];
+  const out = [];
+  const count = 5;
+  for (let i = 0; i < count; i++) {
+    const race = races[Math.floor(rng() * races.length)];
+    const cls = clss[Math.floor(rng() * clss.length)];
+    const gender = rng() < 0.5 ? "female" : "male";
+    const given = gender === "female" ? GIVEN_NAMES_F : GIVEN_NAMES_M;
+    const nm = given[Math.floor(rng() * given.length)] + "・" + SURNAMES[Math.floor(rng() * SURNAMES.length)];
+    const R = RACES[race] || RACES.human;
+    const adv = { name: nm, cls: cls, race: race, gender: gender, appearance: { skin: R.skin, hair: R.hair, eye: R.eye, hairStyle: Math.floor(rng() * 6), face: Math.floor(rng() * 3), mark: Math.floor(rng() * 6) } };
+    out.push({ adv: adv, name: nm, cls: cls, cheer: cheers[(i + 1) % cheers.length] });
+  }
+  return out;
+}
+function ddChampionMembersHTML(t, champ) {
+  const members = ddChampionMembers(t, champ);
+  if (!members.length) return "";
+  return `<div class="ddt-cel-members">${members.map((m, i) => `<div class="ddt-cel-member" style="--i:${i}"><span class="ddt-cel-cheer">${esc(m.cheer)}</span><div class="ddt-cel-portrait">${portraitSVG(m.adv, 78)}</div><div class="ddt-cel-mname">${esc(m.name)}</div><div class="ddt-cel-mcls">${esc((CLASSES[m.cls] || {}).name || "")}</div></div>`).join("")}</div>`;
+}
 function ddShowCelebration() {
   const t = state && state.tournament;
   if (!ddUI || !t) return;
+  const champ = t.champion != null ? t.teams[t.champion] : null;
+  if (!champ) return;
+  const isPlayer = !!champ.isPlayer;
   t.celebrated = true;
   const cel = ddUI.cel;
   cel.hidden = false;
   ddUI.root.classList.add("has-celebration");
+  const crest = (typeof crestSVG === "function" && Array.isArray(champ.colors)) ? crestSVG(champ.colors, 40) : "";
+  const membersHTML = ddChampionMembersHTML(t, champ);
   cel.innerHTML = `<div class="ddt-cel-rays" aria-hidden="true"></div>
     <div class="ddt-cel-glow" aria-hidden="true"></div>
-    <div class="ddt-cel-inner">
-      <div class="ddt-cel-trophy">${icon("trophy", 92)}</div>
+    <div class="ddt-cel-dragon" aria-hidden="true">${ddGoldenDragonHTML()}</div>
+    <div class="ddt-cel-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ddt-cel-inner ${isPlayer ? "is-player" : "is-other"}">
       <div class="ddt-cel-eyebrow">${t.year}年 冬 ／ ${DD_TOURNAMENT_NAME}</div>
-      <h2 class="ddt-cel-title">優勝！</h2>
-      <div class="ddt-cel-guild">${esc(state.guild.name)}</div>
-      <div class="ddt-cel-sub">Dragon's Dreamトロフィーを掲げた！</div>
-      <div class="ddt-cel-prize">${icon("coins", 14)} 優勝賞金 ${fmt(DD_CHAMPION_PRIZE)}G　${icon("trophy", 14)} トロフィー ${state.ddTrophies || 1}個</div>
-      <button type="button" class="btn btn-primary btn-lg" data-ddt="celebrate-close">${icon("trophy", 16)}トロフィーを掲げる</button>
+      <div class="ddt-cel-headline">
+        <h2 class="ddt-cel-title">${isPlayer ? "優勝！" : "優勝ギルド決定！"}</h2>
+        <div class="ddt-cel-guild">${crest ? `<span class="ddt-cel-crest">${crest}</span>` : ""}<span>${esc(champ.name)}</span></div>
+      </div>
+      <div class="ddt-cel-sub">${isPlayer ? "Dragon's Dreamトロフィーを掲げた！" : `${DD_TOURNAMENT_NAME}を制した！`}</div>
+      ${membersHTML}
+      <div class="ddt-cel-prize">${icon("coins", 14)} 優勝賞金 ${fmt(DD_CHAMPION_PRIZE)}G${isPlayer ? `　${icon("trophy", 14)} トロフィー ${state.ddTrophies || 1}個` : `　${icon("trophy", 14)} 優勝ギルド`}</div>
+      <button type="button" class="btn btn-primary btn-lg" data-ddt="celebrate-close">${icon("trophy", 16)}${isPlayer ? "トロフィーを掲げる" : "結果を確認する"}</button>
     </div>`;
   ddConfettiStart();
   try {
