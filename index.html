@@ -180,6 +180,7 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .gmark.gf{color:#ff7db6;text-shadow:0 0 8px rgba(255,125,182,.4)}
 .crest-svg{display:block;flex:0 0 auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .tag{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--line2);font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.tag.tag-up{border-color:rgba(240,197,90,.78);background:linear-gradient(180deg,rgba(240,197,90,.20),rgba(240,197,90,.06));color:#ffe3a1;font-weight:700;box-shadow:0 0 7px rgba(240,197,90,.16)}
 .chip-row{display:flex;flex-wrap:wrap;gap:5px}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
 .kv:last-child{border-bottom:0}
@@ -254,9 +255,12 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .party-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .party-slot{position:relative;min-height:142px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,37,56,.85),rgba(13,21,34,.92));padding:12px;display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
 .party-slot.empty{border-style:dashed;justify-content:center;flex-direction:column;color:var(--faint);text-align:center;gap:4px}
-.party-slot .info{min-width:0}
+.party-slot .info{flex:1;min-width:0}
 .party-slot .nm{font-family:var(--serif);font-size:14px;color:var(--ink);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .party-slot .x{position:absolute;right:6px;top:6px}
+.party-tags{gap:4px;margin-top:5px}
+.party-tags .tag{font-size:9.5px;padding:1px 5px}
+.avail-card .party-tags{margin-top:4px}
 .synergy-box{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .avail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .avail-card{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.025);text-align:left;min-width:0}
@@ -422,6 +426,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
 .stat-box b{font-family:var(--serif);font-size:16px;color:var(--ink);line-height:1.3}
 .stat-box small{font-size:9px;color:var(--green);margin-left:1px}
 .info-quote{padding:10px 12px;border-left:2px solid var(--gold);background:rgba(201,164,93,.06);border-radius:0 9px 9px 0;font-family:var(--serif);font-size:12.5px;color:var(--ink2);line-height:1.75}
+.info-quote.trait-up{border-left-color:#ffd56b;background:linear-gradient(180deg,rgba(240,197,90,.13),rgba(240,197,90,.03));box-shadow:inset 0 0 0 1px rgba(240,197,90,.28)}
+.info-quote.trait-up b{color:#ffe3a1}
+.io-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.io-head .badge{font-size:9px;padding:1px 5px}
+.io-desc{line-height:1.75}
 .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .equip-row{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap}
 .equip-row .slot{flex:0 0 46px;font-size:10.5px;color:var(--muted)}
@@ -674,6 +683,47 @@ body.modal-open{overflow:hidden}
 .theater.is-done .th-bottom{opacity:0}
 .th-card{position:absolute;left:50%;bottom:76px;transform:translate(-50%,14px);width:min(92%,560px);padding:12px 16px 13px;border-radius:14px;background:linear-gradient(180deg,rgba(22,31,49,.96),rgba(10,15,25,.97));border:1px solid rgba(233,200,119,.42);box-shadow:0 16px 36px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:3;cursor:pointer}
 .th-card.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.th-card.jackpot{border-color:rgba(255,221,126,.92);background:linear-gradient(135deg,rgba(62,45,16,.97),rgba(23,20,14,.97) 48%,rgba(62,45,16,.97));box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 0 1px rgba(255,224,128,.26),0 0 30px rgba(255,200,80,.28);overflow:hidden;animation:thJpGlow 2.4s ease-in-out infinite}
+.th-card.jackpot::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,238,170,.18) 44%,rgba(255,246,210,.42) 50%,rgba(255,238,170,.18) 56%,transparent 80%);transform:translateX(-130%);animation:thJpShine 1.8s ease-in-out .18s infinite;pointer-events:none}
+.th-card.jackpot>*{position:relative;z-index:1}
+@keyframes thJpGlow{0%,100%{box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 0 1px rgba(255,224,128,.26),0 0 26px rgba(255,200,80,.22)}50%{box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 0 1px rgba(255,232,160,.5),0 0 40px rgba(255,205,90,.42)}}
+@keyframes thJpShine{0%{transform:translateX(-130%)}60%,100%{transform:translateX(130%)}}
+.th-jp-gem{display:inline-flex;align-items:center;color:#ffe08a;filter:drop-shadow(0 0 6px rgba(255,205,90,.6))}
+.th-card.jackpot .th-card-head{color:#ffe9a6}
+.th-card.jackpot .th-card-head b{color:#fff0bd;text-shadow:0 0 14px rgba(255,205,90,.45)}
+.th-jp-mult{display:inline-flex;align-items:center;justify-content:center;padding:1px 8px;border-radius:99px;background:linear-gradient(180deg,#ffe9a8,#e2ad4f);color:#3a2509;font-family:var(--serif);font-size:12px;font-weight:700;letter-spacing:.03em;box-shadow:0 0 12px rgba(255,205,90,.35)}
+.th-card.jackpot .th-card-text{color:#f6e9c8}
+.th-jp-gold{color:#ffe08a;font-weight:700}
+.th-card.jackpot .th-card-tap{color:#ffe0a0}
+.room-acc.jackpot{border-color:rgba(255,218,120,.6);background:linear-gradient(180deg,rgba(72,50,18,.24),rgba(20,17,12,.36));box-shadow:0 0 0 1px rgba(255,218,120,.1),0 0 18px rgba(255,200,90,.12)}
+.room-acc.jackpot .facility-icon{color:#ffd76a;filter:drop-shadow(0 0 6px rgba(255,205,90,.55))}
+.round-log .rl-jp{color:#ffe08a;font-weight:700;text-shadow:0 0 12px rgba(255,205,90,.35)}
+.th-card.rare-drop{border-color:rgba(255,221,126,.92);background:linear-gradient(135deg,rgba(58,42,16,.97),rgba(22,18,16,.97) 48%,rgba(54,36,44,.97));box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 0 1px rgba(255,224,128,.26),0 0 30px rgba(255,200,80,.26);overflow:hidden;animation:thJpGlow 2.4s ease-in-out infinite}
+.th-card.rare-drop::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,238,170,.18) 44%,rgba(255,246,210,.42) 50%,rgba(255,238,170,.18) 56%,transparent 80%);transform:translateX(-130%);animation:thJpShine 1.8s ease-in-out .18s infinite;pointer-events:none}
+.th-card.rare-drop>*{position:relative;z-index:1}
+.th-card.rare-drop .th-card-head{color:#ffe9a6}
+.th-card.rare-drop .th-card-head b{color:#fff0bd;text-shadow:0 0 14px rgba(255,205,90,.45)}
+.th-card.rare-drop .th-card-text{color:#f6e9c8}
+.th-rare-stars{display:inline-block;color:#ffe08a;letter-spacing:.06em;font-size:12px;text-shadow:0 0 10px rgba(255,205,90,.35)}
+.rank-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:99px;border:1px solid var(--line2);font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.55;white-space:nowrap}
+.rank-badge.rank-basic{color:var(--muted);background:rgba(255,255,255,.05)}
+.rank-badge.rank-normal{color:#d6d0c2;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.rank-badge.rank-uncommon{color:#a9dfd5;background:rgba(104,181,168,.13);border-color:rgba(104,181,168,.4)}
+.rank-badge.rank-rare{color:#ffe08a;background:linear-gradient(180deg,rgba(255,224,130,.2),rgba(201,164,93,.12));border-color:rgba(255,214,110,.78);box-shadow:0 0 10px rgba(255,205,90,.2)}
+.rank-badge.rank-epic{color:#edd2ff;background:linear-gradient(180deg,rgba(196,150,244,.18),rgba(120,80,180,.12));border-color:rgba(200,150,245,.6)}
+.rank-badge.rank-legend{color:#fff0bd;background:linear-gradient(110deg,rgba(255,224,140,.26),rgba(255,170,220,.18),rgba(150,210,255,.2),rgba(255,224,140,.26));background-size:200% 100%;border-color:rgba(255,224,140,.85);box-shadow:0 0 12px rgba(255,215,120,.3);animation:rankShine 2.8s linear infinite}
+@keyframes rankShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.istars{display:inline-flex;align-items:center;font-size:10.5px;letter-spacing:.02em;line-height:1;white-space:nowrap;color:var(--gold2)}
+.istars .istar-on{color:#ffd76a}
+.istars .istar-off{color:rgba(255,255,255,.18)}
+.inv-item.rare{border-color:rgba(255,220,130,.45);background:linear-gradient(180deg,rgba(80,58,22,.22),rgba(255,255,255,.02));box-shadow:inset 0 0 22px rgba(255,200,90,.06)}
+.room-acc.rare-drop{border-color:rgba(255,220,130,.55);background:linear-gradient(180deg,rgba(80,58,22,.22),rgba(20,17,12,.34));box-shadow:0 0 0 1px rgba(255,218,120,.1),0 0 18px rgba(255,200,90,.12)}
+.room-acc.rare-drop .facility-icon{color:#ffd76a;filter:drop-shadow(0 0 6px rgba(255,205,90,.55))}
+.round-log .rl-rare{color:#ffe08a;font-weight:700;text-shadow:0 0 12px rgba(255,205,90,.35)}
+.rare-name{color:#ffe08a !important;text-shadow:0 0 10px rgba(255,205,90,.35)}
+.btn.pick-rank-rare{color:#ffe08a;border-color:rgba(255,214,110,.48)}
+.btn.pick-rank-epic{color:#edd2ff;border-color:rgba(200,150,245,.48)}
+.btn.pick-rank-legend{color:#fff0bd;border-color:rgba(255,224,140,.65);box-shadow:0 0 10px rgba(255,205,90,.14)}
 .th-card-head{display:flex;align-items:center;gap:7px;color:var(--gold2);font-family:var(--serif);font-size:15.5px;letter-spacing:.04em;margin-bottom:5px}
 .th-card-head svg{flex:0 0 auto}
 .th-card-head b{font-weight:700}
@@ -1105,6 +1155,29 @@ body.modal-open{overflow:hidden}
   .quest-card{padding:12px}
 }
 
+/* ---------- Finance: week-over-week comparison ---------- */
+.fcmp-card .card-head{flex-wrap:wrap;gap:6px}
+.fcmp-span{white-space:normal;text-align:right}
+.fcmp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:2px}
+.fcmp-item{min-width:0;padding:12px 13px;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.fcmp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fcmp-label{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.fcmp-delta{margin-left:auto;font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fcmp-delta.good{color:var(--green)}
+.fcmp-delta.bad{color:var(--red)}
+.fcmp-delta.flat{color:var(--muted)}
+.fcmp-nums{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.fcmp-nums .fcmp-arrow{color:var(--faint);font-size:11px}
+.fcmp-nums .fcmp-now{color:var(--ink);font-weight:600;white-space:nowrap}
+.fcmp-sub{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.fcmp-note{margin-top:9px;line-height:1.6}
+@media (max-width:760px){
+  .fcmp-grid{grid-template-columns:1fr;gap:8px}
+  .fcmp-item{padding:10px 12px}
+  .fcmp-head{gap:6px}
+  .fcmp-delta{font-size:16px}
+}
+
 </style>
 </head>
 <body>
@@ -1144,29 +1217,60 @@ const CLASSES = {
   bard: { name: "吟遊詩人", role: "support", roleLabel: "支援役", desc: "歌と機転で仲間を奮い立たせ、戦場の空気を変える。", skill: "鼓舞・妨害", color: "#d88ca8", mods: { hp: 2, atk: 1, def: 0, str: 0, agi: 2, int: 1, spi: 2, dex: 2, luck: 3, mag: 2 }, growth: { hp: 2.2, atk: 0.5, def: 0.5, str: 0.2, agi: 0.8, int: 0.6, spi: 0.9, dex: 0.7, luck: 0.6, mag: 0.7 } }
 };
 
-const PERSONALITIES = {
-  brave: { name: "勇敢", desc: "強敵に真っ向から挑む。攻撃+5%、仲間をかばいやすい。" },
-  coward: { name: "臆病", desc: "危険を察知して早めに退きたがる。撤退基準+8%、瀕死時は攻撃-10%。" },
-  greedy: { name: "強欲", desc: "宝箱を必ず開けたがる。報酬+12%だが罠の危険も増す。" },
-  cautious: { name: "慎重", desc: "罠を見抜き身を守る。防御+8%、罠回避+15%、攻撃-5%。" },
-  reckless: { name: "無謀", desc: "深追いを厭わない。攻撃+12%だが受けるダメージ+8%。" },
-  loyal: { name: "忠誠心が高い", desc: "仲間思いで契約更新に応じやすい。かばう意識が強い。" },
-  ambitious: { name: "野心家", desc: "上を目指し成長意欲が高い。獲得経験値+8%。" },
-  selfish: { name: "自己中心的", desc: "自分の身が第一。仲間をかばわず、連携もやや苦手。" },
-  calm: { name: "冷静沈着", desc: "どんな窮地でも動じない。会心の一撃を受けにくい。" },
-  kind: { name: "協調的", desc: "誰とでも打ち解ける。仲間の回復量+8%、友情が育ちやすい。" }
-};
+/* 性格：すべての性格に上位互換（ID末尾 _plus、tier 2）がある */
+const PERSONALITY_DEFS = [
+  { id: "brave", name: "勇敢", desc: "強敵に真っ向から挑む。攻撃+5%。", upName: "勇猛果敢", upDesc: "強敵に怯まず斬り込む。攻撃+10%。" },
+  { id: "coward", name: "臆病", desc: "危険を察知して早めに退きたがる。撤退基準+8%、瀕死時は攻撃-10%。", upName: "思慮深い策士", upDesc: "危険を察知しつつも踏みとどまる。撤退基準+8%、防御+6%、瀕死時の攻撃低下は-5%。" },
+  { id: "greedy", name: "強欲", desc: "宝箱を必ず開けたがる。報酬+12%だが罠の危険も増す。", upName: "大商人の才", upDesc: "財宝への執着が鋭い。報酬+20%、宝箱の罠にかかりにくい。" },
+  { id: "cautious", name: "慎重", desc: "罠を見抜き身を守る。防御+8%、罠回避+15%、攻撃-5%。", upName: "堅牢な守り手", upDesc: "盤石の備えで危険を避ける。防御+14%、罠回避+22%、攻撃-2%。" },
+  { id: "reckless", name: "無謀", desc: "深追いを厭わない。攻撃+12%だが受けるダメージ+8%。", upName: "破竹の勢い", upDesc: "止まらぬ攻勢で敵を圧倒する。攻撃+18%、受けるダメージ+4%。" },
+  { id: "loyal", name: "忠誠心が高い", desc: "仲間思いで契約更新に応じやすい。契約更新成功率+6%、初期忠誠心も高め。", upName: "揺るぎない忠誠", upDesc: "一度誓った主にはどこまでも尽くす。契約更新成功率+10%、初期忠誠心もさらに高い。" },
+  { id: "ambitious", name: "野心家", desc: "上を目指し成長意欲が高い。獲得経験値+8%。", upName: "覇道を征く者", upDesc: "高みへの渇望が成長を加速させる。獲得経験値+14%。" },
+  { id: "selfish", name: "自己中心的", desc: "自分の身が第一。仲間をかばうことは少なく、契約更新もやや不利。", upName: "独立独歩", upDesc: "我が道を貫きつつ、仲間の危機には手を貸す。かばう確率が上がり、契約更新の不利もない。" },
+  { id: "calm", name: "冷静沈着", desc: "どんな窮地でも動じない。会心の一撃を受けにくい（軽減50%）。", upName: "泰然自若", upDesc: "何事にも動じない境地。会心の一撃をさらに受けにくい（軽減65%）。" },
+  { id: "kind", name: "協調的", desc: "誰とでも打ち解ける。仲間の回復量+8%、友情が育ちやすい。", upName: "慈愛の心", upDesc: "深い思いやりで仲間を包む。仲間の回復量+14%、友情がより育ちやすい。" }
+];
+const PERSONALITIES = {};
+const BASE_PERSONALITY_IDS = [];
+for (const d of PERSONALITY_DEFS) {
+  BASE_PERSONALITY_IDS.push(d.id);
+  PERSONALITIES[d.id] = { id: d.id, name: d.name, desc: d.desc, tier: 1, baseId: d.id, superiorId: d.id + "_plus" };
+  PERSONALITIES[d.id + "_plus"] = { id: d.id + "_plus", name: d.upName, desc: d.upDesc, tier: 2, baseId: d.id, superiorId: null };
+}
 
-const TRAITS = {
-  fortune: { name: "財運", desc: "宝箱や報酬で得るゴールド+20%。" },
-  iron_will: { name: "鉄の意志", desc: "戦闘不能からの生還率+8%。" },
-  tough: { name: "不屈の肉体", desc: "負傷の療養期間が1週短くなる。" },
-  prodigy: { name: "才覚", desc: "獲得経験値+15%。" },
-  survivor: { name: "危機回避", desc: "受けるダメージ-5%。" },
-  negotiator: { name: "交渉上手", desc: "契約更新の成功率+10%。" },
-  inspiring: { name: "鼓舞する者", desc: "共に戦う仲間の攻撃+5%。" },
-  healer_hand: { name: "癒やしの手", desc: "回復魔法の効果+15%。" }
-};
+/* 特性：すべての特性に上位互換（ID末尾 _plus、tier 2）がある。
+   素質Aは2つ、Sは3つ持つ（rollTraitIds で付与）。 */
+const TRAIT_DEFS = [
+  { id: "fortune", name: "財運", desc: "遠征で得るゴールド+20%。", upName: "黄金の財運", upDesc: "遠征で得るゴールド+35%。" },
+  { id: "iron_will", name: "鉄の意志", desc: "迷宮で倒れた時の生還率+8%。", upName: "不滅の意志", upDesc: "迷宮で倒れた時の生還率+15%。" },
+  { id: "tough", name: "不屈の肉体", desc: "負傷の療養期間が1週短くなる。", upName: "鋼の肉体", upDesc: "負傷の療養期間が2週短くなる（最短1週）。" },
+  { id: "prodigy", name: "才覚", desc: "獲得経験値+15%。", upName: "天才の才", upDesc: "獲得経験値+25%。" },
+  { id: "survivor", name: "危機回避", desc: "受けるダメージ-5%。", upName: "不落の守り", upDesc: "受けるダメージ-10%。" },
+  { id: "negotiator", name: "交渉上手", desc: "契約更新の成功率+10%。", upName: "大交渉人", upDesc: "契約更新の成功率+18%。" },
+  { id: "inspiring", name: "鼓舞する者", desc: "共に戦う仲間の攻撃+5%。", upName: "戦場の旗手", upDesc: "共に戦う仲間の攻撃+9%。" },
+  { id: "healer_hand", name: "癒やしの手", desc: "回復魔法の効果+15%。", upName: "奇跡の手", upDesc: "回復魔法の効果+25%。" },
+  { id: "trap_sense", name: "罠察知", desc: "遠征パーティの罠回避+10%。", upName: "罠師の勘", upDesc: "遠征パーティの罠回避+18%。" },
+  { id: "treasure_luck", name: "宝探しの勘", desc: "宝箱や隠し部屋で装備を見つけやすい（装備発見率+6%）。", upName: "伝説の探索者", upDesc: "装備発見率+12%、隠し部屋の発見率+8%。" },
+  { id: "pathfinder", name: "先読みの勘", desc: "隠し部屋・謎解きの成功率+8%。", upName: "導きの星", upDesc: "隠し部屋・謎解きの成功率+15%。" },
+  { id: "martial", name: "武芸の才", desc: "物理攻撃の与ダメージ+8%。", upName: "剣聖の極み", upDesc: "物理攻撃の与ダメージ+14%。" },
+  { id: "arcanist", name: "魔力の理", desc: "魔法攻撃の与ダメージ+8%。", upName: "大魔導の粋", upDesc: "魔法攻撃の与ダメージ+14%。" },
+  { id: "keen_eye", name: "会心の勘", desc: "会心率+6%。", upName: "必中の瞳", upDesc: "会心率+10%。" },
+  { id: "vitality", name: "活力の源", desc: "回復薬の回復量+20%。", upName: "尽きぬ命", upDesc: "回復薬の回復量+35%。" },
+  { id: "quest_ace", name: "街の仕事人", desc: "街のクエストの報酬+15%。", upName: "街の名請負人", upDesc: "街のクエストの報酬+25%。" },
+  { id: "mentor", name: "導き手", desc: "在籍しているだけで、ギルドの訓練・修練場の獲得経験値+6%。", upName: "名指導者", upDesc: "在籍しているだけで、ギルドの訓練・修練場の獲得経験値+10%。" },
+  { id: "manager", name: "経営の才", desc: "在籍しているだけで、施設の維持費-5%。", upName: "経営の達人", upDesc: "在籍しているだけで、施設の維持費-10%。" },
+  { id: "charisma", name: "求心力", desc: "自分を雇用する時の契約金-10%。", upName: "カリスマ", upDesc: "自分を雇用する時の契約金-18%。" },
+  { id: "night_eye", name: "夜目", desc: "暗闇でも視界を失わない（暗闇の命中低下を無効化）。", upName: "常夜の瞳", upDesc: "暗闇の命中低下を無効化し、暗闇での与ダメージ+10%。" },
+  { id: "wildborn", name: "野性の適応", desc: "極寒の敏捷低下と高温・毒霧のダメージを半減する。", upName: "過酷環境の申し子", upDesc: "極寒の敏捷低下と高温・毒霧のダメージを無効化する。" },
+  { id: "veteran", name: "歴戦の勘", desc: "リーグ決戦で倒れた時の怪我率-20%。", upName: "歴戦の英雄", upDesc: "リーグ決戦で倒れた時の怪我率-40%。" }
+];
+const TRAITS = {};
+const BASE_TRAIT_IDS = [];
+for (const d of TRAIT_DEFS) {
+  BASE_TRAIT_IDS.push(d.id);
+  TRAITS[d.id] = { id: d.id, name: d.name, desc: d.desc, tier: 1, baseId: d.id, superiorId: d.id + "_plus" };
+  TRAITS[d.id + "_plus"] = { id: d.id + "_plus", name: d.upName, desc: d.upDesc, tier: 2, baseId: d.id, superiorId: null };
+}
 
 const ENVS = {
   dark: { name: "暗闇", cls: "env-dark", color: "#6d63c9", desc: "人間は視界を奪われ攻撃が当たりにくい。エルフとドワーフは暗視で影響を受けない。", short: "人間の命中低下／エルフ・ドワーフは無効" },
@@ -1201,11 +1305,25 @@ const ROOMS = {
   treasure: { title: "宝箱", icon: "gem", score: 5 },
   trap: { title: "罠", icon: "alert", score: 5 },
   rest: { title: "休憩所", icon: "tent", score: 5 },
+  spring: { title: "回復の泉", icon: "droplet", score: 5 },
+  camp: { title: "キャンプ広場", icon: "campfire", score: 5 },
   secret: { title: "隠し部屋", icon: "key", score: 5 },
   merchant: { title: "旅の商人", icon: "store", score: 5 },
   puzzle: { title: "謎解き", icon: "scroll", score: 5 },
   event: { title: "不思議な祭壇", icon: "spark", score: 5 }
 };
+
+/* ダンジョンの罠。出現する罠は部屋ごとにランダムで、対象・ダメージ・回避の得意分野が異なる。 */
+const DUNGEON_TRAPS = [
+  { id: "arrows", name: "矢の罠", desc: "天井の無数の穴から矢が降り注ぐ", aoe: false, dmgMin: 0.14, dmgMax: 0.23, injure: 0.32, check: "dex", avoidMod: 0 },
+  { id: "pit", name: "落とし穴", desc: "足元の床が抜け、棘の底へ落下する", aoe: false, dmgMin: 0.20, dmgMax: 0.30, injure: 0.42, check: "dex", avoidMod: -0.04 },
+  { id: "flame", name: "炎の罠", desc: "床の細孔から灼熱の炎が噴き出す", aoe: true, dmgMin: 0.10, dmgMax: 0.17, injure: 0.14, check: "dex", avoidMod: -0.02 },
+  { id: "poison", name: "毒霧の罠", desc: "緑色の毒霧が部屋いっぱいに立ち込める", aoe: true, dmgMin: 0.07, dmgMax: 0.13, injure: 0.18, check: "int", avoidMod: 0 },
+  { id: "rock", name: "落石の罠", desc: "天井の岩盤が崩れ落ちる", aoe: true, dmgMin: 0.11, dmgMax: 0.19, injure: 0.18, check: "dex", avoidMod: -0.02 },
+  { id: "rune", name: "爆裂ルーン", desc: "床の魔法陣が眩く爆発する", aoe: true, dmgMin: 0.13, dmgMax: 0.21, injure: 0.16, check: "int", avoidMod: 0.04 }
+];
+/* 特殊部屋の抽選。罠・キャンプ・泉が出現しやすく、ボスと最終決戦の構成は変えない。 */
+const DUNGEON_SPECIAL_WEIGHTS = [["trap", 34], ["camp", 24], ["spring", 22], ["treasure", 14], ["secret", 6], ["merchant", 6], ["puzzle", 6], ["event", 6]];
 
 const ENEMIES = {
   dark: { normal: ["影狼", "闇コウモリ", "腐食グール"], elite: "深淵の騎士", boss: "黒騎士グロム", special: "黒焔斬り", specialType: "aoe", gimmick: "3ラウンドごとに全体攻撃《黒焔斬り》" },
@@ -1223,7 +1341,7 @@ const FACILITY_MAX_LEVEL = 5;
 /* クエスト受付所：依頼枠と基本売上（Lv.1〜5）。毎週の売上 = 基本売上 ×（1＋評判/100）。 */
 const QUEST_DESK_SLOTS = [1, 2, 3, 4, 5];
 const QUEST_DESK_REV = [12, 22, 34, 48, 60];
-const QUEST_DESK_UPKEEP = [4, 9, 15, 22, 30];
+const QUEST_DESK_UPKEEP = [2, 5, 8, 11, 15];
 const QUEST_DESK_COST = [0, 240, 420, 640, 900];
 /* 街のクエスト：受付所レベルごとの掲載枠（Lv.1〜5）と、毎週追加される依頼の種類・期間別の報酬範囲 */
 const CITY_QUEST_CATS = {
@@ -1254,12 +1372,12 @@ const CITY_QUEST_POOL = [
   { id: "pilgrim_escort", cat: "escort", title: "巡礼者の同行", desc: "隣町の神殿まで向かう神官や巡礼者の安全な移動のサポート。" }
 ];
 const FACILITIES = [
-  { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。", levels: [{ cost: 0, upkeep: 8, effect: "訓練・遠征の経験値 +0%" }, { cost: 260, upkeep: 14, effect: "訓練・遠征の経験値 +15%" }, { cost: 400, upkeep: 17, effect: "訓練・遠征の経験値 +22%" }, { cost: 540, upkeep: 20, effect: "訓練・遠征の経験値 +28%" }, { cost: 720, upkeep: 22, effect: "訓練・遠征の経験値 +35%" }] },
-  { id: "infirmary", name: "療養所", icon: "heart", desc: "傷ついた冒険者を癒やす設備。治療費が下がり、戦闘不能からの生還率が上がる。拡張すると遠征に持ち込める回復薬の数も増える。", levels: [{ cost: 0, upkeep: 8, effect: "生還率 +0%／治療費 -0G／携行薬 3個" }, { cost: 280, upkeep: 15, effect: "生還率 +5%／治療費 -10G／携行薬 4個" }, { cost: 420, upkeep: 18, effect: "生還率 +10%／治療費 -13G／携行薬 5個" }, { cost: 560, upkeep: 21, effect: "生還率 +15%／治療費 -17G／携行薬 6個" }, { cost: 740, upkeep: 24, effect: "生還率 +20%／治療費 -20G・療養が早まる／携行薬 8個" }] },
-  { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。酒場に並ぶ人材の質と数が上がる。", levels: [{ cost: 0, upkeep: 6, effect: "酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 12, effect: "酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 15, effect: "酒場枠 6人／血脈出現 +10%" }, { cost: 530, upkeep: 18, effect: "酒場枠 7人／血脈出現 +12%" }, { cost: 680, upkeep: 20, effect: "酒場枠 7人／血脈出現 +14%" }] },
+  { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。", levels: [{ cost: 0, upkeep: 4, effect: "訓練・遠征の経験値 +0%" }, { cost: 260, upkeep: 7, effect: "訓練・遠征の経験値 +15%" }, { cost: 400, upkeep: 9, effect: "訓練・遠征の経験値 +22%" }, { cost: 540, upkeep: 10, effect: "訓練・遠征の経験値 +28%" }, { cost: 720, upkeep: 11, effect: "訓練・遠征の経験値 +35%" }] },
+  { id: "infirmary", name: "療養所", icon: "heart", desc: "傷ついた冒険者を癒やす設備。治療費が下がり、戦闘不能からの生還率が上がる。拡張すると遠征に持ち込める回復薬の数も増える。", levels: [{ cost: 0, upkeep: 4, effect: "生還率 +0%／治療費 -0G／携行薬 3個" }, { cost: 280, upkeep: 8, effect: "生還率 +5%／治療費 -10G／携行薬 4個" }, { cost: 420, upkeep: 9, effect: "生還率 +10%／治療費 -13G／携行薬 5個" }, { cost: 560, upkeep: 11, effect: "生還率 +15%／治療費 -17G／携行薬 6個" }, { cost: 740, upkeep: 12, effect: "生還率 +20%／治療費 -20G・療養が早まる／携行薬 8個" }] },
+  { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。酒場に並ぶ人材の質と数が上がる。", levels: [{ cost: 0, upkeep: 3, effect: "酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 6, effect: "酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 8, effect: "酒場枠 6人／血脈出現 +10%" }, { cost: 530, upkeep: 9, effect: "酒場枠 7人／血脈出現 +12%" }, { cost: 680, upkeep: 10, effect: "酒場枠 7人／血脈出現 +14%" }] },
   { id: "questdesk", name: "クエスト受付所", icon: "scroll", desc: "街の民から寄せられるおつかい・採集・討伐・雑用・護衛の依頼を受け付ける窓口。拡張すると街のクエストの掲載枠と受付所の売上が増えるが維持費も上がる。売上はギルドの評判が高いほど伸びる（評判100で2倍）。街の依頼は毎週1〜2件追加され、期間は1〜3週間。控えの冒険者がこなすと期間に応じた報酬（1週間100〜150G、2週間180〜220G、3週間270〜310G）を得られる。", levels: QUEST_DESK_REV.map((rev, i) => ({ cost: QUEST_DESK_COST[i], upkeep: QUEST_DESK_UPKEEP[i], effect: `街のクエスト枠 ${QUEST_DESK_SLOTS[i]}件／売上 ${rev}G（評判で最大2倍）` })) },
-  { id: "chapel", name: "ギルド礼拝堂", icon: "spark", desc: "英雄たちの武勇を称える聖所。遠征成功時の評判が上がり、信者たちからのお布施が毎週の収入になる。", levels: [{ cost: 0, upkeep: 5, effect: "遠征成功時の評判 +1／お布施 +15G/週" }, { cost: 240, upkeep: 11, effect: "遠征成功時の評判 +2／お布施 +32G/週" }, { cost: 380, upkeep: 14, effect: "遠征成功時の評判 +2・引退勧告がやや和らぐ／お布施 +54G/週" }, { cost: 500, upkeep: 16, effect: "遠征成功時の評判 +3・引退勧告がやや和らぐ／お布施 +80G/週" }, { cost: 640, upkeep: 18, effect: "遠征成功時の評判 +3・引退勧告が和らぐ／お布施 +110G/週" }] },
-  { id: "guildhall", name: "ギルド本館", icon: "shield", desc: "ギルドの心臓部。拡張すると団員枠が増えるが、毎週の維持費もかさむ。Lv.2で修練場が併設され、拡張に応じて師範を雇えるようになる（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。", levels: [{ cost: 0, upkeep: 10, effect: "団員枠 6人／維持費 10G/週" }, { cost: 340, upkeep: 20, effect: "団員枠 8人／維持費 20G/週／修練場を併設（師範1人）" }, { cost: 560, upkeep: 30, effect: "団員枠 9人／維持費 30G/週／師範2人" }, { cost: 820, upkeep: 42, effect: "団員枠 10人／維持費 42G/週／師範3人" }, { cost: 1100, upkeep: 56, effect: "団員枠 11人／維持費 56G/週" }, { cost: 1400, upkeep: 72, effect: "団員枠 12人／維持費 72G/週／師範3人" }] }
+  { id: "chapel", name: "ギルド礼拝堂", icon: "spark", desc: "英雄たちの武勇を称える聖所。遠征成功時の評判が上がり、信者たちからのお布施が毎週の収入になる。", levels: [{ cost: 0, upkeep: 3, effect: "遠征成功時の評判 +1／お布施 +15G/週" }, { cost: 240, upkeep: 6, effect: "遠征成功時の評判 +2／お布施 +32G/週" }, { cost: 380, upkeep: 7, effect: "遠征成功時の評判 +2・引退勧告がやや和らぐ／お布施 +54G/週" }, { cost: 500, upkeep: 8, effect: "遠征成功時の評判 +3・引退勧告がやや和らぐ／お布施 +80G/週" }, { cost: 640, upkeep: 9, effect: "遠征成功時の評判 +3・引退勧告が和らぐ／お布施 +110G/週" }] },
+  { id: "guildhall", name: "ギルド本館", icon: "shield", desc: "ギルドの心臓部。拡張すると団員枠が増えるが、毎週の維持費もかさむ。Lv.2で修練場が併設され、拡張に応じて師範を雇えるようになる（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。", levels: [{ cost: 0, upkeep: 5, effect: "団員枠 6人／維持費 5G/週" }, { cost: 340, upkeep: 10, effect: "団員枠 8人／維持費 10G/週／修練場を併設（師範1人）" }, { cost: 560, upkeep: 15, effect: "団員枠 9人／維持費 15G/週／師範2人" }, { cost: 820, upkeep: 21, effect: "団員枠 10人／維持費 21G/週／師範3人" }, { cost: 1100, upkeep: 28, effect: "団員枠 11人／維持費 28G/週" }, { cost: 1400, upkeep: 36, effect: "団員枠 12人／維持費 36G/週／師範3人" }] }
 ];
 /* 施設レベル別の効果値（Lv.1〜5。ギルド本館のみLv.1〜6）。数値の唯一の情報源。 */
 const HALL_ROSTER = [6, 8, 9, 10, 11, 12];
@@ -1271,6 +1389,8 @@ const INFIRM_TREAT = [0, 10, 13, 17, 20];
 const INFIRM_POTIONS = [3, 4, 5, 6, 8];
 const TAVERN_MARKET_COUNT = [5, 6, 6, 7, 7];
 const TAVERN_LEGACY_CHANCE = [0.04, 0.08, 0.11, 0.125, 0.14];
+/* 冒険者酒場「顔ぶれを変える」の週内料金。4回目以降は1000G、週が変わると30Gに戻る。 */
+const MARKET_REFRESH_COSTS = [30, 100, 500, 1000];
 const TAVERN_POT_BONUS = [0, 0.035, 0.05, 0.06, 0.07];
 const CHAPEL_REP = [1, 2, 2, 3, 3];
 const CHAPEL_CALM = [0, 0.015, 0.021, 0.026, 0.03];
@@ -1303,7 +1423,10 @@ const SENSEI_BACKGROUNDS = [
 const CITY_PROJECTS = [
   { id: "trade_road", name: "交易路の整備", cost: 380, desc: "街道を整え、隊商が行き交うようにする。毎週の基本収入が永久に+18G。", effect: "基本収入 +18G" },
   { id: "academy", name: "王立学院への寄付", cost: 460, desc: "学院に書物と学金を贈る。訓練で得る経験値が永久に+10%。", effect: "訓練経験値 +10%" },
-  { id: "grand_arena", name: "市民闘技場の建設", cost: 540, desc: "市民が集う闘技場を建て、ギルドの名を広める。評判が永久に+6。", effect: "評判 +6" }
+  { id: "grand_arena", name: "市民闘技場の建設", cost: 540, desc: "市民が集う闘技場を建て、ギルドの名を広める。評判が永久に+6。", effect: "評判 +6" },
+  { id: "royal_clinic", name: "王都の療養院", cost: 420, desc: "王都の療養院に寄付し、療養環境を整える。怪我の療養に必要な週数が永久に1週短縮される（最短1週）。", effect: "療養期間 -1週" },
+  { id: "royal_exchange", name: "王都の交易所", cost: 480, desc: "王都の交易所に投資し、迷宮で見つけた宝物を高く売れるようにする。迷宮で得るゴールドが永久に+10%。", effect: "迷宮ゴールド +10%" },
+  { id: "royal_library", name: "王都の大図書館", cost: 520, desc: "王都の大図書館に書物と学金を贈る。遠征で得る経験値が永久に+10%。", effect: "遠征経験値 +10%" }
 ];
 
 const PATRON_TEMPLATES = [
@@ -1329,6 +1452,7 @@ const DANGERS = {
 
 const RETREAT_OPTIONS = [20, 35, 50, 0];
 const ROLES = { tank: "盾役", dps: "攻撃役", support: "支援役" };
+const ROLE_ORDER = { tank: 0, dps: 1, support: 2 };
 const DIVISION_NAMES = ["第1リーグ《竜冠》", "第2リーグ《黄金》", "第3リーグ《紅蓮》", "第4リーグ《蒼嵐》", "第5リーグ《銀風》", "第6リーグ《黎明》"];
 const DIVISION_SHORT = ["1部", "2部", "3部", "4部", "5部", "6部"];
 /* リーグごとのPT人数（0=第1リーグ … 5=第6リーグ）。1部・2部は6人PT、3部・4部は5人PT、5部・6部は4人PT。 */
@@ -1409,8 +1533,44 @@ const ITEM_TEMPLATES = [
   { key: "aegis_maul", name: "不落の戦鎚", slot: "weapon", tier: 4, price: 1180, bonuses: { atk: 11, def: 17, hp: 18 }, classes: ["guardian"], desc: "いかなる攻撃も通さぬと謳われる戦鎚。" },
   { key: "eternity_lute", name: "永劫のリュート", slot: "weapon", tier: 4, price: 1120, bonuses: { mag: 11, spi: 9, luck: 4 }, classes: ["bard"], desc: "時を超えて歌い継がれる禁断の旋律。" },
   { key: "eternal_aegis", name: "永遠の守護鎧", slot: "armor", tier: 4, price: 1350, bonuses: { def: 20, hp: 40, spi: 3 }, classes: null, desc: "日輪の如く輝く、英雄だけが纏える鎧。" },
-  { key: "dream_scale", name: "竜夢の鱗", slot: "accessory", tier: 4, price: 1300, bonuses: { atk: 9, def: 8, mag: 9, spi: 5, luck: 4, hp: 20 }, classes: null, desc: "竜の夢そのものが結晶した、最後の至宝。" }
+  { key: "dream_scale", name: "竜夢の鱗", slot: "accessory", tier: 4, price: 1300, bonuses: { atk: 9, def: 8, mag: 9, spi: 5, luck: 4, hp: 20 }, classes: null, desc: "竜の夢そのものが結晶した、最後の至宝。" },
+  { key: "oak_buckler", name: "樫の小盾", slot: "armor", tier: 1, price: 100, bonuses: { def: 4, hp: 2 }, classes: null, desc: "樫の板を重ねた、軽くて扱いやすい盾代わりの防具。" },
+  { key: "pilgrim_cloak", name: "巡礼者の外套", slot: "armor", tier: 1, price: 95, bonuses: { def: 2, hp: 4, spi: 2 }, classes: null, desc: "長い旅路を支える厚手の外套。" },
+  { key: "hunter_belt", name: "狩人の革帯", slot: "accessory", tier: 1, price: 95, bonuses: { agi: 2, luck: 1, hp: 4 }, classes: null, desc: "道具をぶら下げる便利な革帯。" },
+  { key: "prayer_beads", name: "祈りの数珠", slot: "accessory", tier: 1, price: 100, bonuses: { spi: 3, int: 1 }, classes: null, desc: "心を落ち着ける木の数珠。" },
+  { key: "sacred_mace", name: "聖銀の槌", slot: "weapon", tier: 2, price: 300, bonuses: { atk: 3, mag: 6, spi: 3 }, classes: ["paladin", "priest"], desc: "聖なる力が宿る銀の槌。" },
+  { key: "scout_jerkin", name: "斥候の胴衣", slot: "armor", tier: 2, price: 250, bonuses: { def: 4, hp: 8, agi: 3 }, classes: null, desc: "身軽さを保てるよう工夫された胴衣。" },
+  { key: "scholar_lens", name: "学者の単眼鏡", slot: "accessory", tier: 2, price: 260, bonuses: { int: 4, spi: 1 }, classes: null, desc: "細かな文字も見通す魔法の単眼鏡。" },
+  { key: "berserker_ring", name: "闘士の指輪", slot: "accessory", tier: 2, price: 240, bonuses: { atk: 4, str: 2, hp: 6 }, classes: null, desc: "闘いの昂りを宿す太い指輪。" },
+  { key: "oath_hammer", name: "聖騎士の戦鎚", slot: "weapon", tier: 3, price: 640, bonuses: { atk: 9, def: 6, mag: 4, spi: 2 }, classes: ["paladin", "priest"], desc: "誓いを力に変える重厚な戦鎚。" },
+  { key: "moonlit_mantle", name: "月影の外套", slot: "armor", tier: 3, price: 720, bonuses: { def: 9, hp: 20, agi: 5, luck: 3 }, classes: null, desc: "月明かりに溶け込む薄絹の外套。" },
+  { key: "archmage_orb", name: "大賢者の宝珠", slot: "accessory", tier: 3, price: 690, bonuses: { mag: 7, int: 4, spi: 3 }, classes: null, desc: "澄み切った魔力が揺らめく宝珠。" },
+  { key: "aegis_pendant", name: "守護神の首飾り", slot: "accessory", tier: 3, price: 680, bonuses: { def: 6, hp: 18, spi: 3 }, classes: null, desc: "守りの加護を授ける古い首飾り。" },
+  { key: "judgment_lance", name: "審判の聖槍", slot: "weapon", tier: 4, price: 1200, bonuses: { atk: 15, def: 8, mag: 6, spi: 4 }, classes: ["paladin", "priest"], desc: "罪を断ち切る光の槍。" },
+  { key: "starlight_robe", name: "星光の法衣", slot: "armor", tier: 4, price: 1280, bonuses: { def: 13, hp: 32, int: 6, mag: 6, spi: 4 }, classes: null, desc: "星の瞬きを纏う高位の法衣。" },
+  { key: "phoenix_crown", name: "不死鳥の冠", slot: "accessory", tier: 4, price: 1220, bonuses: { spi: 8, int: 4, luck: 5, hp: 18 }, classes: null, desc: "炎の中で何度も蘇る者の証。" },
+  { key: "titan_bracer", name: "巨神の腕輪", slot: "accessory", tier: 4, price: 1240, bonuses: { atk: 10, str: 5, def: 6, hp: 20 }, classes: null, desc: "巨人の力が宿る重い腕輪。" },
+  { key: "radiant_sword", name: "聖王の光剣", slot: "weapon", tier: 5, price: 1850, bonuses: { atk: 24, str: 5, spi: 4 }, classes: ["knight", "warrior", "paladin"], desc: "王国の理想が形となった、眩い光の剣。" },
+  { key: "cosmic_staff", name: "星海の創杖", slot: "weapon", tier: 5, price: 1880, bonuses: { mag: 25, int: 7, spi: 5 }, classes: ["mage", "priest", "druid"], desc: "星の海から力を引き出す究極の杖。" },
+  { key: "tempest_bow", name: "天嵐の神弓", slot: "weapon", tier: 5, price: 1860, bonuses: { atk: 21, agi: 11, luck: 4 }, classes: ["ranger"], desc: "天の嵐を矢に込める伝説の弓。" },
+  { key: "world_maul", name: "創世の大戦鎚", slot: "weapon", tier: 5, price: 1880, bonuses: { atk: 16, def: 23, hp: 30 }, classes: ["guardian"], desc: "世界の礎を砕くほどの重さを持つ戦鎚。" },
+  { key: "eternal_requiem", name: "終天のリュート", slot: "weapon", tier: 5, price: 1820, bonuses: { mag: 16, spi: 12, luck: 7, int: 3 }, classes: ["bard"], desc: "世界の終わりに響くという禁断の調べ。" },
+  { key: "celestial_armor", name: "天穹の聖鎧", slot: "armor", tier: 5, price: 2100, bonuses: { def: 27, hp: 55, spi: 5 }, classes: null, desc: "天穹そのものに守られた英雄の鎧。" },
+  { key: "astral_robe", name: "星幽の法衣", slot: "armor", tier: 5, price: 2050, bonuses: { def: 12, hp: 28, int: 7, mag: 7, spi: 4 }, classes: null, desc: "星幽の彼方から織り上げた法衣。" },
+  { key: "world_ring", name: "万象の指輪", slot: "accessory", tier: 5, price: 1950, bonuses: { atk: 8, def: 8, mag: 8, int: 4, spi: 4, luck: 4 }, classes: null, desc: "あらゆる力が通うという伝説の指輪。" },
+  { key: "dragon_crown", name: "竜王の冠", slot: "accessory", tier: 5, price: 2200, bonuses: { atk: 12, def: 11, mag: 11, spi: 7, hp: 25 }, classes: null, desc: "竜王が戴いたとされる黄金の冠。" },
+  { key: "fate_compass", name: "運命の羅針盤", slot: "accessory", tier: 5, price: 1900, bonuses: { luck: 13, agi: 7, int: 3 }, classes: null, desc: "進むべき道を示す、運命の羅針盤。" }
 ];
+const ITEM_RANKS = [
+  { tier: 0, key: "basic", name: "支給品", cls: "rank-basic", stars: 0, rare: false, dropWeight: 0 },
+  { tier: 1, key: "normal", name: "ノーマル", cls: "rank-normal", stars: 1, rare: false, dropWeight: 100 },
+  { tier: 2, key: "uncommon", name: "アンコモン", cls: "rank-uncommon", stars: 2, rare: false, dropWeight: 48 },
+  { tier: 3, key: "rare", name: "レア", cls: "rank-rare", stars: 3, rare: true, dropWeight: 18 },
+  { tier: 4, key: "epic", name: "エピック", cls: "rank-epic", stars: 4, rare: true, dropWeight: 6 },
+  { tier: 5, key: "legend", name: "レジェンド", cls: "rank-legend", stars: 5, rare: true, dropWeight: 2 }
+];
+const ITEM_MAX_TIER = 5;
+const ITEM_MAX_STARS = 5;
 
 const STAT_KEYS = ["hp", "atk", "def", "str", "agi", "int", "spi", "dex", "luck", "mag"];
 const STAT_NAMES = { hp: "HP", atk: "攻撃", def: "防御", str: "筋力", agi: "敏捷", int: "知力", spi: "精神", dex: "器用", luck: "運", mag: "魔法" };
@@ -1503,6 +1663,107 @@ function gradeBadge(p) {
   return `<span class="badge ${cls}" title="潜在能力">素質 ${g}</span>`;
 }
 function stars(n) { return "★".repeat(clamp(Math.round(n), 1, 5)) + "☆".repeat(5 - clamp(Math.round(n), 1, 5)); }
+
+/* ---------- 特性・性格（複数特性・上位互換） ---------- */
+function persBase(id) {
+  const p = PERSONALITIES[id];
+  return p ? p.baseId : String(id || "").replace(/_plus$/, "");
+}
+function traitBase(id) {
+  const t = TRAITS[id];
+  return t ? t.baseId : String(id || "").replace(/_plus$/, "");
+}
+function persTierOf(x) {
+  const d = PERSONALITIES[x && x.personality];
+  return d ? d.tier : 1;
+}
+function hasPers(x, baseId) { return !!x && persBase(x.personality) === baseId; }
+function advTraitIds(x) {
+  if (!x) return [];
+  if (Array.isArray(x.traits)) {
+    const out = [];
+    for (const t of x.traits) if (TRAITS[t] && !out.some(u => traitBase(u) === traitBase(t))) out.push(t);
+    if (out.length) return out;
+  }
+  return TRAITS[x.trait] ? [x.trait] : [];
+}
+function traitTier(x, baseId) {
+  let best = 0;
+  for (const id of advTraitIds(x)) {
+    const d = TRAITS[id];
+    if (d && d.baseId === baseId) best = Math.max(best, d.tier);
+  }
+  return best;
+}
+function hasTrait(x, baseId) { return traitTier(x, baseId) > 0; }
+function partyTraitTier(list, baseId) {
+  let best = 0;
+  for (const x of (list || [])) best = Math.max(best, traitTier(x, baseId));
+  return best;
+}
+/* 素質Aは2つ、Sは3つの特性を持つ（B以下は1つ） */
+function traitCountForPotential(potential) {
+  const g = gradeOf(potential == null ? 1.1 : potential);
+  return g === "S" ? 3 : g === "A" ? 2 : 1;
+}
+function traitUpgradeChance(grade) {
+  return grade === "S" ? 0.55 : grade === "A" ? 0.25 : grade === "B" ? 0.08 : grade === "C" ? 0.03 : 0;
+}
+/* 性格を抽選。素質が高いほど上位互換（_plus）になりやすい */
+function rollPersonality(potential, opts, rng) {
+  opts = opts || {};
+  if (opts.personality && PERSONALITIES[opts.personality]) return opts.personality;
+  const r = typeof rng === "function" ? rng : rand;
+  const pool = ["brave", "coward", "greedy", "cautious", "reckless", "loyal", "ambitious", "selfish", "calm", "kind", "brave", "loyal", "kind", "calm"];
+  const base = pool[Math.min(pool.length - 1, Math.floor(r() * pool.length))];
+  const g = gradeOf(potential == null ? 1.1 : potential);
+  return r() < traitUpgradeChance(g) ? base + "_plus" : base;
+}
+/* 特性を抽選。素質A=2つ、S=3つ。Sは最低1つ上位互換になる */
+function rollTraitIds(potential, opts, rng) {
+  opts = opts || {};
+  const r = typeof rng === "function" ? rng : rand;
+  const g = gradeOf(potential == null ? 1.1 : potential);
+  const need = traitCountForPotential(potential);
+  const chosen = [];
+  const add = id => { if (TRAITS[id] && chosen.length < need && !chosen.some(t => traitBase(t) === traitBase(id))) chosen.push(id); };
+  if (Array.isArray(opts.traits)) for (const t of opts.traits) add(t);
+  if (chosen.length < need && opts.trait) add(opts.trait);
+  const basePool = BASE_TRAIT_IDS.filter(b => !chosen.some(t => traitBase(t) === b));
+  while (chosen.length < need && basePool.length) {
+    const idx = Math.min(basePool.length - 1, Math.floor(r() * basePool.length));
+    const b = basePool.splice(idx, 1)[0];
+    const hasSuperior = chosen.some(t => TRAITS[t].tier === 2);
+    const upChance = g === "S" ? (hasSuperior ? 0.55 : 1) : traitUpgradeChance(g);
+    chosen.push(r() < upChance ? b + "_plus" : b);
+  }
+  if (!chosen.length) chosen.push("fortune");
+  return chosen;
+}
+/* 旧セーブの単一特性を配列へ移行し、素質A/Sなら不足分を決定的に補う */
+function normalizeOwnerTraits(x) {
+  if (!x) return;
+  if (!PERSONALITIES[x.personality]) x.personality = "calm";
+  const had = Array.isArray(x.traits);
+  const ids = [];
+  if (had) { for (const t of x.traits) if (TRAITS[t] && !ids.some(u => traitBase(u) === traitBase(t))) ids.push(t); }
+  else if (TRAITS[x.trait]) ids.push(x.trait);
+  const need = traitCountForPotential(x.potential);
+  if (ids.length < need) {
+    const rng = deterministicRng(`${x.id || x.name || "owner"}|traits-v2`);
+    const filled = rollTraitIds(x.potential, { traits: ids }, rng);
+    ids.length = 0; for (const t of filled) ids.push(t);
+  }
+  if (!ids.length) ids.push(BASE_TRAIT_IDS[0]);
+  if (ids.length > need) ids.length = need;
+  x.traits = ids;
+  x.trait = ids[0];
+}
+/* 在籍する「導き手」の特性による、訓練・修練場の経験値倍率 */
+function mentorTrainingMult() {
+  const tier = partyTraitTier(typeof activeAdvs === "function" ? activeAdvs() : [], "mentor");
+  return 1 + (tier === 2 ? 0.10 : tier === 1 ? 0.06 : 0);
+}
 
 /* ---------- growth stage (成長度) & old age (衰え) ---------- */
 /* 高齢ライン：種族ごとの RACES[race].oldAge に、個体差（−2〜+2歳）を足した「衰え」開始年齢。 */
@@ -1610,6 +1871,9 @@ function normalizeState(s) {
     const pcap = PARTY_SIZES[clamp(pdi, 0, 5)];
     if (s.party.length > pcap) s.party = s.party.slice(0, pcap);
   }
+  s.marketRefreshCount = Math.max(0, Math.floor(Number(s.marketRefreshCount) || 0));
+  s.lossStreak = Math.max(0, Math.min(999, Math.floor(Number(s.lossStreak) || 0)));
+  s.offeringCooldown = Math.max(0, Math.floor(Number(s.offeringCooldown) || 0));
   s.market = s.market || [];
   for (const c of s.market) {
     if (!c) continue;
@@ -1617,6 +1881,7 @@ function normalizeState(s) {
     if (!Array.isArray(c.rivals)) c.rivals = [];
     c.gender = inferGender(c);
     c.appearance = upgradeAppearance(c.appearance, c.race, c.gender, c.id || c.name);
+    normalizeOwnerTraits(c);
     applyCandidateRivals(c);
   }
   s.inventory = s.inventory || [];
@@ -1677,6 +1942,11 @@ function normalizeState(s) {
     for (const list of [s.instructors, s.instructorMarket, s.senseiOffers]) for (const t of list) if (t && typeof t.salary === "number") t.salary = Math.max(10, Math.round(t.salary * 2));
     s.senseiPay2 = true;
   }
+  // 師範の週給を半額に改定（旧セーブの在籍師範・候補・オファーも一度だけ半額にする）
+  if (!s.senseiPayHalf) {
+    for (const list of [s.instructors, s.instructorMarket, s.senseiOffers]) for (const t of list) if (t && typeof t.salary === "number") t.salary = Math.max(10, Math.round(t.salary * 0.5));
+    s.senseiPayHalf = true;
+  }
   for (const list of [s.instructors, s.instructorMarket, s.senseiOffers]) for (const t of list) {
     if (!t) continue;
     t.gender = inferGender(t);
@@ -1686,6 +1956,7 @@ function normalizeState(s) {
     if (!e) continue;
     e.gender = inferGender(e);
     if (e.appearance) e.appearance = upgradeAppearance(e.appearance, e.race, e.gender, e.id || e.name);
+    normalizeOwnerTraits(e);
   }
   s.cityProjects = s.cityProjects || [];
   s.gameOver = s.gameOver || null;
@@ -1698,6 +1969,7 @@ function normalizeState(s) {
     if (a.status === "active") a.hero = (a.level || 1) >= HERO_LEVEL;
     a.gender = inferGender(a);
     a.appearance = upgradeAppearance(a.appearance, a.race, a.gender, a.id || a.name);
+    normalizeOwnerTraits(a);
   }
   // Older saves: give every rival guild its four members (stats like adventurers).
   if (s.divisions) {
@@ -1709,6 +1981,7 @@ function normalizeState(s) {
         if (!m) continue;
         m.gender = inferGender(m);
         m.appearance = upgradeAppearance(m.appearance, m.race, m.gender, m.id || m.name);
+        normalizeOwnerTraits(m);
       }
       recordGuildLevelHistory();
       if (hasDojo() && !s.instructorMarket.length) refreshInstructorMarket(true);
@@ -1784,8 +2057,15 @@ function refreshCityQuests() {
   }
   return count;
 }
+function sortBenchList(list) {
+  return list.slice().sort((a, b) => {
+    const ra = ROLE_ORDER[a.role] == null ? 9 : ROLE_ORDER[a.role];
+    const rb = ROLE_ORDER[b.role] == null ? 9 : ROLE_ORDER[b.role];
+    return (ra - rb) || (b.level - a.level) || (combatRating(b) - combatRating(a)) || String(a.name || "").localeCompare(String(b.name || ""), "ja");
+  });
+}
 function benchAdvsForQuests() {
-  return activeAdvs().filter(a => !state.party.includes(a.id) && !(a.injury && a.injury.weeks > 0));
+  return sortBenchList(activeAdvs().filter(a => !state.party.includes(a.id) && !(a.injury && a.injury.weeks > 0)));
 }
 function assignedQuestOf(advId) { return (state.cityQuests || []).find(q => q && q.assigned === advId) || null; }
 function isOnCityQuest(advId) { return !!assignedQuestOf(advId); }
@@ -1819,6 +2099,13 @@ function unassignCityQuest(questId) {
   saveGame(true);
   return true;
 }
+function cityQuestRewardFor(q, a) {
+  const dur = cityQuestDuration((q && q.weeks) || 1);
+  const base = clamp(Math.round(Math.round(Number(q && q.reward) || dur.min) / 10) * 10, dur.min, dur.max);
+  const qa = a ? traitTier(a, "quest_ace") : 0;
+  if (!qa) return base;
+  return Math.round(Math.round(base * (1 + (qa === 2 ? 0.25 : 0.15))) / 10) * 10;
+}
 function resolveCityQuests() {
   if (!Array.isArray(state.cityQuests)) state.cityQuests = [];
   const results = [];
@@ -1832,12 +2119,11 @@ function resolveCityQuests() {
     const left = clamp(Number(q.leftWeeks) || weeks, 1, weeks);
     if (left > 1) {
       q.leftWeeks = left - 1;
-      ongoing.push({ id: q.id, title: q.title, cat: q.cat, reward: q.reward, advId: a.id, advName: a.name, weeks, leftWeeks: q.leftWeeks });
+      ongoing.push({ id: q.id, title: q.title, cat: q.cat, reward: cityQuestRewardFor(q, a), advId: a.id, advName: a.name, weeks, leftWeeks: q.leftWeeks });
       keep.push(q);
       continue;
     }
-    const dur = cityQuestDuration(weeks);
-    const reward = clamp(Math.round(Math.round(Number(q.reward) || dur.min) / 10) * 10, dur.min, dur.max);
+    const reward = cityQuestRewardFor(q, a);
     recordTx(`街のクエスト：${q.title}`, reward);
     results.push({ id: q.id, title: q.title, cat: q.cat, reward, advId: a.id, advName: a.name, weeks });
     addActivity(`${a.name}が街のクエスト「${q.title}」を完了した（報酬${fmt(reward)}G）`);
@@ -1853,11 +2139,27 @@ function senseiCap() { return DOJO_SENSEI_CAP[facilityIdx("guildhall")]; }
 function infirmarySurvival() { return INFIRM_SURV[facilityIdx("infirmary")]; }
 function potionCarryCap() { return INFIRM_POTIONS[facilityIdx("infirmary")]; }
 function downedInjuryChance() { return clamp(DOWNED_INJURY_BASE - infirmarySurvival(), DOWNED_INJURY_MIN, DOWNED_INJURY_BASE); }
-/* 怪我の名前ごとの療養週数。不屈の肉体と療養所Lv.5でそれぞれ1週短くなる（最短1週） */
+/* リーグ決戦で倒れた時の個人別怪我確率（歴戦の勘で-20%、歴戦の英雄で-40%） */
+function leagueInjuryChanceFor(adv) {
+  const base = downedInjuryChance();
+  const vet = adv ? traitTier(adv, "veteran") : 0;
+  return clamp(base * (vet === 2 ? 0.6 : vet === 1 ? 0.8 : 1), 0.01, 1);
+}
+/* 契約満了時の自動更新成功率 */
+function contractKeepChance(adv) {
+  if (!adv) return 0;
+  const neg = traitTier(adv, "negotiator") === 2 ? 0.18 : traitTier(adv, "negotiator") === 1 ? 0.10 : 0;
+  const loyal = hasPers(adv, "loyal") ? (persTierOf(adv) === 2 ? 0.10 : 0.06) : 0;
+  const selfish = hasPers(adv, "selfish") ? (persTierOf(adv) === 2 ? 0 : 0.04) : 0;
+  return clamp(0.58 + (adv.loyalty || 0) / 400 + ((state && state.reputation) || 0) / 400 + neg + loyal - selfish, 0.2, 0.95);
+}
+/* 怪我の名前ごとの療養週数。不屈の肉体は-1週、鋼の肉体は-2週。療養所Lv.5はさらに-1週、王都の療養院への投資も-1週（最短1週） */
 function injuryWeeksFor(name, adv) {
   let w = INJURY_WEEKS[name] || 3;
-  if (adv && adv.trait === "tough") w -= 1;
+  const tough = adv ? traitTier(adv, "tough") : 0;
+  if (tough) w -= tough;
   if (facilityLevel("infirmary") >= FACILITY_MAX_LEVEL) w -= 1;
+  if (hasCityProject("royal_clinic")) w -= 1;
   return Math.max(1, w);
 }
 /* 礼拝堂のお布施（毎週の収入） */
@@ -1879,6 +2181,8 @@ function weeklyProjection() {
   if (senseiPay > 0) exp.push({ label: "師範への謝礼", amount: senseiPay });
   let upkeep = 0;
   for (const f of FACILITIES) upkeep += facilityDef(f.id, facilityLevel(f.id)).upkeep;
+  const mgrTier = partyTraitTier(activeAdvs(), "manager");
+  if (mgrTier) upkeep = Math.max(0, Math.round(upkeep * (1 - (mgrTier === 2 ? 0.10 : 0.05))));
   exp.push({ label: "施設の維持費", amount: upkeep });
   const income = inc.reduce((n, x) => n + x.amount, 0);
   const expense = exp.reduce((n, x) => n + x.amount, 0);
@@ -1889,11 +2193,34 @@ function recordTx(label, amount) {
   state.ledger.push({ year: state.year, season: state.season, week: state.week, label, amount, balance: state.gold });
   if (state.ledger.length > 240) state.ledger = state.ledger.slice(-240);
 }
+function trackGuildLeagueResult(outcome) {
+  if (outcome === "loss") state.lossStreak = Math.min(999, Math.floor(Number(state.lossStreak) || 0) + 1);
+  else if (outcome === "win" || outcome === "draw") state.lossStreak = 0;
+}
+function maybeBenefactorOffering() {
+  if (state.gameOver) return null;
+  const cd = Math.max(0, Math.floor(Number(state.offeringCooldown) || 0));
+  if (cd > 0) { state.offeringCooldown = cd - 1; return null; }
+  const streak = Math.max(0, Math.floor(Number(state.lossStreak) || 0));
+  const gold = Number(state.gold) || 0;
+  if (!((streak >= 3 && gold <= 1000) || gold <= 100)) return null;
+  const prob = streak >= 5 ? 0.60 : streak === 4 ? 0.55 : 0.50;
+  if (!chance(prob)) return null;
+  const amount = randInt(900, 1000);
+  recordTx("富豪の信者からのお布施", amount);
+  state.offeringCooldown = 10;
+  state.lossStreak = 0;
+  addActivity(`礼拝堂に富豪の信者から特別なお布施（${fmt(amount)}G）が届いた`);
+  return { amount, text: `礼拝堂に、富豪の信者からの特別なお布施が届いた（+${fmt(amount)}G）。` };
+}
 function processWeeklyFinance() {
   const proj = weeklyProjection();
   for (const x of proj.inc) if (x.amount) recordTx(x.label, x.amount);
   for (const x of proj.exp) if (x.amount) recordTx(x.label, -x.amount);
-  const summary = { year: state.year, season: state.season, week: state.week, income: proj.income, expense: proj.expense, net: proj.net, gold: state.gold };
+  const special = maybeBenefactorOffering();
+  const income = proj.income + (special ? special.amount : 0);
+  const net = income - proj.expense;
+  const summary = { year: state.year, season: state.season, week: state.week, income, expense: proj.expense, net, gold: state.gold, specialOffering: special || null };
   state.financeHistory.push(summary);
   if (state.financeHistory.length > 48) state.financeHistory = state.financeHistory.slice(-48);
   return summary;
@@ -1916,6 +2243,41 @@ function itemFromTemplate(tpl) {
   it.bonuses = Object.assign({}, tpl.bonuses);
   it.uid = uid("it");
   return it;
+}
+function itemRankOf(it) {
+  if (!it) return ITEM_RANKS[0];
+  const t = it.basic ? 0 : clamp(Math.floor(Number(it.tier) || 0), 0, ITEM_MAX_TIER);
+  return ITEM_RANKS[t] || ITEM_RANKS[0];
+}
+function itemStarsOf(it) { return itemRankOf(it).stars; }
+function itemStarsText(n) {
+  const k = clamp(Math.floor(Number(n) || 0), 0, ITEM_MAX_STARS);
+  return "★".repeat(k) + "☆".repeat(ITEM_MAX_STARS - k);
+}
+function itemStarsHTML(it) {
+  const r = itemRankOf(it);
+  return `<span class="istars" title="装備Lv.${r.stars}"><span class="istar-on">${"★".repeat(r.stars)}</span><span class="istar-off">${"☆".repeat(Math.max(0, ITEM_MAX_STARS - r.stars))}</span></span>`;
+}
+function itemRankBadgeHTML(it) {
+  const r = itemRankOf(it);
+  return `<span class="rank-badge ${r.cls}">${r.name}</span>`;
+}
+function itemIsRare(it) { return !!itemRankOf(it).rare; }
+function itemMeta(it) {
+  if (!it) return null;
+  const r = itemRankOf(it);
+  return { name: it.name, tier: Math.max(0, Math.floor(Number(it.tier) || 0)), rank: r.name, rankKey: r.key, rankCls: r.cls, stars: r.stars, starsText: itemStarsText(r.stars), rare: !!r.rare };
+}
+function weightedPickItemTemplates(pool, count) {
+  const left = (pool || []).slice(), out = [];
+  while (out.length < count && left.length) {
+    const weights = left.map(t => Math.max(1, itemRankOf(t).dropWeight || 1));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = rand() * total, idx = left.length - 1;
+    for (let i = 0; i < left.length; i++) { r -= weights[i]; if (r < 0) { idx = i; break; } }
+    out.push(left.splice(idx, 1)[0]);
+  }
+  return out;
 }
 const BASIC_WEAPONS = {
   guardian: { name: "支給の戦鎚", bonuses: { atk: 2, def: 2 } },
@@ -1940,8 +2302,18 @@ function bonusText(bonuses, sep) {
   return Object.keys(bonuses || {}).map(k => `${STAT_NAMES[k] || k}+${bonuses[k]}`).join(sep || " ");
 }
 function itemDesc(it) { return it ? `${bonusText(it.bonuses)}${it.classes ? "／" + it.classes.map(c => CLASSES[c].name).join("・") + "専用" : ""}` : ""; }
+function sellPriceOf(it) {
+  if (it && it.basic) return 5;
+  const p = Number(it && it.price) || 0;
+  if (p <= 0) return 0;
+  return Math.max(1, Math.floor(p * 0.5 / 5) * 5);
+}
 function inventoryFor(adv, slot) {
   return state.inventory.filter(it => it.slot === slot && (slot !== "weapon" || !it.classes || it.classes.includes(adv.cls)));
+}
+function combatRatingWithItem(adv, slot, it) {
+  const equipment = Object.assign({}, adv.equipment || {}, { [slot]: it });
+  return combatRating(Object.assign({}, adv, { equipment }));
 }
 function effectiveStats(adv) {
   const out = Object.assign({}, adv.base);
@@ -1987,7 +2359,9 @@ function growOnLevel(adv, times) {
 }
 function awardXp(adv, amount, mult) {
   if (!adv || adv.status !== "active") return { gained: 0, levels: 0 };
-  let xp = Math.max(1, Math.round(amount * (mult || 1) * (adv.trait === "prodigy" ? 1.15 : 1) * (adv.personality === "ambitious" ? 1.08 : 1)));
+  const prodigy = [0, 0.15, 0.25][traitTier(adv, "prodigy")] || 0;
+  const ambition = hasPers(adv, "ambitious") ? (persTierOf(adv) === 2 ? 0.14 : 0.08) : 0;
+  let xp = Math.max(1, Math.round(amount * (mult || 1) * (1 + prodigy) * (1 + ambition)));
   adv.xp += xp;
   let levels = 0;
   while (adv.xp >= adv.xpNext && adv.level < MAX_LEVEL) {
@@ -2133,8 +2507,10 @@ function generateAdventurer(opts) {
   const adjAge = Math.max(0, age - oldAgeOf({ id: advId, race: raceKey }));
   const decline = Math.min(0.28, adjAge * 0.025);
   if (decline > 0) for (const k of ["hp", "atk", "def", "str", "agi"]) base[k] = Math.max(1, Math.round(base[k] * (1 - decline)));
-  const personality = opts.personality || pick(["brave", "coward", "greedy", "cautious", "reckless", "loyal", "ambitious", "selfish", "calm", "kind", "brave", "loyal", "kind", "calm"]);
-  const trait = opts.trait || pick(["fortune", "iron_will", "tough", "prodigy", "survivor", "negotiator", "inspiring", "healer_hand", "fortune", "survivor", "iron_will"]);
+  const personality = rollPersonality(potential, opts);
+  const traits = rollTraitIds(potential, opts);
+  const trait = traits[0];
+  const persB = persBase(personality), persTier = (PERSONALITIES[personality] || {}).tier || 1;
   const gear = makeBasicGear(clsKey);
   let background = opts.background || pick(BACKGROUNDS[cls.role]);
   if (legacy && legacy.type === "child") background = `${legacy.parent.name}の血を引き、${legacy.parent.titles && legacy.parent.titles[0] ? legacy.parent.titles[0] + "の系譜" : "その武勇"}を受け継ぐ`;
@@ -2147,7 +2523,7 @@ function generateAdventurer(opts) {
     childrenIds: [], apprentices: [], level, xp: 0, xpNext: xpNextFor(level), potential, base,
     salary, contract: opts.contract || (legacy && legacy.type === "child" ? randInt(3, 4) : randInt(2, 4)), joinedYear: state.year, joinedSeason: state.season,
     status: "active", injury: null, trauma: null, death: null, retired: null, departed: null,
-    background, personality, trait, loyalty: clamp(Math.round(52 + rand() * 28 + (personality === "loyal" ? 14 : 0) + (personality === "selfish" ? -10 : 0)), 10, 98),
+    background, personality, traits, trait, loyalty: clamp(Math.round(52 + rand() * 28 + (persB === "loyal" ? (persTier === 2 ? 18 : 14) : 0) + (persB === "selfish" ? (persTier === 2 ? -4 : -10) : 0)), 10, 98),
     fame: 0, kills: 0, expeditions: 0, protects: 0, hero: false, titles: [], scars: [],
     equipment: gear, appearance: makeAppearance(raceKey, gender, rand, opts.avoid instanceof Set ? opts.avoid : usedAppearanceSigs()),
     origin: legacy ? { type: legacy.type, masterId: legacy.parent.id } : null, lastRenewSeason: 0, isCandidate: !!opts.isCandidate
@@ -2209,15 +2585,18 @@ function updatePartyRelations(party, survived, roomCount) {
     if (!A || !B) continue;
     const rel = ensureRelation(A.id, B.id);
     rel.meetings++;
-    const goodA = ["loyal", "kind", "calm", "brave"].includes(A.personality), goodB = ["loyal", "kind", "calm", "brave"].includes(B.personality);
-    const badA = ["selfish", "greedy", "reckless"].includes(A.personality), badB = ["selfish", "greedy", "reckless"].includes(B.personality);
-    let f = 2 + (A.personality === "kind" || B.personality === "kind" ? 2 : 0) + Math.floor(roomCount / 3);
+    const pA = persBase(A.personality), pB = persBase(B.personality);
+    const goodA = ["loyal", "kind", "calm", "brave"].includes(pA), goodB = ["loyal", "kind", "calm", "brave"].includes(pB);
+    const badA = ["selfish", "greedy", "reckless"].includes(pA), badB = ["selfish", "greedy", "reckless"].includes(pB);
+    const kindTier = Math.max(hasPers(A, "kind") ? persTierOf(A) : 0, hasPers(B, "kind") ? persTierOf(B) : 0);
+    const inspTier = Math.max(traitTier(A, "inspiring"), traitTier(B, "inspiring"));
+    let f = 2 + (kindTier === 2 ? 3 : kindTier === 1 ? 2 : 0) + Math.floor(roomCount / 3);
     if (goodA && goodB) f += 2;
     if (chance(0.22)) f += 3;
-    if (A.trait === "inspiring" || B.trait === "inspiring") f += 1;
+    if (inspTier) f += inspTier === 2 ? 2 : 1;
     rel.friend = clamp(rel.friend + f, 0, 100);
     rel.trust = clamp(rel.trust + 3 + (survived ? 1 : 0), 0, 100);
-    if ((badA && badB) || (A.personality === "ambitious" && B.personality === "ambitious")) rel.rival = clamp(rel.rival + randInt(1, 4), 0, 100);
+    if ((badA && badB) || (pA === "ambitious" && pB === "ambitious")) rel.rival = clamp(rel.rival + randInt(1, 4), 0, 100);
     else if (badA !== badB && chance(0.16)) rel.rival = clamp(rel.rival + 2, 0, 100);
     if (rel.friend >= 30 && rel.rival < 45 && chance(0.07 + rel.friend / 900)) rel.love = clamp(rel.love + randInt(3, 7), 0, 100);
     if (rel.friend >= 60) relationMilestone(rel, A, B, "friend");
@@ -2389,12 +2768,16 @@ function makeGuildMember(slotKey, opts, used, teamId, divisions) {
   level = clamp(level, band[0], band[1]);
   const age = opts.age || rosterInt(r, T.age[0], T.age[1]);
   const persona = GUILD_PERSONAS[opts.persona] ? opts.persona : rosterPick(r, GUILD_PERSONA_POOL[T.key] || GUILD_PERSONA_POOL.front);
+  const potential = opts.potential || rosterPotential(r, (5 - div) * 0.02);
+  const personality = rollPersonality(potential, opts, r);
+  const traits = rollTraitIds(potential, opts, r);
   const member = {
     id: "gm" + (teamId || opts.teamId || "g") + "_" + T.key + "_" + Math.floor(r() * 1679616).toString(36),
     slot: T.key, slotLabel: T.label, role: T.role, ekind: T.ekind, cls, race, age, level, levelScheme: GUILD_LEVEL_SCHEME, persona,
-    potential: opts.potential || rosterPotential(r, (5 - div) * 0.02),
-    personality: opts.personality || rosterPick(r, Object.keys(PERSONALITIES)),
-    trait: opts.trait || rosterPick(r, Object.keys(TRAITS)),
+    potential,
+    personality,
+    traits,
+    trait: traits[0],
     fame: opts.fame != null ? opts.fame : rosterInt(r, 8, 42), name, given, familyName, gender,
     appearance: makeAppearance(race, gender, r, opts.avoid instanceof Set ? opts.avoid : null),
     variance: { hp: 0.93 + r() * 0.14, atk: 0.93 + r() * 0.14, def: 0.93 + r() * 0.14, agi: 0.93 + r() * 0.14, mag: 0.93 + r() * 0.14 }
@@ -2440,7 +2823,7 @@ function addFreedEnemyFromGuild(m, team, div, reason) {
   const pool = state.freedEnemies || (state.freedEnemies = []);
   pool.push({
     id: uid("fe"), name: m.name, given: m.given || "", familyName: m.familyName || "", gender: m.gender || inferGender(m), race: m.race, cls: m.cls, age: m.age, level: m.level || 1,
-    potential: m.potential, personality: m.personality, trait: m.trait,
+    potential: m.potential, personality: m.personality, traits: advTraitIds(m).slice(), trait: m.trait,
     appearance: m.appearance ? Object.assign({}, m.appearance) : null, fame: m.fame || 0,
     guild: team.name, guildId: team.id, div: clamp(div == null ? 5 : div, 0, 5), reason,
     y: state.year, s: state.season
@@ -2473,6 +2856,7 @@ function freedEnemyToCandidate(rec, avoid) {
   const cand = generateAdventurer({
     isCandidate: true, race, cls, age, gender: rec.gender || undefined, potential: clamp(rec.potential || 1.2, 1.05, 1.95),
     personality: PERSONALITIES[rec.personality] ? rec.personality : undefined,
+    traits: Array.isArray(rec.traits) ? rec.traits.filter(t => TRAITS[t]) : undefined,
     trait: TRAITS[rec.trait] ? rec.trait : undefined,
     familyName: rec.familyName || undefined, given: rec.given || undefined,
     avoid: avoid instanceof Set ? avoid : undefined,
@@ -2792,6 +3176,8 @@ function applyCandidateRivals(c) {
   const n = c.rivals.length;
   c.signingFee = n ? round5(c.baseFee * marketRivalMultiplier(n)) : c.baseFee;
   c.buyPrice = n ? round5(c.signingFee * 1.1) : c.signingFee;
+  const cha = traitTier(c, "charisma");
+  if (cha) c.buyPrice = Math.max(1, round5(c.buyPrice * (1 - (cha === 2 ? 0.18 : 0.10))));
   return c.buyPrice;
 }
 /* What the player actually pays: the (raised) contract fee, plus 10% when enemy guilds are courting. */
@@ -2829,7 +3215,7 @@ function guildSignCandidate(team, di, cand) {
   const m = makeGuildMember(slot, {
     division: di, teamId: team.id, salt: `mkt-${state.year}-${state.season}-${cand.id}-${roster.length}`,
     name: cand.name, given: cand.given, familyName: cand.familyName, cls: cand.cls, race: cand.race, age: cand.age,
-    potential: cand.potential, personality: cand.personality, trait: cand.trait, fame: 6,
+    potential: cand.potential, personality: cand.personality, traits: cand.traits, trait: cand.trait, fame: 6,
     level: clamp(cand.level || band[0], band[0], band[1])
   }, used, team.id);
   if (cand.appearance) m.appearance = Object.assign({}, cand.appearance);
@@ -3063,7 +3449,7 @@ const POACH_QUOTES = {
 };
 /* The member's own line after a poaching attempt: mocking / personality / race flavoured, several for each outcome. */
 function poachQuote(m, success) {
-  const race = (m && m.race) || "human", pers = (m && m.personality) || "calm";
+  const race = (m && m.race) || "human", pers = persBase(m && m.personality) || "calm";
   if (success) {
     const pool = POACH_QUOTES.ok.personal.slice();
     const p = POACH_QUOTES.ok.personality[pers]; if (p) pool.push.apply(pool, p);
@@ -3079,7 +3465,7 @@ function poachQuote(m, success) {
 function recruitGuildMemberAsAdventurer(m, team) {
   const a = generateAdventurer({
     given: m.given, familyName: m.familyName, gender: m.gender || inferGender(m), race: m.race, cls: m.cls, age: m.age, level: clamp(m.level || 1, 1, MAX_LEVEL),
-    potential: m.potential, personality: m.personality, trait: m.trait, contract: randInt(3, 5)
+    potential: m.potential, personality: m.personality, traits: m.traits, trait: m.trait, contract: randInt(3, 5)
   });
   a.name = m.name;
   if (m.appearance) a.appearance = upgradeAppearance(Object.assign({}, m.appearance), m.race, inferGender(a), a.id || a.name);
@@ -3130,7 +3516,19 @@ function poachGuildMember(teamId, memberId, div) {
 }
 
 /* ---------- market ---------- */
+function marketRefreshCost() {
+  const n = Math.max(0, Math.floor(Number(state && state.marketRefreshCount) || 0));
+  return MARKET_REFRESH_COSTS[Math.min(n, MARKET_REFRESH_COSTS.length - 1)];
+}
 function refreshMarket(free) {
+  if (free) {
+    state.marketRefreshCount = 0;
+  } else {
+    const cost = marketRefreshCost();
+    if (state.gameOver || state.gold < cost) return false;
+    recordTx("酒場での人探し", -cost);
+    state.marketRefreshCount = Math.max(0, Math.floor(Number(state.marketRefreshCount) || 0)) + 1;
+  }
   // first, courting rival guilds sign whoever is still left from the previous market
   resolveGuildMarketSignings();
   const tavernLv = facilityLevel("tavern");
@@ -3183,8 +3581,6 @@ function refreshMarket(free) {
   // guilds that are not full court candidates: 6-7 member guilds refill to 8, 8-9 member guilds chase promising talent
   simulateGuildMarketInterest();
   refreshInstructorMarket(free);
-  if (!free && state.gold < 30) return false;
-  if (!free) recordTx("酒場での人探し", -30);
   return true;
 }
 function hireCandidate(candId) {
@@ -3266,8 +3662,8 @@ function senseiFeeFor(skill, traitCount) {
 }
 function senseiSalaryFor(skill, traitCount) {
   const d = clamp(skill, SENSEI_SKILL_MIN, SENSEI_SKILL_MAX) - SENSEI_SKILL_MIN;
-  // 指導力と特性に応じた週給（以前の約2倍）
-  return Math.max(10, Math.round((8 + d * 2.8 + (traitCount || 0) * 1.6) * 2));
+  // 指導力と特性に応じた週給
+  return Math.max(10, Math.round(8 + d * 2.8 + (traitCount || 0) * 1.6));
 }
 function senseiSkillLabel(skill) { return `指導力 +${skill}%`; }
 /* 師範の指導が、その団員にどれだけ効くか。相性（特性一致1つにつき指導力+5%）で指導力が上がり、経験値が増える */
@@ -3451,12 +3847,15 @@ function createNewGame(seedInput, guildInput) {
   state = {
     version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, gold: START_GOLD, reputation: 12,
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
-    instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true,
+    instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
     cityProjects: [], patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
     cityQuests: [], lastQuestReport: null,
     chronicle: [], worldNews: [], guildLevelHistory: [], ledger: [], financeHistory: [], activity: [], lastReport: null, gameOver: null, potions: 4, selectedDungeon: "d1",
     prep: { policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, stats: { expeditions: 0, clears: 0, deaths: 0, hires: 0, bestRank: 6, seasons: 1 }, savedAt: 0
   };
+  state.marketRefreshCount = 0;
+  state.lossStreak = 0;
+  state.offeringCooldown = 0;
   state.guild.name = (guildInput || "").trim() || generateGuildNamePool("").slice(0, 1)[0] || "灰鉄の灯火";
   generateWorld();
   initDivisions();
@@ -3497,18 +3896,21 @@ function playerRankInfo() {
 function makeCombatHero(adv, hp, policy, envKey) {
   const s = effectiveStats(adv);
   const pol = POLICIES[policy] || POLICIES.balanced;
-  const pers = adv.personality;
+  const pers = adv.personality, persT = persTierOf(adv);
   let atk = s.atk * pol.atk, def = s.def * pol.def;
   const mag = s.mag * (policy === "bold" ? 1.06 : policy === "steady" ? 0.97 : 1);
-  if (pers === "brave") atk *= 1.05;
-  if (pers === "cautious") { atk *= 0.95; def *= 1.08; }
-  if (pers === "reckless") atk *= 1.12;
+  if (hasPers(adv, "brave")) atk *= persT === 2 ? 1.10 : 1.05;
+  if (hasPers(adv, "cautious")) { atk *= persT === 2 ? 0.98 : 0.95; def *= persT === 2 ? 1.14 : 1.08; }
+  if (hasPers(adv, "reckless")) atk *= persT === 2 ? 1.18 : 1.12;
+  if (hasPers(adv, "coward") && persT === 2) def *= 1.06;
   let agi = s.agi;
-  if (envKey === "frost" && !["dwarf", "beast"].includes(adv.race)) agi *= 0.9;
+  const wild = traitTier(adv, "wildborn");
+  if (envKey === "frost" && !["dwarf", "beast"].includes(adv.race)) agi *= wild === 2 ? 1 : wild === 1 ? 0.95 : 0.9;
   if (envKey === "dark" && ["elf", "dwarf"].includes(adv.race)) agi += 1;
+  const traitIds = advTraitIds(adv);
   return {
     uid: "H" + adv.id, kind: "hero", advId: adv.id, name: adv.name, cls: adv.cls, role: adv.role, race: adv.race,
-    personality: pers, trait: adv.trait, level: adv.level, alive: hp > 0, hp: Math.max(0, Math.round(hp)), maxHp: Math.round(s.hp),
+    personality: pers, trait: traitIds[0] || "", traits: traitIds, level: adv.level, alive: hp > 0, hp: Math.max(0, Math.round(hp)), maxHp: Math.round(s.hp),
     atk, def, mag, spi: s.spi, int: s.int, agi, luck: s.luck, wardBy: null, guard: 0, stunned: 0, poison: 0, poisonDmg: 0,
     atkBuff: 0, buffTurns: 0, buffCd: 0, spellCd: 0, turns: 0, kills: 0, protects: 0, healed: 0, damage: 0, distracted: false
   };
@@ -3581,15 +3983,16 @@ function strike(src, tgt, power, opts, ctx) {
       power *= 0.8; tgt = g; g.protects++; ctx.protects[g.advId] = (ctx.protects[g.advId] || 0) + 1;
     }
   }
-  // Darkness blinds humans; elves and dwarves see right through it.
-  if (opts.type === "phys" && ctx.env === "dark" && src.kind === "hero" && src.race === "human") {
+  // Darkness blinds humans; elves and dwarves see right through it, as do those with night eyes.
+  if (opts.type === "phys" && ctx.env === "dark" && src.kind === "hero" && src.race === "human" && traitTier(src, "night_eye") < 1) {
     if (chance(0.15)) { roundLog(ctx, `${src.name}の${opts.label}は闇に逸れた…`, "rl-bad"); evPush(ctx, { k: "miss", src: src.uid, tgt: tgt.uid, label: opts.label }); return 0; }
   }
   let crit = false;
   if (opts.canCrit !== false) {
     let cc = opts.critChance != null ? opts.critChance : (src.kind === "hero" ? 0.05 + src.luck * 0.006 : 0.04);
     if (opts.type === "magic" && ctx.env === "mana") cc += 0.10;
-    if (tgt.personality === "calm") cc *= 0.5;
+    if (src.kind === "hero") cc += [0, 0.06, 0.10][traitTier(src, "keen_eye")] || 0;
+    if (hasPers(tgt, "calm")) cc *= persTierOf(tgt) === 2 ? 0.35 : 0.5;
     if (chance(cc)) { crit = true; power *= 1.7; }
   }
   const defFactor = opts.defFactor != null ? opts.defFactor : (opts.type === "magic" ? 0.40 : 0.55);
@@ -3597,9 +4000,15 @@ function strike(src, tgt, power, opts, ctx) {
   if (ctx.env === "flooded" && opts.element === "fire") dmg *= 0.8;
   if (ctx.env === "heat" && src.kind === "enemy" && opts.element === "fire") dmg *= 1.15;
   if (tgt.guard > 0) dmg *= 0.7;
+  if (src.kind === "hero") {
+    if (opts.type === "magic") { const ar = traitTier(src, "arcanist"); if (ar) dmg *= 1 + (ar === 2 ? 0.14 : 0.08); }
+    else { const ma = traitTier(src, "martial"); if (ma) dmg *= 1 + (ma === 2 ? 0.14 : 0.08); }
+    if (ctx.env === "dark" && traitTier(src, "night_eye") === 2) dmg *= 1.10;
+  }
   if (tgt.kind === "hero") {
-    if (tgt.personality === "reckless") dmg *= 1.08;
-    if (tgt.trait === "survivor") dmg *= 0.95;
+    if (hasPers(tgt, "reckless")) dmg *= persTierOf(tgt) === 2 ? 1.04 : 1.08;
+    const sv = traitTier(tgt, "survivor");
+    if (sv) dmg *= sv === 2 ? 0.90 : 0.95;
     if (tgt.distracted) dmg *= 1.1;
   }
   dmg = Math.max(opts.min != null ? opts.min : 2, Math.round(dmg));
@@ -3632,8 +4041,8 @@ function healAlly(healer, target, baseAmount, label, ctx) {
   if (!target || !target.alive) return 0;
   let amt = baseAmount;
   if (ctx.env === "curse") amt *= 0.75;
-  if (healer.trait === "healer_hand") amt *= 1.15;
-  if (healer.personality === "kind") amt *= 1.08;
+  const hh = traitTier(healer, "healer_hand"); if (hh) amt *= hh === 2 ? 1.25 : 1.15;
+  if (hasPers(healer, "kind")) amt *= persTierOf(healer) === 2 ? 1.14 : 1.08;
   amt = Math.round(amt * (0.9 + rand() * 0.2));
   const before = target.hp;
   target.hp = Math.min(target.maxHp, target.hp + amt);
@@ -3650,7 +4059,7 @@ function protectAlly(hero, ctx) {
   if (!allies.length) return false;
   const low = lowestRatio(allies);
   if (low.wardBy) return false;
-  if (hero.personality === "selfish" && !chance(0.25)) return false;
+  if (hasPers(hero, "selfish") && !chance(persTierOf(hero) === 2 ? 0.50 : 0.25)) return false;
   low.wardBy = hero.uid; hero.guard = 1;
   evPush(ctx, { k: "guard", src: hero.uid, tgt: low.uid });
   roundLog(ctx, `${hero.name}は${low.name}をかばう構えを見せた。`, "rl-good");
@@ -3681,7 +4090,8 @@ function trySynergy(hero, target, ctx) {
 function chooseEnemyTarget(hero, ctx) {
   const enemies = aliveEnemies(ctx);
   if (!enemies.length) return null;
-  const mode = ["brave", "reckless", "ambitious"].includes(hero.personality) ? "strong" : ["cautious", "coward"].includes(hero.personality) ? "weak" : ["greedy"].includes(hero.personality) ? "lucky" : "any";
+  const pb = persBase(hero.personality);
+  const mode = ["brave", "reckless", "ambitious"].includes(pb) ? "strong" : ["cautious", "coward"].includes(pb) ? "weak" : ["greedy"].includes(pb) ? "lucky" : "any";
   if (mode === "strong") return enemies.slice().sort((a, b) => b.atk - a.atk)[0];
   if (mode === "weak") return enemies.slice().sort((a, b) => a.hp - b.hp)[0];
   if (mode === "lucky") return chance(0.5) ? enemies.slice().sort((a, b) => b.hp - a.hp)[0] : pick(enemies);
@@ -3713,12 +4123,12 @@ function heroTurn(h, ctx) {
   const buffedMag = h.mag * (1 + h.atkBuff * 0.55);
   const lowAlly = lowestRatio(allies);
   let lowOther = lowestRatio(allies.filter(a => a !== h));
-  if (p === "coward" && ratio(h) < 0.5) { /* fear saps strength */ }
+  const lowHpMult = hasPers(h, "coward") && ratio(h) < 0.5 ? (persTierOf(h) === 2 ? 0.95 : 0.9) : 1;
 
   if (h.role === "tank") {
     if (h.cls === "guardian") {
       if ((lowOther && ratio(lowOther) < 0.92 && protectAlly(h, ctx)) || false) { /* guarded */ }
-      else { target = chooseEnemyTarget(h, ctx); const pw = buffedAtk * (p === "coward" && ratio(h) < 0.5 ? 0.9 : 1); actedDamage = true; strike(h, target, pw, { type: "phys", label: "戦鎚撃", defFactor: 0.55, canCrit: true, critChance: 0.05 + h.luck * 0.006 }, ctx); }
+      else { target = chooseEnemyTarget(h, ctx); const pw = buffedAtk * lowHpMult; actedDamage = true; strike(h, target, pw, { type: "phys", label: "戦鎚撃", defFactor: 0.55, canCrit: true, critChance: 0.05 + h.luck * 0.006 }, ctx); }
     } else if (h.cls === "knight") {
       if (lowOther && ratio(lowOther) < 0.72 && chance(0.72) && protectAlly(h, ctx)) { /* guarded */ }
       else {
@@ -3734,7 +4144,7 @@ function heroTurn(h, ctx) {
   } else if (h.cls === "warrior") {
     target = chooseEnemyTarget(h, ctx); actedDamage = true;
     const heavy = h.turns % 3 === 2;
-    const pw = buffedAtk * (heavy ? 1.58 : 1.22) * (p === "coward" && ratio(h) < 0.5 ? 0.9 : 1);
+    const pw = buffedAtk * (heavy ? 1.58 : 1.22) * lowHpMult;
     strike(h, target, pw, { type: "phys", label: heavy ? "強撃" : "斬撃", defFactor: 0.55, canCrit: true, critChance: 0.05 + h.luck * 0.006 + (heavy ? 0.05 : 0) }, ctx);
   } else if (h.cls === "ranger") {
     target = chooseEnemyTarget(h, ctx); actedDamage = true;
@@ -3832,13 +4242,18 @@ function enemyTurn(e, ctx) {
   }
 }
 
+function envResistMult(h, kind) {
+  if (kind !== "poison" && kind !== "heat") return 1;
+  const w = traitTier(h, "wildborn");
+  return w === 2 ? 0 : w === 1 ? 0.5 : 1;
+}
 function envRoundStart(ctx) {
   const round = ctx.round;
   if (ctx.env === "poison") {
     const d = 3 + Math.round(ctx.tier * 0.8);
-    const victims = aliveHeroes(ctx).filter(h => h.cls !== "druid" && h.race !== "lizard");
+    const victims = aliveHeroes(ctx).filter(h => h.cls !== "druid" && h.race !== "lizard" && envResistMult(h, "poison") > 0);
     if (victims.length) roundLog(ctx, "毒霧が冒険者たちの息を蝕む…", "rl-bad");
-    for (const h of victims) applyTrueDamage(h, d, "毒霧", ctx);
+    for (const h of victims) applyTrueDamage(h, Math.max(1, Math.round(d * envResistMult(h, "poison"))), "毒霧", ctx);
   }
   if (ctx.env === "collapse" && round > 1 && chance(0.32)) {
     const pool = ctx.heroes.concat(ctx.enemies).filter(x => x.alive);
@@ -3853,8 +4268,8 @@ function envRoundStart(ctx) {
 function envRoundEnd(ctx) {
   const round = ctx.round;
   if (ctx.env === "heat") {
-    const victims = aliveHeroes(ctx).filter(h => h.race !== "lizard");
-    for (const h of victims) { const d = Math.max(1, Math.round(1.8 + ctx.tier * 0.55)); applyTrueDamage(h, d, "灼熱", ctx); }
+    const victims = aliveHeroes(ctx).filter(h => h.race !== "lizard" && envResistMult(h, "heat") > 0);
+    for (const h of victims) { const d = Math.max(1, Math.round((1.8 + ctx.tier * 0.55) * envResistMult(h, "heat"))); applyTrueDamage(h, d, "灼熱", ctx); }
     if (victims.length) roundLog(ctx, "熱気が体力を削っていく…", "rl-bad");
   }
   for (const h of ctx.heroes.slice()) {
@@ -3870,7 +4285,9 @@ function useRoundPotions(ctx) {
   while (ctx.potionsLeft > 0 && used < 2) {
     const hurt = ctx.heroes.filter(h => h.alive && ratio(h) < 0.42).sort((a, b) => ratio(a) - ratio(b));
     if (!hurt.length) break;
-    const t = hurt[0]; const amt = Math.round(t.maxHp * 0.35);
+    const t = hurt[0];
+    const vit = traitTier(t, "vitality");
+    const amt = Math.round(t.maxHp * 0.35 * (vit === 2 ? 1.35 : vit === 1 ? 1.20 : 1));
     const before = t.hp; t.hp = Math.min(t.maxHp, t.hp + amt);
     ctx.potionsLeft--; ctx.potionsUsed++; ctx.potionsSpent++; used++;
     evPush(ctx, { k: "potion", tgt: t.uid, heal: t.hp - before, hp: t.hp });
@@ -3882,7 +4299,11 @@ function useRoundPotions(ctx) {
 function runBattle(enemies, run, party, policy, retreat, envKey, tier, roomLabel, isBoss) {
   const heroes = party.map(a => makeCombatHero(a, run.hp[a.id] != null ? run.hp[a.id] : effectiveStats(a).hp, policy, envKey));
   // inspiring presence
-  for (const src of heroes) if (src.trait === "inspiring" && src.alive) for (const h of heroes) if (h !== src && h.alive) h.atk *= 1.05;
+  for (const src of heroes) {
+    if (!src.alive) continue;
+    const tr = traitTier(src, "inspiring");
+    if (tr) for (const h of heroes) if (h !== src && h.alive) h.atk *= tr === 2 ? 1.09 : 1.05;
+  }
   const ctx = {
     env: envKey, log: [], round: 0, heroes, enemies, kills: {}, protects: {}, killers: {}, comboUsed: new Set(), events: [],
     potionsLeft: run.potionsLeft, potionsUsed: 0, potionsSpent: 0, tier, policy, retreat, bossAware: isBoss
@@ -3899,7 +4320,7 @@ function runBattle(enemies, run, party, policy, retreat, envKey, tier, roomLabel
     if (round > 1 && retreat > 0) {
       const low = lowestRatio(aliveHeroes(ctx));
       const pol = POLICIES[policy] || POLICIES.balanced;
-      let th = retreat + (retreat > 0 ? pol.retreat : 0) + (aliveHeroes(ctx).some(h => h.personality === "coward") ? 8 : 0);
+      let th = retreat + (retreat > 0 ? pol.retreat : 0) + (aliveHeroes(ctx).some(h => hasPers(h, "coward")) ? 8 : 0);
       if (th > 0 && ratio(low) * 100 <= th) { evPush(ctx, { k: "retreat", name: low.name }); roundLog(ctx, `${low.name}の傷は深い。パーティーは撤退を決断した！`, "rl-crit"); result = "retreat"; break; }
     }
     const order = ctx.heroes.concat(ctx.enemies).filter(c => c.alive).map(c => ({ c, init: c.agi + rand() * 4 })).sort((a, b) => b.init - a.init).map(x => x.c);
@@ -3934,24 +4355,42 @@ function runBattle(enemies, run, party, policy, retreat, envKey, tier, roomLabel
 /* ============================================================
    Dragon's Dream — dungeon exploration & expedition
    ============================================================ */
+function rollSpecialRooms(count) {
+  const pool = DUNGEON_SPECIAL_WEIGHTS.map(x => ({ type: x[0], w: x[1] }));
+  const out = [];
+  while (out.length < count && pool.length) {
+    const total = pool.reduce((n, x) => n + x.w, 0);
+    let r = rand() * total, idx = 0;
+    while (idx < pool.length - 1 && r >= pool[idx].w) { r -= pool[idx].w; idx++; }
+    out.push(pool[idx].type);
+    pool.splice(idx, 1);
+  }
+  return out;
+}
+function roomTrapOf(room) {
+  const found = room && room.trapId ? DUNGEON_TRAPS.find(t => t.id === room.trapId) : null;
+  return found || pick(DUNGEON_TRAPS);
+}
 function makeRoomPlan(dungeon) {
   const tier = dungeon.tier, env = dungeon.env;
   const plan = ["normal"];
-  const specials = shuffle(["treasure", "trap", "rest", "secret", "merchant", "puzzle", "event"]);
   const middle = dungeon.rooms - 3;
+  const specials = rollSpecialRooms(Math.ceil(middle / 2));
+  let sp = 0;
   for (let i = 0; i < middle; i++) {
-    if (i % 2 === 0) plan.push(specials.pop());
+    if (i % 2 === 0) plan.push(specials[sp++] || "normal");
     else plan.push(chance(0.58) ? "normal" : (tier >= 2 ? "elite" : "normal"));
   }
   plan.push(tier >= 2 ? "elite" : "normal");
   plan.push("boss");
   const envTheme = ENEMIES[env];
   return plan.map((type, i) => {
-    let title = ROOMS[type].title;
-    if (type === "boss") title = `最深部：${envTheme.boss}`;
+    let title = ROOMS[type].title, trap = null;
+    if (type === "trap") { trap = pick(DUNGEON_TRAPS); title = `罠：${trap.name}`; }
+    else if (type === "boss") title = `最深部：${envTheme.boss}`;
     else if (type === "elite") title = `強敵：${envTheme.elite}`;
     else if (type === "normal") title = `${ROOMS.normal.title}（${i + 1}）`;
-    return { type, title, icon: ROOMS[type].icon, index: i };
+    return { type, title, icon: ROOMS[type].icon, index: i, trapId: trap ? trap.id : null };
   });
 }
 function rLog(log, text, cls) { log.push({ text, cls: cls || "" }); }
@@ -3959,18 +4398,24 @@ function runAlive(run, party) { return party.filter(a => (run.hp[a.id] || 0) > 0
 function runGoldMod(run, party) {
   const alive = runAlive(run, party);
   let m = 1;
-  if (alive.some(a => a.personality === "greedy")) m += 0.12;
-  if (alive.some(a => a.trait === "fortune")) m += 0.20;
+  const greedyT = Math.max(0, ...alive.map(a => hasPers(a, "greedy") ? persTierOf(a) : 0));
+  const fortuneT = partyTraitTier(alive, "fortune");
+  m += greedyT === 2 ? 0.20 : greedyT === 1 ? 0.12 : 0;
+  m += fortuneT === 2 ? 0.35 : fortuneT === 1 ? 0.20 : 0;
+  if (hasCityProject("royal_exchange")) m += 0.10;
   return m;
 }
 function dropEquipment(tier, log, run) {
-  const maxTier = clamp(tier, 1, 4);
+  const maxTier = clamp(tier, 1, ITEM_MAX_TIER);
   const pool = ITEM_TEMPLATES.filter(t => t.tier <= maxTier && t.tier >= Math.max(1, maxTier - 1));
   if (!pool.length) return null;
-  const it = itemFromTemplate(pick(pool));
+  const it = itemFromTemplate(weightedPickItemTemplates(pool, 1)[0]);
   state.inventory.push(it);
   run.items.push(it.name);
-  if (log) rLog(log, `《${it.name}》を手に入れた！（${itemDesc(it)}）`, "rl-good");
+  const meta = itemMeta(it);
+  if (Array.isArray(run.drops)) run.drops.push(meta);
+  const rank = itemRankOf(it);
+  if (log) rLog(log, `《${it.name}》【${rank.name} ${meta.starsText}】を手に入れた！（${itemDesc(it)}）`, meta.rare ? "rl-good rl-rare" : "rl-good");
   return it;
 }
 function runTrapHit(run, adv, dmg, source) {
@@ -3983,49 +4428,149 @@ function runTrapHit(run, adv, dmg, source) {
 function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
   const tier = dungeon.tier, env = dungeon.env, danger = DANGERS[dangerKey], log = [], alive = runAlive(run, party);
   const period = "。";
-  let score = ROOMS[room.type].score, resultText = "", fail = false, success = true;
+  let score = ROOMS[room.type].score, resultText = "", fail = false, success = true, jackpot = false, treasureGold = 0, drop = null;
   const names = () => alive.map(a => a.name).join("、");
   const goldAdd = base => Math.round(base * danger.reward * runGoldMod(run, party) * (0.82 + rand() * 0.36));
+  const pfTier = partyTraitTier(alive, "pathfinder");
+  const pathBonus = pfTier === 2 ? 0.15 : pfTier === 1 ? 0.08 : 0;
+  const tlTier = partyTraitTier(alive, "treasure_luck");
+  const gearBonus = tlTier === 2 ? 0.12 : tlTier === 1 ? 0.06 : 0;
+  const secretLuckBonus = tlTier === 2 ? 0.08 : 0;
+  const trapTier = partyTraitTier(alive, "trap_sense");
+  const trapBonus = trapTier === 2 ? 0.18 : trapTier === 1 ? 0.10 : 0;
   if (!alive.length) return { ok: false, score: 0, log: log, text: "挑む者がいない。", fail: true };
 
   if (room.type === "treasure") {
     let gold = goldAdd(28 + tier * 18);
+    jackpot = chance(0.20);
+    if (jackpot) gold *= 10;
+    treasureGold = gold;
     run.gold += gold;
-    rLog(log, `古い宝箱を見つけた。${names()}が蓋を開けると、金貨${gold}枚が輝いた。`, "rl-good");
+    if (jackpot) rLog(log, `古い宝箱を見つけた。${names()}が蓋を開けると、金貨${gold}枚が輝いた！ まさかの大当たり、通常の10倍だ！`, "rl-good rl-jp");
+    else rLog(log, `古い宝箱を見つけた。${names()}が蓋を開けると、金貨${gold}枚が輝いた。`, "rl-good");
     let extra = "";
-    const greedy = alive.filter(a => a.personality === "greedy");
-    if (greedy.length && chance(0.42)) {
+    const greedy = alive.filter(a => hasPers(a, "greedy"));
+    if (greedy.length) {
       const v = pick(greedy);
-      rLog(log, `${v.name}は「まだ奥にも何かある！」と隠し扉に手を伸ばした。`, "rl-bad");
-      const dmg = Math.max(4, Math.round(v.maxHp * (0.12 + rand() * 0.09)));
-      const downed = runTrapHit(run, v, dmg, "宝箱の罠");
-      rLog(log, `罠が作動！ ${v.name}に${dmg}ダメージ${downed ? "。倒れてしまった…" : "。"}`, "rl-bad");
-      extra = ` 強欲な${v.name}が隠し扉の罠にかかった。`;
+      if (chance(persTierOf(v) === 2 ? 0.28 : 0.42)) {
+        rLog(log, `${v.name}は「まだ奥にも何かある！」と隠し扉に手を伸ばした。`, "rl-bad");
+        const dmg = Math.max(4, Math.round(v.maxHp * (0.12 + rand() * 0.09)));
+        const downed = runTrapHit(run, v, dmg, "宝箱の罠");
+        rLog(log, `罠が作動！ ${v.name}に${dmg}ダメージ${downed ? "。倒れてしまった…" : "。"}`, "rl-bad");
+        extra = ` 強欲な${v.name}が隠し扉の罠にかかった。`;
+      }
     }
-    if (chance(0.14 + (alive.some(a => a.race === "halfling") ? 0.08 : 0))) {
+    if (chance(0.14 + (alive.some(a => a.race === "halfling") ? 0.08 : 0) + gearBonus)) {
       const it = dropEquipment(tier, log, run);
-      if (it) extra += ` さらに《${it.name}》を発見。`;
+      if (it) { extra += ` さらに《${it.name}》を発見。`; drop = itemMeta(it); }
     }
     resultText = `${gold}Gを手に入れた。${extra}`;
     score = ROOMS.treasure.score;
   } else if (room.type === "trap") {
-    const best = alive.slice().sort((a, b) => effectiveStats(b).dex - effectiveStats(a).dex)[0];
-    let avoid = 0.32 + effectiveStats(best).dex * 0.018 + (best.cls === "ranger" ? 0.15 : 0) + (best.race === "halfling" ? 0.1 : 0) + (best.personality === "cautious" ? 0.15 : 0) + (policyKey === "steady" ? 0.06 : 0);
+    const trap = roomTrapOf(room);
+    const statKey = trap.check === "int" ? "int" : "dex";
+    const best = alive.slice().sort((a, b) => effectiveStats(b)[statKey] - effectiveStats(a)[statKey])[0];
+    const st = effectiveStats(best);
+    const cautiousBonus = hasPers(best, "cautious") ? (persTierOf(best) === 2 ? 0.22 : 0.15) : 0;
+    let avoid = 0.32 + st[statKey] * 0.018 + ((statKey === "dex" && best.cls === "ranger") ? 0.15 : 0) + ((statKey === "int" && (best.cls === "mage" || best.cls === "priest")) ? 0.12 : 0) + ((statKey === "dex" && best.race === "halfling") ? 0.1 : 0) + cautiousBonus + trapBonus + (policyKey === "steady" ? 0.06 : 0) + (trap.avoidMod || 0);
     avoid = clamp(avoid, 0.15, 0.94);
     if (chance(avoid)) {
-      rLog(log, `${best.name}が床の歪みを見抜いた。「止まれ、罠だ」`, "rl-good");
-      resultText = `${best.name}が罠を見破り、全員無事に通過した。`;
+      rLog(log, `${best.name}が${trap.name}の気配を見抜いた。「止まれ、${trap.name}だ」`, "rl-good");
+      resultText = `${best.name}が${trap.name}を見破り、全員無事に通過した。`;
     } else {
-      const v = pick(alive); const dmg = Math.max(4, Math.round(effectiveStats(v).hp * (0.14 + rand() * 0.09)));
-      const downed = runTrapHit(run, v, dmg, "迷宮の罠");
-      rLog(log, `矢の罠が発動！ ${v.name}に${dmg}ダメージ${downed ? "。倒れてしまった…" : "。"}`, "rl-bad");
-      if (!downed && chance(0.32)) {
-        const wks = injuryWeeksFor("罠の傷", v);
-        v.injury = v.injury && v.injury.weeks > wks ? v.injury : { name: "罠の傷", weeks: wks };
-        resultText = `${v.name}が罠にかかり${dmg}ダメージ、${v.injury.name}（${v.injury.weeks}週）。`;
-      } else resultText = `${v.name}が罠にかかり${dmg}ダメージ${downed ? "、倒れた" : ""}。`;
+      rLog(log, `${trap.name}が発動！ ${trap.desc}。`, "rl-bad");
+      if (trap.aoe) {
+        const parts = [], injured = [], downedNames = [];
+        let total = 0;
+        for (const v of alive) {
+          const dmg = Math.max(3, Math.round(effectiveStats(v).hp * (trap.dmgMin + rand() * (trap.dmgMax - trap.dmgMin))));
+          const downed = runTrapHit(run, v, dmg, `罠：${trap.name}`);
+          total += dmg; parts.push(`${v.name}に${dmg}`);
+          if (downed) downedNames.push(v.name);
+          else if (chance(trap.injure)) {
+            const wks = injuryWeeksFor("罠の傷", v);
+            v.injury = v.injury && v.injury.weeks > wks ? v.injury : { name: "罠の傷", weeks: wks };
+            injured.push(`${v.name}（${v.injury.name} ${v.injury.weeks}週）`);
+          }
+        }
+        rLog(log, `生存者全員に被害：${parts.join("、")}。`, "rl-bad");
+        if (injured.length) rLog(log, `怪我：${injured.join("、")}。`, "rl-bad");
+        if (downedNames.length) rLog(log, `${downedNames.join("、")}が倒れた…`, "rl-bad");
+        resultText = `${trap.name}で生存者全員が被害（合計${total}ダメージ）${injured.length ? `、${injured.join("、")}` : ""}${downedNames.length ? `、${downedNames.join("、")}が倒れた` : ""}。`;
+      } else {
+        const v = pick(alive);
+        const dmg = Math.max(4, Math.round(effectiveStats(v).hp * (trap.dmgMin + rand() * (trap.dmgMax - trap.dmgMin))));
+        const downed = runTrapHit(run, v, dmg, `罠：${trap.name}`);
+        let injText = "";
+        if (!downed && chance(trap.injure)) {
+          const wks = injuryWeeksFor("罠の傷", v);
+          v.injury = v.injury && v.injury.weeks > wks ? v.injury : { name: "罠の傷", weeks: wks };
+          injText = `、${v.injury.name}（${v.injury.weeks}週）`;
+        }
+        rLog(log, `${v.name}に${dmg}ダメージ${downed ? "。倒れてしまった…" : injText + "。"}`, "rl-bad");
+        resultText = `${trap.name}で${v.name}が${dmg}ダメージ${injText}${downed ? "、倒れた" : ""}。`;
+      }
       score = 3; fail = true;
     }
+  } else if (room.type === "spring") {
+    let totalHeal = 0;
+    for (const a of runAlive(run, party)) {
+      const max = effectiveStats(a).hp, before = run.hp[a.id], after = Math.min(max, before + Math.round(max * 0.40) + 5);
+      if (after > before) { run.hp[a.id] = after; totalHeal += after - before; }
+    }
+    rLog(log, "岩陰から澄んだ水音が聞こえる。古い祭壇の脇に、青く光る回復の泉が湧いていた。", "rl-good");
+    if (totalHeal > 0) {
+      rLog(log, "泉の水を分け合い、傷がみるみる癒やされていく。", "rl-good");
+      resultText = `回復の泉で傷を癒やし、生存者のHPを約40%回復した（合計+${totalHeal}）。`;
+    } else {
+      rLog(log, "泉の水は冷たく澄んでいたが、傷はもう残っていなかった。", "");
+      resultText = "回復の泉を見つけた。生存者はすでに元気いっぱいだ。";
+    }
+  } else if (room.type === "camp") {
+    let totalHeal = 0;
+    for (const a of runAlive(run, party)) {
+      const max = effectiveStats(a).hp, before = run.hp[a.id], after = Math.min(max, before + Math.round(max * 0.20) + 2);
+      if (after > before) { run.hp[a.id] = after; totalHeal += after - before; }
+    }
+    rLog(log, alive.length > 1 ? "崩れた石広場に焚き火を起こし、しばしの野営を取った。" : "崩れた石広場で焚き火を起こし、一人静かに休息した。", "rl-good");
+    if (totalHeal > 0) rLog(log, `炎の温もりで傷が和らぐ（HP+${totalHeal}）。`, "rl-good");
+    let socialText = "";
+    if (alive.length >= 2) {
+      const goodP = alive.filter(a => ["kind", "calm", "loyal", "brave"].includes(persBase(a.personality))).length;
+      const badP = alive.filter(a => ["selfish", "greedy", "reckless", "ambitious"].includes(persBase(a.personality))).length;
+      const inspTier = partyTraitTier(alive, "inspiring");
+      let quarrel = clamp(0.34 + badP * 0.05 - inspTier * 0.04, 0.18, 0.62);
+      let bond = clamp(0.32 + goodP * 0.025 + inspTier * 0.08, 0.22, 0.58);
+      if (quarrel + bond > 0.88) { const k = 0.88 / (quarrel + bond); quarrel *= k; bond *= k; }
+      const roll = rand();
+      if (roll < quarrel) {
+        const hot = alive.filter(a => ["selfish", "greedy", "reckless", "ambitious"].includes(persBase(a.personality)));
+        let A = (hot.length && chance(0.75)) ? pick(hot) : pick(alive);
+        let B = pick(alive.filter(a => a.id !== A.id));
+        if (chance(0.35)) { const tmp = A; A = B; B = tmp; }
+        const rel = ensureRelation(A.id, B.id);
+        const before = rel.friend;
+        const loss = pick([10, 20, 30, 40, 50]);
+        rel.friend = clamp(rel.friend - loss, 0, 100);
+        const drop = before - rel.friend;
+        rLog(log, `焚き火の分担をめぐって${A.name}と${B.name}が口論になり、ついに取っ組み合いのケンカになった。${A.name}と${B.name}の友情値が${drop}減った${before < loss ? "（下限0）" : ""}。`, "rl-bad");
+        socialText = `キャンプで${A.name}と${B.name}がケンカになり、友情値が${drop}減った。`;
+      } else if (roll < quarrel + bond) {
+        for (let i = 0; i < alive.length; i++) for (let j = i + 1; j < alive.length; j++) {
+          const A = alive[i], B = alive[j];
+          const rel = ensureRelation(A.id, B.id);
+          rel.friend = clamp(rel.friend + 10, 0, 100);
+          const aObj = getAnyAdv(A.id), bObj = getAnyAdv(B.id);
+          if (aObj && bObj && rel.friend >= 60) relationMilestone(rel, aObj, bObj, "friend");
+        }
+        rLog(log, "焚き火を囲んで語り合い、一同の絆が深まった。生存者全員の友情値が10アップした。", "rl-good");
+        socialText = "焚き火を囲んで語り合い、全員の友情値が10アップした。";
+      } else {
+        rLog(log, "焚き火の爆ぜる音を聞きながら、静かな夜を過ごした。", "");
+        socialText = "静かな夜を過ごした。";
+      }
+    }
+    resultText = `${totalHeal > 0 ? `キャンプで休み、生存者のHPを約20%回復した（合計+${totalHeal}）。` : "キャンプで焚き火を囲んだ。"}${socialText}`;
   } else if (room.type === "rest") {
     let healedAny = false;
     for (const a of runAlive(run, party)) {
@@ -4037,13 +4582,13 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
     resultText = healedAny ? "泉のそばで休み、生存者のHPを約24%回復した。" : "泉のそばで休んだが、傷は癒やせなかった。";
   } else if (room.type === "secret") {
     const best = alive.slice().sort((a, b) => effectiveStats(b).luck + effectiveStats(b).dex - effectiveStats(a).luck - effectiveStats(a).dex)[0];
-    let find = 0.34 + effectiveStats(best).luck * 0.018 + (best.cls === "ranger" ? 0.18 : 0) + (best.race === "halfling" ? 0.16 : 0) + (policyKey === "steady" ? 0.05 : 0);
+    let find = 0.34 + effectiveStats(best).luck * 0.018 + (best.cls === "ranger" ? 0.18 : 0) + (best.race === "halfling" ? 0.16 : 0) + (policyKey === "steady" ? 0.05 : 0) + pathBonus + secretLuckBonus;
     find = clamp(find, 0.2, 0.93);
     if (chance(find)) {
       const gold = goldAdd(34 + tier * 22); run.gold += gold;
       rLog(log, `${best.name}が壁の違和感に気づいた。隠し部屋には誰かが置き忘れた金貨${gold}枚。`, "rl-good");
       let got = "";
-      if (chance(0.5)) { const it = dropEquipment(tier, log, run); if (it) got = ` 奥から《${it.name}》を見つけた。`; }
+      if (chance(0.5 + gearBonus)) { const it = dropEquipment(tier, log, run); if (it) { got = ` 奥から《${it.name}》を見つけた。`; drop = itemMeta(it); } }
       resultText = `${best.name}が隠し部屋を発見。${gold}G${got}`;
     } else {
       rLog(log, "壁を調べたが、隠し部屋は見つからなかった。", "");
@@ -4062,7 +4607,7 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
   } else if (room.type === "puzzle") {
     const scholar = alive.slice().sort((a, b) => (effectiveStats(b).int + effectiveStats(b).spi) - (effectiveStats(a).int + effectiveStats(a).spi))[0];
     const st = effectiveStats(scholar);
-    const solve = clamp(0.42 + (st.int + st.spi) * 0.013 + (scholar.cls === "mage" ? 0.12 : 0) + (scholar.cls === "priest" ? 0.06 : 0) + (scholar.cls === "bard" ? 0.08 : 0), 0.25, 0.94);
+    const solve = clamp(0.42 + (st.int + st.spi) * 0.013 + (scholar.cls === "mage" ? 0.12 : 0) + (scholar.cls === "priest" ? 0.06 : 0) + (scholar.cls === "bard" ? 0.08 : 0) + pathBonus, 0.25, 0.94);
     if (chance(solve)) {
       const gold = goldAdd(20 + tier * 10); run.gold += gold;
       rLog(log, `${scholar.name}が古代文字の謎を解いた。隠されていた金貨${gold}枚と、先へ続く扉が現れる。`, "rl-good");
@@ -4075,8 +4620,8 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
       score = 0; fail = true;
     }
   } else if (room.type === "event") {
-    const greedy = alive.filter(a => a.personality === "greedy");
-    const brave = alive.filter(a => a.personality === "brave" || a.personality === "reckless");
+    const greedy = alive.filter(a => hasPers(a, "greedy"));
+    const brave = alive.filter(a => hasPers(a, "brave") || hasPers(a, "reckless"));
     const mode = greedy.length && chance(0.55) ? "greedy" : brave.length && chance(0.55) ? "brave" : "pray";
     if (mode === "greedy") {
       const v = pick(greedy);
@@ -4096,7 +4641,7 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
         const gold = goldAdd(22 + tier * 12); run.gold += gold;
         rLog(log, `${v.name}が祭壇の試練に挑み、見事打ち勝った。金貨${gold}枚が現れる。`, "rl-good");
         let extra = "";
-        if (chance(0.2)) { const it = dropEquipment(tier, log, run); if (it) extra = ` 報酬として《${it.name}》を得た。`; }
+        if (chance(0.2 + gearBonus)) { const it = dropEquipment(tier, log, run); if (it) { extra = ` 報酬として《${it.name}》を得た。`; drop = itemMeta(it); } }
         resultText = `${v.name}が祭壇の試練を突破し、${gold}G${extra ? "と" + extra.trim() : ""}を得た。`;
       } else {
         const dmg = Math.max(4, Math.round(v.maxHp * (0.13 + rand() * 0.08))); const downed = runTrapHit(run, v, dmg, "祭壇の守護者");
@@ -4115,7 +4660,7 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
       resultText = healed > 0 ? `祭壇に祈りを捧げ、生存者のHPが回復した。` : "祭壇に祈りを捧げたが、変化はなかった。";
     }
   }
-  return { ok: true, score, log, text: resultText, fail };
+  return { ok: true, score, log, text: resultText, fail, jackpot, gold: treasureGold, drop };
 }
 
 function archiveGear(adv) {
@@ -4131,7 +4676,8 @@ function resolveDowned(adv, run, ctxInfo) {
   const dungeon = ctxInfo.dungeon, party = ctxInfo.party;
   const infirm = facilityIdx("infirmary");
   const healersAlive = party.some(a => a.id !== adv.id && a.status === "active" && (run.hp[a.id] || 0) > 0 && ["priest", "druid", "paladin"].includes(a.cls));
-  let dc = 0.36 + (dungeon.tier - 1) * 0.022 + (ctxInfo.danger === "high" ? 0.05 : ctxInfo.danger === "low" ? -0.04 : 0) - INFIRM_SURV[infirm] - (healersAlive ? 0.07 : 0) - (adv.trait === "iron_will" ? 0.08 : 0) - (adv.age <= 23 ? 0.02 : 0) + (ctxInfo.defeated ? 0.04 : 0);
+  const ironWill = traitTier(adv, "iron_will");
+  let dc = 0.36 + (dungeon.tier - 1) * 0.022 + (ctxInfo.danger === "high" ? 0.05 : ctxInfo.danger === "low" ? -0.04 : 0) - INFIRM_SURV[infirm] - (healersAlive ? 0.07 : 0) - (ironWill === 2 ? 0.15 : ironWill === 1 ? 0.08 : 0) - (adv.age <= 23 ? 0.02 : 0) + (ctxInfo.defeated ? 0.04 : 0);
   dc = clamp(dc, 0.08, 0.72);
   const killer = run.killerBy[adv.id] || "迷宮の敵";
   if (chance(dc)) {
@@ -4172,7 +4718,7 @@ function runDungeon(dungeon, prep) {
   const policyKey = POLICIES[prep.policy] ? prep.policy : "balanced";
   const retreat = [0, 20, 35, 50].includes(Number(prep.retreat)) ? Number(prep.retreat) : 35;
   const rooms = makeRoomPlan(dungeon);
-  const run = { hp: {}, down: new Set(), killerBy: {}, kills: {}, protects: {}, potionsLeft: Math.min(Number(prep.potions) || 0, state.potions || 0), potionsUsed: 0, gold: 0, xp: {}, items: [], aliveAtStart: party.length };
+  const run = { hp: {}, down: new Set(), killerBy: {}, kills: {}, protects: {}, potionsLeft: Math.min(Number(prep.potions) || 0, state.potions || 0), potionsUsed: 0, gold: 0, xp: {}, items: [], drops: [], aliveAtStart: party.length };
   for (const a of party) { run.hp[a.id] = effectiveStats(a).hp; run.xp[a.id] = 0; }
   const before = {};
   for (const a of party) before[a.id] = { level: a.level, xp: a.xp, xpNext: a.xpNext };
@@ -4207,7 +4753,7 @@ function runDungeon(dungeon, prep) {
         if (room.type === "boss" || (room.type === "elite" && chance(0.16))) {
           const bonusLog = [];
           const it = dropEquipment(dungeon.tier, bonusLog, run);
-          if (it) entry.text += ` 《${it.name}》を入手！`;
+          if (it) { entry.text += ` 《${it.name}》を入手！`; entry.drop = itemMeta(it); }
         }
       } else {
         entry.text = res.result === "retreat" ? "隊列を立て直せず、撤退した。" : "一行は全滅した…";
@@ -4221,7 +4767,7 @@ function runDungeon(dungeon, prep) {
       report.roomsDone++;
       run.scoreSum = (run.scoreSum || 0) + (res.score || 0);
       for (const a of aliveNow) run.xp[a.id] += Math.round((res.fail ? 4 : 8) * (1 + 0.2 * (dungeon.tier - 1)));
-      report.rooms.push({ type: room.type, title: room.title, icon: room.icon, result: res.fail ? "fail" : "clear", log: res.log, text: res.text, score: res.score });
+      report.rooms.push({ type: room.type, title: room.title, icon: room.icon, result: res.fail ? "fail" : "clear", log: res.log, text: res.text, score: res.score, jackpot: !!res.jackpot, gold: res.gold || 0, drop: res.drop || null });
       if (!runAlive(run, party).length) { defeated = true; break; }
     }
   }
@@ -4244,7 +4790,7 @@ function runDungeon(dungeon, prep) {
     run.gold += clearGold; report.clearBonus = clearGold;
     for (const a of party) run.xp[a.id] += 18 + dungeon.tier * 6;
   }
-  const xpMult = trainingXpMult() * (hasCityProject("academy") ? 1.1 : 1) * (report.cleared ? 1.15 : 1);
+  const xpMult = trainingXpMult() * (hasCityProject("academy") ? 1.1 : 1) * (hasCityProject("royal_library") ? 1.1 : 1) * (report.cleared ? 1.15 : 1);
   const xpTotal = Math.round(((run.xp[party[0].id] || 0) * xpMult));
   for (const a of party) {
     if (a.status !== "active") continue;
@@ -4269,7 +4815,7 @@ function runDungeon(dungeon, prep) {
       for (const a of activeAdvs()) {
         if (inParty.has(a.id)) continue;
         const best = bestSenseiFor(a);
-        const base = Math.round(refXp * SENSEI_TRAIN_BASE * best.mult);
+        const base = Math.round(refXp * SENSEI_TRAIN_BASE * best.mult * mentorTrainingMult());
         const lvBefore = a.level;
         const res = awardXp(a, base, 1);
         list.push({ id: a.id, name: a.name, xp: res.gained, levels: res.levels, lvBefore, lvAfter: a.level, sensei: best.sensei ? best.sensei.name : null, skill: best.sensei ? best.sensei.skill : 0, effSkill: best.sensei ? Math.round(senseiEffectiveSkill(best.sensei, best.matches) * 10) / 10 : 0, matches: best.matches, mult: Math.round(best.mult * 100) / 100 });
@@ -4300,6 +4846,7 @@ function runDungeon(dungeon, prep) {
   if (run.gold > 0) { recordTx(`遠征報酬：${dungeon.name}`, run.gold); }
   report.rewards.gold = run.gold;
   report.rewards.items = run.items.slice();
+  report.rewards.drops = (run.drops || []).slice();
   report.rewards.potionsUsed = run.potionsUsed;
   state.potions = Math.max(0, (state.potions || 0) - run.potionsUsed);
   const oldRep = state.reputation;
@@ -4436,7 +4983,7 @@ function runLeagueDecider(report, party, dungeon) {
     const injChance = downedInjuryChance();
     for (const a of party) {
       if (!fakeRun.down.has(a.id) || a.status !== "active") continue;
-      if (chance(injChance)) {
+      if (chance(leagueInjuryChanceFor(a))) {
         const sev = pick(MAJOR_INJURY_NAMES);
         const weeks = injuryWeeksFor(sev, a);
         if (!a.injury || a.injury.weeks < weeks) a.injury = { name: sev, weeks };
@@ -4492,6 +5039,7 @@ function applyLeagueWeek(report) {
   updatePlayerPower();
   if (match) match.rankAfter = playerRankInfo().rank;
   report.match = match;
+  if (match) trackGuildLeagueResult(match.outcome);
   return match;
 }
 
@@ -4550,9 +5098,9 @@ function refreshShop(free) {
     if (state.gold < 40) { showToast("仕入れ費用が足りません", "bad"); return false; }
     recordTx("装備商への仕入れ依頼", -40);
   }
-  const maxTier = Math.min(4, unlockedTier());
+  const maxTier = Math.min(ITEM_MAX_TIER, unlockedTier());
   const pool = ITEM_TEMPLATES.filter(t => t.tier <= maxTier && t.tier >= Math.max(1, maxTier - 1));
-  const chosen = shuffle(pool).slice(0, Math.min(5, pool.length));
+  const chosen = weightedPickItemTemplates(pool, Math.min(5, pool.length));
   state.shop = chosen.map(itemFromTemplate);
   return true;
 }
@@ -4673,7 +5221,7 @@ function finishSeason(report) {
   for (const a of state.adventurers.filter(x => x.status === "active").slice()) {
     a.contract--;
     if (a.contract <= 0) {
-      const keepChance = clamp(0.58 + a.loyalty / 400 + state.reputation / 400 + (a.trait === "negotiator" ? 0.12 : 0) + (a.personality === "loyal" ? 0.06 : 0) - (a.personality === "selfish" ? 0.04 : 0), 0.2, 0.95);
+      const keepChance = contractKeepChance(a);
       if (chance(keepChance)) {
         a.contract = 2; a.salary = Math.max(10, round5(a.salary * 1.08)); a.loyalty = clamp(a.loyalty + 4, 0, 100);
         renewals.push(`${a.name}（週給${a.salary}G）`);
@@ -4900,6 +5448,7 @@ function restWeek() {
       const me = pair.find(t => t.isPlayer), opp = pair.find(t => !t.isPlayer);
       recordLoss(me); recordWin(opp);
       dummy.match = { kind: "league", week: playedWeek, label: `第${playedWeek}節（不戦敗）`, divisionName: DIVISION_NAMES[di], opp: { id: opp.id, name: opp.name, colors: opp.colors, power: opp.power }, playerScore: 0, oppScore: null, outcome: "loss", pointsDelta: -1, rest: true, rankBefore: beforeRank, rankAfter: playerRankInfo().rank };
+      trackGuildLeagueResult("loss");
     }
   } else {
     updatePlayerPower();
@@ -4976,6 +5525,8 @@ const ICON_PATHS = {
   upload: '<path d="M12 15.5v-11M7.5 8.5 12 4l4.5 4.5M4 19.5h16"/>',
   trash: '<path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 10.5v6M14 10.5v6"/>',
   tent: '<path d="m12 4 9 16H3L12 4Z"/><path d="m12 10-4 10M12 10l4 10"/>',
+  droplet: '<path d="M12 3.5S5.5 10.4 5.5 15a6.5 6.5 0 0 0 13 0c0-4.6-6.5-11.5-6.5-11.5Z"/><path d="M9 15.2c.2 1.6 1.3 2.6 2.8 2.8"/>',
+  campfire: '<path d="M12 21v-5.5"/><path d="M12 15.5c-3.8 0-6-2-6-4.8 0-2.7 2.2-4.2 3.5-6.7 2.6 1.6 4 4.6 3.8 7.7 1.2-.4 2.1-1.3 2.7-2.7 1.5 1.2 2.5 3 2.5 5 0 2.5-2.2 4.5-6.5 4.5Z"/><path d="M5.5 21h13"/>',
   alert: '<path d="M12 3.5 22 20.5H2L12 3.5Z"/><path d="M12 9.5v5M12 17.5v.4"/>',
   check: '<path d="m4.5 12.5 5 5 10-11"/>',
   scroll: '<path d="M6 4.5h12v14H7.5A2.5 2.5 0 0 1 5 16V6"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.2h4"/>',
@@ -5029,6 +5580,39 @@ function genderOf(x) {
 function genderMarkHTML(x) {
   const f = genderOf(x) === "female";
   return `<span class="gmark ${f ? "gf" : "gm"}" title="${f ? "女性" : "男性"}" aria-label="${f ? "女性" : "男性"}">${f ? "♀" : "♂"}</span>`;
+}
+/* 特性・性格の表示（上位互換は金枠 tag-up で表示） */
+function traitTagHTML(id) {
+  const d = TRAITS[id];
+  if (!d) return "";
+  return `<span class="tag${d.tier === 2 ? " tag-up" : ""}" title="${esc(d.desc)}">${esc(d.name)}</span>`;
+}
+function personalityTagHTML(id) {
+  const d = PERSONALITIES[id];
+  if (!d) return "";
+  return `<span class="tag${d.tier === 2 ? " tag-up" : ""}" title="${esc(d.desc)}">${esc(d.name)}</span>`;
+}
+function advTagListHTML(x) {
+  if (!x) return "";
+  let html = PERSONALITIES[x.personality] ? personalityTagHTML(x.personality) : (x.personality ? `<span class="tag">${esc(x.personality)}</span>` : "");
+  const ids = advTraitIds(x);
+  if (ids.length) { for (const id of ids) html += traitTagHTML(id); }
+  else if (x.trait) html += `<span class="tag">${esc((TRAITS[x.trait] && TRAITS[x.trait].name) || x.trait)}</span>`;
+  return html;
+}
+function traitInfoBoxesHTML(x) {
+  const p = PERSONALITIES[x && x.personality] || { name: (x && x.personality) || "", desc: "", tier: 1 };
+  let html = `<div class="info-quote${p.tier === 2 ? " trait-up" : ""}"><div class="io-head"><b class="gold">性格：${esc(p.name)}</b>${p.tier === 2 ? '<span class="badge badge-gold">上位</span>' : ""}</div><div class="io-desc">${esc(p.desc)}</div></div>`;
+  const ids = advTraitIds(x);
+  if (ids.length) {
+    for (const id of ids) {
+      const d = TRAITS[id] || { name: id, desc: "", tier: 1 };
+      html += `<div class="info-quote${d.tier === 2 ? " trait-up" : ""}"><div class="io-head"><b class="gold">特性：${esc(d.name)}</b>${d.tier === 2 ? '<span class="badge badge-gold">上位</span>' : ""}</div><div class="io-desc">${esc(d.desc)}</div></div>`;
+    }
+  } else {
+    html += `<div class="info-quote"><b class="gold">特性：なし</b><br>特性を持っていません。</div>`;
+  }
+  return html;
 }
 function portraitSVG(adv, size, extraCls) {
   const s = size || 56;
@@ -5265,11 +5849,11 @@ function guildMemberBlockHTML(team, di, m, opts) {
   const compact = !!opts.compact, known = !!opts.known;
   const s = opts.stats || guildMemberDisplayStats(m);
   const cls = (CLASSES[m.cls] || {}).name || m.cls, race = (RACES[m.race] || {}).name || m.race;
-  const p = PERSONALITIES[m.personality], tr = TRAITS[m.trait];
+  const p = PERSONALITIES[m.personality];
   const persona = GUILD_PERSONAS[m.persona] || GUILD_PERSONAS.balanced;
   const slot = `<span class="badge ${m.ekind === "elite" ? "badge-gold" : "badge-blue"}">${esc(m.slotLabel || "")}</span>`;
   const personaBadge = `<span class="badge badge-purple gmember-persona" title="${esc(persona.desc)}">${esc(persona.name)}</span>`;
-  const tags = known ? `<div class="gmember-tags"><span class="tag">${esc((p && p.name) || m.personality || "")}</span><span class="tag">${esc((tr && tr.name) || m.trait || "")}</span></div>` : "";
+  const tags = known ? `<div class="gmember-tags">${advTagListHTML(m)}</div>` : "";
   const personaLine = !compact ? `<div class="gmember-tags"><span class="tag tag-persona">${esc(persona.name)}：${esc(persona.desc)}</span></div>` : "";
   return `<div class="gmember">
       <div class="gmember-top">${portraitSVG(m, compact ? 40 : 48)}<div class="grow">
@@ -5303,12 +5887,11 @@ function guildRosterHTML(team, di, opts) {
     if (!entries.length) return `<div class="info-quote">パーティーに冒険者が編成されていません。</div>`;
     return `<div class="gmember-list${compact ? " compact" : ""}">${entries.map(({ m, s }) => {
       const cls = (CLASSES[m.cls] || {}).name || m.cls, race = (RACES[m.race] || {}).name || m.race;
-      const p = PERSONALITIES[m.personality], tr = TRAITS[m.trait];
       return `<div class="gmember">
         <div class="gmember-top">${portraitSVG(m, compact ? 40 : 48)}<div class="grow">
           <div class="gmember-name">${esc(m.name)}${genderMarkHTML(m)}<span class="gmember-lv">Lv.${m.level}</span></div>
           <div class="gmember-sub">${roleBadge(m.role)}<span>${esc(race)}・${esc(cls)}</span><span>${m.age}歳</span>${gradeBadge(m.potential)}${growthBadge(m)}</div>
-          <div class="gmember-tags"><span class="tag">${esc((p && p.name) || m.personality || "")}</span><span class="tag">${esc((tr && tr.name) || m.trait || "")}</span></div>
+          <div class="gmember-tags">${advTagListHTML(m)}</div>
         </div></div>
         ${guildMemberStatsHTML(s, compact)}
       </div>`;
@@ -5505,7 +6088,9 @@ const TABS = [
   { id: "league", label: "リーグ", icon: "trophy", group: "探索", title: "ギルドリーグ", sub: "48ギルド・6部制" },
   { id: "guilds", label: "他ギルド", icon: "eye", group: "探索", title: "他ギルド情報", sub: "大陸のライバルたち" },
   { id: "market", label: "冒険者酒場", icon: "store", group: "運営", title: "冒険者酒場", sub: "フリー冒険者と師範を探す" },
-  { id: "facilities", label: "施設", icon: "hammer", group: "運営", title: "施設管理", sub: "ギルドの設備と街への投資" },
+  { id: "facilities", label: "施設", icon: "hammer", group: "運営", title: "施設管理", sub: "ギルドの設備と拡張" },
+  { id: "city", label: "王都への投資", icon: "flag", group: "運営", title: "王都への投資", sub: "王都を支援して永続効果を得る" },
+  { id: "equipment", label: "装備庫", icon: "gem", group: "運営", title: "装備庫", sub: "装備の購入・仕入れと在庫管理" },
   { id: "quests", label: "街のクエスト", icon: "scroll", group: "運営", title: "街のクエスト", sub: "受付所の依頼を控えの団員に任せる" },
   { id: "finance", label: "財務", icon: "coins", group: "運営", title: "財務管理", sub: "収支・後援者・貯蓄" },
   { id: "relations", label: "人間関係", icon: "heart", group: "記録", title: "人間関係", sub: "冒険者たちの絆と確執" },
@@ -5569,6 +6154,8 @@ function pageHTML(tab) {
     case "guilds": return withHomeBack(pageGuilds());
     case "market": return withHomeBack(pageMarket());
     case "facilities": return withHomeBack(pageFacilities());
+    case "city": return withHomeBack(pageCityInvest());
+    case "equipment": return withHomeBack(pageEquipment());
     case "quests": return withHomeBack(pageQuests());
     case "relations": return withHomeBack(pageRelations());
     case "lineage": return withHomeBack(pageLineage());
@@ -5680,7 +6267,7 @@ function pageHome() {
 
 /* ---------- Adventurers ---------- */
 function advCardHTML(a) {
-  const s = effectiveStats(a), p = PERSONALITIES[a.personality], t = TRAITS[a.trait];
+  const s = effectiveStats(a);
   return `<button class="adv-card" data-action="open_adv" data-id="${a.id}">
     ${a.hero ? '<span class="hero-bar"></span>' : ""}${a.injury && a.injury.weeks > 0 ? '<span class="injury-bar"></span>' : ""}
     <div class="top">${portraitSVG(a, 54)}<div class="grow">
@@ -5688,7 +6275,7 @@ function advCardHTML(a) {
       <div class="sub">${RACES[a.race].name}・${CLASSES[a.cls].name}　${a.age}歳</div>
       <div class="chip-row mt4">${roleBadge(a.role)}${gradeBadge(a.potential)}${growthBadge(a)}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div>
     </div></div>
-    <div class="tags chip-row"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(t.name)}</span>${a.gen >= 2 ? `<span class="tag" style="color:#cbbcf2">第${a.gen}代</span>` : ""}</div>
+    <div class="tags chip-row">${advTagListHTML(a)}${a.gen >= 2 ? `<span class="tag" style="color:#cbbcf2">第${a.gen}代</span>` : ""}</div>
     <div class="mini-stats"><div><span>LEVEL</span><b>${a.level}</b></div><div><span>HP</span><b>${s.hp}</b></div><div><span>${a.role === "dps" && a.cls === "mage" ? "魔法" : a.role === "support" ? "魔法" : "攻撃"}</span><b>${a.role === "support" || a.cls === "mage" ? s.mag : s.atk}</b></div></div>
     <div class="foot"><span>週給 ${a.salary}G</span><span>契約 残${a.contract}季</span></div>
   </button>`;
@@ -5701,7 +6288,7 @@ function pageAdventurers() {
   const filters = [["all", "すべて"], ["healthy", "元気"], ["injured", "療養中"], ["hero", "英雄"]];
   const declining = all.filter(a => isDeclining(a));
   return `<div class="page">
-    <div class="page-head"><div><h2>冒険者一覧</h2><p>在籍 ${all.length}/${cap}名・週給合計 ${payroll}G・平均Lv ${all.length ? (all.reduce((n, a) => n + a.level, 0) / all.length).toFixed(1) : "-"}。Lv.18に到達すると英雄に。種族ごとの高齢ラインを超えると「衰え」となり、毎週少しずつ能力が下がります。カードを押すと能力・装備・契約を確認できます。</p></div>
+    <div class="page-head"><div><h2>冒険者一覧</h2><p>在籍 ${all.length}/${cap}名・週給合計 ${payroll}G・平均Lv ${all.length ? (all.reduce((n, a) => n + a.level, 0) / all.length).toFixed(1) : "-"}。Lv.18に到達すると英雄に。種族ごとの高齢ラインを超えると「衰え」となり、毎週少しずつ能力が下がります。カードを押すと能力・装備・契約を確認できます。特性は素質Aで2つ、Sで3つ手に入り、上位互換の特性・性格は金枠で表示されます。</p></div>
       <div class="head-actions"><button class="btn" data-action="nav" data-tab="market">${icon("store", 15)}冒険者酒場</button><button class="btn btn-primary" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
     <div class="tabs">${filters.map(([k, l]) => `<button class="tab ${filter === k ? "active" : ""}" data-action="adv_filter" data-filter="${k}">${l}（${all.filter(a => k === "all" || (k === "healthy" ? !(a.injury && a.injury.weeks > 0) : k === "injured" ? !!(a.injury && a.injury.weeks > 0) : a.hero)).length}）</button>`).join("")}</div>
     ${declining.length ? `<div class="alert-strip info">${icon("alert", 16)}<div><b>衰えの時季：</b>${declining.map(a => `${esc(a.name)}（${a.age}歳）`).join("、")}。高齢のため、週に1回50％の確率でHPが、別に50％の確率でHP以外のいずれかの能力が1ずつ低下します。</div></div>` : ""}
@@ -5714,7 +6301,7 @@ function pageParty() {
   const party = partyAdvs();
   const pcap = partyCap(), pdi = playerDivisionIndex();
   const slots = Array.from({ length: pcap }, (_, i) => party[i] || null);
-  const roster = activeAdvs().filter(a => !state.party.includes(a.id)).sort((a, b) => b.level - a.level);
+  const roster = sortBenchList(activeAdvs().filter(a => !state.party.includes(a.id)));
   const bonds = [];
   for (let i = 0; i < party.length; i++) for (let j = i + 1; j < party.length; j++) {
     const rel = getRelation(party[i].id, party[j].id); if (!rel) continue;
@@ -5724,12 +6311,12 @@ function pageParty() {
   const roleCounts = { tank: 0, dps: 0, support: 0 }; party.forEach(a => roleCounts[a.role]++);
   return `<div class="page">
     <div class="page-head"><div><h2>パーティー編成</h2><p>最大${pcap}人（${DIVISION_SHORT[pdi]}は${pcap}人PT。1部・2部は6人、3部・4部は5人、5部・6部は4人）。盾役が仲間をかばい、支援役が癒やし、攻撃役が敵を討ちます。同じ顔ぶれで遠征を重ねると絆が育ち、連携が生まれます。</p></div>
-      <div class="head-actions"><button class="btn" data-action="party_auto">${icon("spark", 15)}おまかせ編成</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button></div></div>
+      <div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="party_auto">${icon("spark", 15)}おまかせ編成</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button></div></div>
     <section class="card">
       <div class="card-head"><h3>${icon("shield", 16)} 出撃メンバー</h3><span class="more">${party.length}/${pcap}人　盾役${roleCounts.tank}・攻撃役${roleCounts.dps}・支援役${roleCounts.support}</span></div>
       <div class="party-slots p${pcap}">${slots.map((a, i) => a ? `<div class="party-slot">
         ${portraitSVG(a, 58)}
-        <div class="info"><div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="small muted">Lv.${a.level}　${RACES[a.race].name}・${CLASSES[a.cls].name}</div><div class="chip-row mt4">${roleBadge(a.role)}${growthBadge(a)}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div>
+        <div class="info"><div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="small muted">Lv.${a.level}　${RACES[a.race].name}・${CLASSES[a.cls].name}</div><div class="chip-row mt4">${roleBadge(a.role)}${growthBadge(a)}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div><div class="chip-row mt4 party-tags">${advTagListHTML(a)}</div>
           <button class="btn btn-sm btn-subtle mt8" data-action="open_adv" data-id="${a.id}">詳細</button></div>
         <button class="btn btn-round btn-subtle x" data-action="party_remove" data-id="${a.id}" aria-label="${esc(a.name)}を外す" title="パーティーから外す">${icon("x", 14)}</button>
       </div>` : `<button class="party-slot empty" data-action="nav" data-tab="adventurers"><div class="facility-icon" style="opacity:.6">${icon("plus", 18)}</div><div class="small">空き枠 ${i + 1}</div><div class="xs">冒険者を追加</div></button>`).join("")}</div>
@@ -5737,7 +6324,7 @@ function pageParty() {
     </section>
     <section class="card mt16">
       <div class="card-head"><h3>${icon("users", 16)} 控えの冒険者</h3><span class="more">療養中の団員は配置できません。治療は冒険者詳細から。</span></div>
-      ${roster.length ? `<div class="avail-grid">${roster.map(a => { const hurt = a.injury && a.injury.weeks > 0; const full = party.length >= pcap; return `<button class="avail-card ${full || hurt ? "inparty" : ""}" data-action="party_add" data-id="${a.id}" ${full || hurt ? "disabled" : ""}>${portraitSVG(a, 38)}<div class="grow"><div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="sub">Lv.${a.level}・${CLASSES[a.cls].name}・${ROLES[a.role]}${hurt ? `・療養 残${a.injury.weeks}週` : ""}</div></div>${full ? `<span class="xs muted">満員</span>` : hurt ? `<span class="badge badge-red">療養中</span>` : `<span class="badge badge-green">${icon("plus", 11)}配置</span>`}</button>`; }).join("")}</div>` : emptyState("控えの冒険者はありません", "冒険者酒場で新しい人材を探すか、誰かをパーティーから外してください。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
+      ${roster.length ? `<div class="avail-grid">${roster.map(a => { const hurt = a.injury && a.injury.weeks > 0; const full = party.length >= pcap; return `<button class="avail-card ${full || hurt ? "inparty" : ""}" data-action="party_add" data-id="${a.id}" ${full || hurt ? "disabled" : ""}>${portraitSVG(a, 38)}<div class="grow"><div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="sub">Lv.${a.level}・${CLASSES[a.cls].name}・${ROLES[a.role]}${hurt ? `・療養 残${a.injury.weeks}週` : ""}</div><div class="chip-row mt4 party-tags">${advTagListHTML(a)}</div></div>${full ? `<span class="xs muted">満員</span>` : hurt ? `<span class="badge badge-red">療養中</span>` : `<span class="badge badge-green">${icon("plus", 11)}配置</span>`}</button>`; }).join("")}</div>` : emptyState("控えの冒険者はありません", "冒険者酒場で新しい人材を探すか、誰かをパーティーから外してください。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
     </section>
   </div>`;
 }
@@ -5758,7 +6345,7 @@ function pageDungeons() {
     </button>`;
   }).join("");
   return `<div class="page">
-    <div class="page-head"><div><h2>ダンジョン選択</h2><p>迷宮は挑むたびに部屋の並びが変わります。現在は<b class="gold">第${unlocked}層</b>まで挑戦可能。リーグで昇格すると、より深い層と強い装備が解放されます。</p></div>
+    <div class="page-head"><div><h2>ダンジョン選択</h2><p>迷宮は挑むたびに部屋の並びが変わります。道中では罠（種類はランダム）・キャンプ広場・回復の泉などがランダムに現れます。現在は<b class="gold">第${unlocked}層</b>まで挑戦可能。リーグで昇格すると、より深い層と強い装備が解放されます。</p></div>
       <div class="head-actions"><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button></div></div>
     <div class="match-strip">
       ${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 34)}
@@ -6072,14 +6659,13 @@ function candidateRivalBoxHTML(c) {
   </div>`;
 }
 function candidateCardHTML(c) {
-  const p = PERSONALITIES[c.personality], t = TRAITS[c.trait];
   const price = candidatePrice(c);
   const contested = (c.rivals || []).length > 0;
   return `<div class="candidate-card ${c.origin && c.origin.type !== "poach" ? "legacy" : ""} ${contested ? "contested" : ""}">
     <div class="c-top">${portraitSVG(c, 52)}<div class="grow"><div class="nm">${esc(c.name)}${genderMarkHTML(c)}</div><div class="sub">${RACES[c.race].name}・${CLASSES[c.cls].name}・${c.age}歳・Lv.${c.level}</div><div class="chip-row mt4">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">敵ギルド交渉中</span>' : ""}${c.gen >= 2 ? `<span class="badge badge-purple">第${c.gen}代</span>` : ""}</div></div></div>
     ${c.origin ? `<div class="origin">${c.origin.type === "child" ? "血脈：英雄の子" : "師弟：英雄の弟子"}　${esc(c.background)}</div>` : c.freedFrom ? `<div class="origin freed">${icon("scroll", 11)}<span>${esc(c.background)}</span></div>` : `<div class="small muted mt8" style="line-height:1.6">${esc(c.background)}</div>`}
     ${candidateStats(c)}
-    <div class="tags chip-row mt8"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(t.name)}</span><span class="tag">信頼 ${c.loyalty}</span></div>
+    <div class="tags chip-row mt8">${advTagListHTML(c)}<span class="tag">信頼 ${c.loyalty}</span></div>
     ${candidateRivalBoxHTML(c)}
     <div class="terms">週給 <b>${c.salary}G</b>　契約 <b>${c.contract}季</b>　${contested ? `契約金 <b>${fmt(c.signingFee)}G</b>＋10％＝<b class="gold">${fmt(price)}G</b>` : `契約金 <b class="gold">${fmt(price)}G</b>`}</div>
     <div class="c-foot"><button class="btn btn-sm btn-ghost" data-action="open_candidate" data-id="${c.id}">${icon("search", 13)}人物を見る</button><button class="btn btn-sm btn-primary" style="margin-left:auto" data-action="hire_adv" data-id="${c.id}" ${state.gold < price ? "disabled" : ""}>${icon("plus", 13)}雇用する</button></div>
@@ -6088,15 +6674,15 @@ function candidateCardHTML(c) {
 function pageMarket() {
   const cap = rosterCap(), count = activeAdvs().length;
   return `<div class="page">
-    <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。敵ギルドが交渉中の人材は契約金が高騰していますが、契約金＋10％で雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。</p></div>
-      <div class="head-actions"><button class="btn" data-action="refresh_market">${icon("refresh", 15)}顔ぶれを変える 30G</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー</button></div></div>
+    <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。「顔ぶれを変える」は1回目30G・2回目100G・3回目500G・4回目以降1000Gで、毎週30Gに戻ります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。敵ギルドが交渉中の人材は契約金が高騰していますが、契約金＋10％で雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。候補の特性は素質Aで2つ、Sで3つ。上位互換の特性・性格は金枠で表示されます。</p></div>
+      <div class="head-actions"><button class="btn" data-action="refresh_market" title="1回目30G・2回目100G・3回目500G・4回目以降1000G（毎週30Gにリセット）">${icon("refresh", 15)}顔ぶれを変える ${fmt(marketRefreshCost())}G</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー</button></div></div>
     <div class="alert-strip info">${icon("users", 16)}<div>在籍 <b>${count}/${cap}名</b>。${count >= cap ? "団員枠が満員です。ギルド本館の拡張か、誰かの解雇が必要です。" : `あと${cap - count}名まで雇用できます。`} 酒場の設備レベルが高いほど優秀な人材が集まります。</div></div>
     ${marketLeagueLevelHTML()}
     <div class="market-head"><h3>${icon("users", 16)} フリー冒険者</h3><span class="more">今週の候補 ${state.market.length}名${hasDojo() ? "　／　師範は下の欄" : ""}</span></div>
     <div class="market-grid">${state.market.map(candidateCardHTML).join("") || `<div class="empty">${icon("store", 30)}<b>今日は誰も訪れていない</b><div class="small">「顔ぶれを変える」で酒場に人を集めましょう。</div></div>`}</div>
     ${senseiMarketHTML()}
     <section class="card mt20">
-      <div class="card-head"><h3>${icon("potion", 16)} 消耗品と装備の買い出し</h3><span class="more">装備は「施設」タブの装備庫で購入・確認できます</span></div>
+      <div class="card-head"><h3>${icon("potion", 16)} 消耗品と装備の買い出し</h3><span class="more">装備は「装備庫」メニューで購入・確認できます</span></div>
       <div class="potion-row"><div class="facility-icon">${icon("potion", 18)}</div><div class="grow"><b>回復薬</b><div class="small muted">1個 35G。遠征準備で最大${potionCarryCap()}個持ち込め（療養所を拡張すると増える）、HPが40%を切った団員が自動で使います（在庫 ${state.potions || 0}個／上限12）。</div></div><button class="btn btn-sm" data-action="buy_potion" ${state.gold < 35 || (state.potions || 0) >= 12 ? "disabled" : ""}>${icon("plus", 13)}購入 35G</button></div>
     </section>
   </div>`;
@@ -6110,14 +6696,14 @@ function pageQuests() {
   const quests = Array.isArray(state.cityQuests) ? state.cityQuests : [];
   const listed = quests.filter(q => !q.assigned);
   const assigned = quests.filter(q => q.assigned && getAdv(q.assigned));
-  const pendingReward = assigned.reduce((n, q) => n + (Number(q.reward) || 0), 0);
+  const pendingReward = assigned.reduce((n, q) => n + cityQuestRewardFor(q, getAdv(q.assigned)), 0);
   const isFresh = q => q.postedYear === state.year && q.postedSeason === state.season && q.postedWeek === state.week;
   const sorted = quests.slice().sort((a, b) => (Number(isFresh(b)) - Number(isFresh(a))) || ((Number(b.reward) || 0) - (Number(a.reward) || 0)));
   const cards = sorted.map(q => {
     const cat = CITY_QUEST_CATS[q.cat] || CITY_QUEST_CATS.errand;
     const a = q.assigned ? getAdv(q.assigned) : null;
     return `<section class="quest-card ${a ? "assigned" : ""}">
-      <div class="q-top"><span class="badge ${cat.badge}">${icon(cat.icon, 12)}${esc(cat.name)}</span><span class="badge badge-muted">${icon("clock", 11)}${q.weeks || 1}週間</span>${isFresh(q) ? '<span class="badge badge-gold">今週の新着</span>' : ""}<span class="q-reward">${icon("coins", 13)}<b>${fmt(q.reward)}</b>G</span></div>
+      <div class="q-top"><span class="badge ${cat.badge}">${icon(cat.icon, 12)}${esc(cat.name)}</span><span class="badge badge-muted">${icon("clock", 11)}${q.weeks || 1}週間</span>${isFresh(q) ? '<span class="badge badge-gold">今週の新着</span>' : ""}<span class="q-reward">${icon("coins", 13)}<b>${fmt(a ? cityQuestRewardFor(q, a) : q.reward)}</b>G</span></div>
       <div class="q-title">${esc(q.title)}</div>
       <div class="q-desc">${esc(q.desc)}</div>
       <div class="q-foot">${a ? `<div class="q-assigned">${portraitSVG(a, 34)}<div class="grow" style="min-width:0"><div class="q-nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="q-sub">Lv.${a.level}・${CLASSES[a.cls].name}／${q.weeks || 1}週間依頼・あと${Math.max(1, Number(q.leftWeeks) || q.weeks || 1)}週で完了</div></div><button class="btn btn-sm btn-subtle" data-action="unassign_quest" data-id="${q.id}">取消</button></div>` : `<button class="btn btn-sm btn-primary btn-block" data-action="open_quest_assign" data-id="${q.id}" ${state.gameOver ? "disabled" : ""}>${icon("users", 14)}控えの冒険者を派遣する</button>`}</div>
@@ -6154,7 +6740,7 @@ function pageFacilities() {
     const lv = facilityLevel(f.id), cur = facilityDef(f.id, lv), maxLv = facilityMaxLevel(f.id), next = lv < maxLv ? facilityDef(f.id, lv + 1) : null;
     const dojo = f.id === "guildhall" ? `<div class="kv dojo-kv"><span>修練場（師範）</span><b>${hasDojo() ? `師範 ${(state.instructors || []).length}/${senseiCap()}人` : "Lv.2で併設"}</b></div>${hasDojo() ? `<div class="row mt8" style="gap:8px"><span class="xs muted grow">遠征に出なかった団員は、遠征経験の80%×(1＋師範の指導力)の訓練経験を得ます。相性の良い師範ほど指導力が上がります。</span><button class="btn btn-sm" data-action="nav" data-tab="market">${icon("users", 13)}師範を見る</button></div>` : ""}` : "";
     const qd = f.id === "questdesk" ? `<div class="kv dojo-kv"><span>街のクエスト掲載中</span><b>${(state.cityQuests || []).filter(q => q && !q.assigned).length} / ${questDeskSlots()}件</b></div><div class="kv"><span>受付所の売上</span><b class="green">+${fmt(questDeskIncome())}G/週</b></div><div class="row mt8" style="gap:8px;align-items:center"><span class="xs muted grow">毎週1〜2件の新しい依頼が届きます（1週間100〜150G・2週間180〜220G・3週間270〜310G）。派遣中の依頼は掲載枠を占有しません。</span><button class="btn btn-sm" data-action="nav" data-tab="quests">${icon("scroll", 13)}依頼を見る</button></div>` : "";
-    const inf = f.id === "infirmary" ? `<div class="kv dojo-kv"><span>遠征に持ち込める回復薬</span><b>${potionCarryCap()}個</b></div><div class="xs muted">決戦で倒れた団員の怪我は、基本${Math.round(DOWNED_INJURY_BASE * 100)}%から生還率${Math.round(infirmarySurvival() * 100)}%を引いた確率（${Math.round(downedInjuryChance() * 100)}%）で抽選されます（どんなに生還率が高くても最低${Math.round(DOWNED_INJURY_MIN * 100)}%）。</div><div class="xs muted" style="margin-top:3px">療養週数：${MAJOR_INJURY_NAMES.map(n => `${n}${INJURY_WEEKS[n]}週`).join("／")}（罠の傷・祭壇の呪い2週）。不屈の肉体と療養所Lv.5で各1週短縮。</div>` : "";
+    const inf = f.id === "infirmary" ? `<div class="kv dojo-kv"><span>遠征に持ち込める回復薬</span><b>${potionCarryCap()}個</b></div><div class="xs muted">決戦で倒れた団員の怪我は、基本${Math.round(DOWNED_INJURY_BASE * 100)}%から生還率${Math.round(infirmarySurvival() * 100)}%を引いた確率（${Math.round(downedInjuryChance() * 100)}%）で抽選されます（どんなに生還率が高くても最低${Math.round(DOWNED_INJURY_MIN * 100)}%）。</div><div class="xs muted" style="margin-top:3px">療養週数：${MAJOR_INJURY_NAMES.map(n => `${n}${INJURY_WEEKS[n]}週`).join("／")}（罠の傷・祭壇の呪い2週）。不屈の肉体と療養所Lv.5で各1週短縮。王都の療養院への投資でもさらに1週短縮。</div>` : "";
     const chp = f.id === "chapel" ? `<div class="kv dojo-kv"><span>今週のお布施</span><b class="green">+${fmt(chapelOffering())}G</b></div>` : "";
     return `<section class="card facility-card">
       <div class="card-head" style="margin-bottom:8px"><div class="facility-icon">${icon(f.icon, 19)}</div><div class="grow" style="margin-left:4px"><h3>${esc(f.name)}</h3><div class="xs muted">Lv.${lv} / ${maxLv}　維持費 ${cur.upkeep}G/週</div></div></div>
@@ -6168,6 +6754,15 @@ function pageFacilities() {
       <div class="row mt12" style="gap:8px;margin-top:auto"><div class="lvl-pips">${Array.from({ length: maxLv }, (_, i) => i + 1).map(n => `<span class="lvl-pip ${n <= lv ? "on" : ""}"></span>`).join("")}</div>${next ? `<button class="btn btn-sm btn-primary" style="margin-left:auto" data-action="upgrade_facility" data-id="${f.id}" ${state.gold < next.cost ? "disabled" : ""}>${icon("hammer", 13)}拡張 ${fmt(next.cost)}G</button>` : `<span class="badge badge-gold" style="margin-left:auto">完成</span>`}</div>
     </section>`;
   }).join("");
+  return `<div class="page">
+    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が5→36G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、療養所を拡張すると生還率（最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
+    <div class="facility-grid">${cards}</div>
+  </div>`;
+}
+
+/* ---------- Royal capital investments ---------- */
+function pageCityInvest() {
+  const total = CITY_PROJECTS.length, ownedCount = state.cityProjects.length;
   const projects = CITY_PROJECTS.map(p => {
     const owned = hasCityProject(p.id);
     return `<div class="facility-card" style="padding:13px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.025)">
@@ -6176,25 +6771,40 @@ function pageFacilities() {
       <div class="row mt8" style="gap:8px"><span class="badge badge-blue">${esc(p.effect)}</span>${owned ? "" : `<button class="btn btn-sm" style="margin-left:auto" data-action="invest_city" data-id="${p.id}" ${state.gold < p.cost ? "disabled" : ""}>${icon("coins", 13)}投資する</button>`}</div>
     </div>`;
   }).join("");
-  const shop = state.shop.map(it => `<div class="item-row ${state.gold < it.price ? "cant" : ""}">
-      <div class="facility-icon" style="width:36px;height:36px">${icon(it.slot === "weapon" ? "swords" : it.slot === "armor" ? "shield" : "gem", 17)}</div>
-      <div class="grow"><div class="row" style="gap:6px"><b style="color:var(--ink)">${esc(it.name)}</b><span class="badge badge-muted">T${it.tier}</span><span class="badge badge-blue">${SLOT_NAMES[it.slot]}</span></div><div class="xs muted mt4">${esc(itemDesc(it))}</div><div class="xs muted" style="margin-top:2px">${esc(it.desc)}</div></div>
-      <button class="btn btn-sm btn-primary" data-action="buy_item" data-uid="${it.uid}" ${state.gold < it.price ? "disabled" : ""}>${fmt(it.price)}G</button>
-    </div>`).join("");
-  const inv = state.inventory.length ? `<div class="inv-grid">${state.inventory.slice().reverse().map(it => `<div class="inv-item"><div class="row" style="gap:6px"><b>${esc(it.name)}</b>${it.basic ? '<span class="badge badge-muted">支給品</span>' : `<span class="badge badge-muted">T${it.tier}</span>`}</div><div class="xs muted mt4">${SLOT_NAMES[it.slot]}・${esc(itemDesc(it))}</div></div>`).join("")}</div>` : `<div class="small muted">装備庫は空です。ショップで装備を買うか、迷宮で宝を探しましょう。装備は冒険者詳細から着け替えできます。</div>`;
   return `<div class="page">
-    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が10→72G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、療養所を拡張すると生還率（最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。街への投資は一度きりで永続的な効果をもたらします。</p></div><div class="head-actions"><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
-    <div class="facility-grid">${cards}</div>
-    <section class="card mt20">
-      <div class="card-head"><h3>${icon("flag", 16)} 王都への投資</h3><span class="more">${state.cityProjects.length}/3件 投資済み</span></div>
+    <div class="page-head"><div><h2>王都への投資</h2><p>王都の街道や施設を一度きり支援すると、効果はずっと続きます。投資先は全部で${total}か所。資金と相談して、ギルドに合った発展を選びましょう。</p></div><div class="head-actions"><button class="btn" data-action="nav" data-tab="facilities">${icon("hammer", 15)}施設管理へ</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
+    <div class="grid3" style="gap:10px">
+      <div class="stat-tile"><div class="label">${icon("flag", 13)} 投資済み</div><div class="value">${ownedCount}<small>/ ${total}件</small></div><div class="sub">効果は永続</div></div>
+      <div class="stat-tile"><div class="label">${icon("star", 13)} 残りの投資先</div><div class="value">${total - ownedCount}<small>件</small></div><div class="sub">王都をさらに発展させる</div></div>
+      <div class="stat-tile"><div class="label">${icon("coins", 13)} 現在の所持金</div><div class="value ${state.gold < 0 ? "red" : ""}">${fmt(state.gold)}<small>G</small></div><div class="sub">投資は一度きり</div></div>
+    </div>
+    <section class="card mt16">
+      <div class="card-head"><h3>${icon("flag", 16)} 投資先一覧</h3><span class="more">${ownedCount}/${total}件 投資済み</span></div>
       <div class="grid3" style="margin-top:4px">${projects}</div>
     </section>
-    <section class="card mt20">
-      <div class="card-head"><h3>${icon("store", 16)} 装備庫</h3><span class="more">所持金 ${fmt(state.gold)}G・在庫 ${state.inventory.length}点</span><button class="btn btn-sm" style="margin-left:10px" data-action="refresh_shop" ${state.gold < 40 ? "disabled" : ""}>${icon("refresh", 13)}仕入れ 40G</button></div>
-      <div class="small muted">ギルドのリーグ層に応じた品が並びます。購入した装備は装備庫に入り、冒険者詳細（冒険者タブ→人物を選ぶ）から装備できます。</div>
+  </div>`;
+}
+
+/* ---------- Equipment storage ---------- */
+function pageEquipment() {
+  const shop = state.shop.map(it => `<div class="item-row ${state.gold < it.price ? "cant" : ""}">
+      <div class="facility-icon" style="width:36px;height:36px">${icon(it.slot === "weapon" ? "swords" : it.slot === "armor" ? "shield" : "gem", 17)}</div>
+      <div class="grow"><div class="row" style="gap:6px;flex-wrap:wrap"><b class="${itemIsRare(it) ? "rare-name" : ""}" style="color:var(--ink)">${esc(it.name)}</b>${itemRankBadgeHTML(it)}${itemStarsHTML(it)}<span class="badge badge-blue">${SLOT_NAMES[it.slot]}</span></div><div class="xs muted mt4">${esc(itemDesc(it))}</div><div class="xs muted" style="margin-top:2px">${esc(it.desc)}</div></div>
+      <button class="btn btn-sm btn-primary" data-action="buy_item" data-uid="${it.uid}" ${state.gold < it.price ? "disabled" : ""}>${fmt(it.price)}G</button>
+    </div>`).join("");
+  const invSellable = state.inventory.filter(it => sellPriceOf(it) > 0);
+  const invTotal = invSellable.reduce((n, it) => n + sellPriceOf(it), 0);
+  const inv = state.inventory.length ? `<div class="inv-grid">${state.inventory.slice().reverse().map(it => { const sp = sellPriceOf(it); const r = itemRankOf(it); return `<div class="inv-item${r.rare ? " rare" : ""}"><div class="row" style="gap:6px;flex-wrap:wrap"><b class="${r.rare ? "rare-name" : ""}">${esc(it.name)}</b>${it.basic ? '<span class="badge badge-muted">支給品</span>' : `${itemRankBadgeHTML(it)}${itemStarsHTML(it)}`}</div><div class="xs muted mt4">${SLOT_NAMES[it.slot]}・${esc(itemDesc(it))}</div><div class="row" style="margin-top:7px;gap:6px;align-items:center">${sp ? `<span class="xs gold">売却 ${fmt(sp)}G</span>` : ""}<button class="btn btn-sm ${sp ? "" : "btn-subtle"}" style="margin-left:auto" data-action="sell_item" data-uid="${it.uid}" ${sp ? "" : "disabled"}>${sp ? "売る" : "売却不可"}</button></div></div>`; }).join("")}</div>` : `<div class="small muted">装備庫の在庫は空です。上の装備庫で買うか、迷宮で宝を探しましょう。装備は冒険者詳細や「最強装備」ボタンから着け替えできます。</div>`;
+  return `<div class="page">
+    <div class="page-head"><div><h2>装備庫</h2><p>装備を購入・仕入れて在庫に保管し、冒険者に装備させます。購入した装備は在庫に入り、この画面の「最強装備」ボタンや冒険者詳細（冒険者タブ→人物を選ぶ）から装備できます。装備にはノーマル〜レジェンドのランクと☆（装備レベル）があり、☆が多い装備ほどドロップしにくくなります。レアは金色、上位ランクはより豪華な色で表示されます。不要な装備は購入価格の半額（5G単位）、支給品は5Gで売却できます。</p></div><div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button><button class="btn" data-action="nav" data-tab="facilities">${icon("hammer", 15)}施設管理へ</button></div></div>
+    <section class="card">
+      <div class="card-head"><h3>${icon("store", 16)} 装備庫</h3><button class="btn btn-sm" style="margin-left:auto" data-action="refresh_shop" ${state.gold < 40 ? "disabled" : ""}>${icon("refresh", 13)}仕入れ 40G</button></div>
+      <div class="small muted">所持金 ${fmt(state.gold)}G・本日の入荷 ${state.shop.length}点。ギルドのリーグ層に応じた品が並びます。</div>
       <div class="shop-list mt12">${shop || '<div class="small muted">今日の入荷はありません。「仕入れ」で新しい品を探せます。</div>'}</div>
-      <div class="divider"></div>
-      <div class="row" style="margin-bottom:8px"><b class="serif" style="color:var(--gold2);font-size:14px">装備庫の在庫</b></div>
+    </section>
+    <section class="card mt16">
+      <div class="card-head"><h3>${icon("gem", 16)} 装備庫の在庫</h3><span class="more">在庫 ${state.inventory.length}点</span></div>
+      <div class="row wrap" style="margin-bottom:8px;gap:8px;align-items:center"><span class="xs muted grow" style="min-width:160px">在庫はすべて未装備。売却価格は購入価格の半額（5G単位）、支給品は5Gです。</span><button class="btn btn-sm" style="margin-left:auto" data-action="ask_sell_all" ${invSellable.length ? "" : "disabled"} title="装備中以外の在庫をすべて売却します">${icon("coins", 13)}装備中以外を全部売る${invSellable.length ? `（${fmt(invTotal)}G）` : ""}</button></div>
       ${inv}
     </section>
   </div>`;
@@ -6222,6 +6832,43 @@ function financeChartSVG() {
     <text x="${W - pad}" y="12" text-anchor="end" fill="#8e897c" font-size="10">現在 ${fmt(state.gold)}G</text>
   </svg>`;
 }
+function financeCompareHTML(proj) {
+  const hist = state.financeHistory || [];
+  const raw = hist.length ? hist[hist.length - 1] : null;
+  const last = raw && typeof raw.income === "number" && typeof raw.expense === "number" && typeof raw.net === "number" ? raw : null;
+  const prevLbl = last ? `${last.year}年 ${seasonName(last.season)}${last.week}週` : "先週";
+  const nowLbl = `${state.year}年 ${seasonName(state.season)}${state.week}週`;
+  const special = last && last.specialOffering && typeof last.specialOffering.amount === "number" ? last.specialOffering.amount : 0;
+  const lastIncome = last ? last.income - special : null;
+  const lastNet = last ? last.net - special : null;
+  const items = [
+    { label: "収入", last: lastIncome, now: proj.income, goodUp: true },
+    { label: "支出", last: last ? last.expense : null, now: proj.expense, goodUp: false },
+    { label: "収支", last: lastNet, now: proj.net, goodUp: true }
+  ];
+  const cards = items.map(it => {
+    let delta, arrow, cls = "flat", sub;
+    if (it.last == null) {
+      delta = "—"; arrow = ""; sub = "週を進めると先週と比べられます";
+    } else {
+      const d = Math.round(it.now - it.last);
+      arrow = d > 0 ? "↑" : d < 0 ? "↓" : "→";
+      cls = d === 0 ? "flat" : ((d > 0) === it.goodUp ? "good" : "bad");
+      delta = d === 0 ? "±0G" : `${signed(d)}G`;
+      if (it.label === "支出") sub = cls === "good" ? "支出が減りました" : cls === "bad" ? "支出が増えました" : "先週と同じです";
+      else if (it.label === "収入") sub = cls === "good" ? "収入が増えました" : cls === "bad" ? "収入が減りました" : "先週と同じです";
+      else sub = cls === "good" ? "収支が改善しました" : cls === "bad" ? "収支が悪化しました" : "先週と同じです";
+    }
+    const lastTxt = it.last == null ? "先週 —" : `先週 ${fmt(it.last)}G`;
+    return `<div class="fcmp-item"><div class="fcmp-head"><span class="fcmp-label">${it.label}</span><span class="fcmp-delta ${cls}">${arrow ? `${arrow} ` : ""}${delta}</span></div><div class="fcmp-nums"><span>${lastTxt}</span><span class="fcmp-arrow">→</span><span class="fcmp-now">今週 ${fmt(it.now)}G</span></div><div class="fcmp-sub">${sub}</div></div>`;
+  }).join("");
+  const badge = last ? `<span class="badge badge-muted">${esc(prevLbl)} → ${esc(nowLbl)}（予定）</span>` : `<span class="badge badge-muted">先週の記録なし</span>`;
+  return `<section class="card mt16 fcmp-card">
+    <div class="card-head"><h3>${icon("swap", 16)} 先週との収支比較</h3><span class="more fcmp-span">${badge}</span></div>
+    <div class="fcmp-grid">${cards}</div>
+    <div class="xs muted fcmp-note">${last ? "先週の精算結果（臨時収入を除く）と、今週の予定を比べています。遠征報酬は別途加算されます。" : "先週の精算記録がまだありません。遠征または休養で週を進めると、ここに先週との比較が表示されます。"}</div>
+  </section>`;
+}
 function pageFinance() {
   const proj = weeklyProjection();
   const activeP = state.activePatrons || [];
@@ -6243,6 +6890,7 @@ function pageFinance() {
       <div class="stat-tile"><div class="label">${icon("arrowDown", 13)} 週次支出</div><div class="value red">${signed(-proj.expense)}<small>G</small></div><div class="sub">週給・施設維持費</div></div>
       <div class="stat-tile"><div class="label">${icon("activity", 13)} 週次収支</div><div class="value ${proj.net >= 0 ? "green" : "red"}">${signed(proj.net)}<small>G</small></div><div class="sub">遠征報酬は別途加算</div></div>
     </div>
+    ${financeCompareHTML(proj)}
     <div class="split-main mt16">
       <div>
         <section class="card">
@@ -6444,7 +7092,7 @@ function showAdvModal(id) {
   openModal(advModalHTML(a), "wide");
 }
 function advModalHTML(a) {
-  const s = effectiveStats(a), p = PERSONALITIES[a.personality] || { name: a.personality, desc: "" }, t = TRAITS[a.trait] || { name: a.trait, desc: "" };
+  const s = effectiveStats(a);
   const active = a.status === "active";
   const inParty = state.party.includes(a.id);
   const xpPct = Math.min(100, Math.round(a.xp / Math.max(1, a.xpNext) * 100));
@@ -6456,8 +7104,8 @@ function advModalHTML(a) {
     const cur = a.equipment && a.equipment[slot];
     const avail = inventoryFor(a, slot);
     return `<div class="equip-row">
-      <div class="row" style="gap:8px;align-items:flex-start"><span class="badge badge-blue" style="min-width:48px;justify-content:center">${SLOT_NAMES[slot]}</span><div class="grow"><b style="color:var(--ink)">${cur ? esc(cur.name) : "未装備"}</b>${cur ? `<div class="xs muted" style="margin-top:2px">${esc(itemDesc(cur))}</div>` : ""}</div>${cur && !cur.basic && active ? `<button class="btn btn-sm btn-ghost" data-action="unequip_item" data-id="${a.id}" data-slot="${slot}">外す</button>` : ""}</div>
-      ${active && avail.length ? `<div class="row wrap" style="gap:6px;margin-top:8px;padding-left:56px">${avail.slice(0, 10).map(it => `<button class="btn btn-sm btn-subtle" data-action="equip_item" data-id="${a.id}" data-uid="${it.uid}" title="${esc(itemDesc(it))}">${esc(it.name)}<small class="muted"> ${esc(bonusText(it.bonuses, " "))}</small></button>`).join("")}</div>` : ""}
+      <div class="row" style="gap:8px;align-items:flex-start"><span class="badge badge-blue" style="min-width:48px;justify-content:center">${SLOT_NAMES[slot]}</span><div class="grow"><b class="${cur && itemIsRare(cur) ? "rare-name" : ""}" style="color:var(--ink)">${cur ? esc(cur.name) : "未装備"}</b>${cur ? ` ${itemRankBadgeHTML(cur)} ${itemStarsHTML(cur)}` : ""}${cur ? `<div class="xs muted" style="margin-top:2px">${esc(itemDesc(cur))}</div>` : ""}</div>${cur && !cur.basic && active ? `<button class="btn btn-sm btn-ghost" data-action="unequip_item" data-id="${a.id}" data-slot="${slot}">外す</button>` : ""}</div>
+      ${active && avail.length ? `<div class="row wrap" style="gap:6px;margin-top:8px;padding-left:56px">${avail.slice(0, 10).map(it => { const r = itemRankOf(it); return `<button class="btn btn-sm btn-subtle pick-${r.cls}" data-action="equip_item" data-id="${a.id}" data-uid="${it.uid}" title="${esc(itemDesc(it))}">${esc(it.name)}<small class="muted"> ${esc(itemStarsText(r.stars))}</small></button>`; }).join("")}</div>` : ""}
     </div>`;
   }).join("");
   const services = active ? `<div class="service-grid">
@@ -6477,15 +7125,12 @@ function advModalHTML(a) {
       ${portraitSVG(a, 92)}
       <div class="grow">
         <div class="chip-row">${roleBadge(a.role)}${gradeBadge(a.potential)}${statusBadge(a)}${growthBadge(a)}${a.hero && a.status !== "active" ? '<span class="badge badge-gold">英雄</span>' : ""}${inParty ? '<span class="badge badge-green">出撃メンバー</span>' : ""}${a.injury ? `<span class="badge badge-red">${esc(a.injury.name)} 残${a.injury.weeks}週</span>` : ""}</div>
-        <div class="row wrap mt8" style="gap:6px"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(t.name)}</span><span class="tag">忠誠 ${a.loyalty}</span><span class="tag">週給 ${a.salary}G</span><span class="tag">契約 残${a.contract}季</span></div>
+        <div class="row wrap mt8" style="gap:6px">${advTagListHTML(a)}<span class="tag">忠誠 ${a.loyalty}</span><span class="tag">週給 ${a.salary}G</span><span class="tag">契約 残${a.contract}季</span></div>
         <div class="small muted mt8" style="line-height:1.65">${esc(a.background || "")}</div>
       </div>
     </div>
     ${a.status === "active" && isDeclining(a) ? `<div class="alert-strip info mt12">${icon("alert", 15)}<div><b>衰え：</b>${a.age}歳（${RACES[a.race].name}の高齢ライン ${oldAgeOf(a)}歳）。毎週50％の確率でHPが1、別に50％の確率でHP以外のいずれかの能力が1低下します。</div></div>` : ""}
-    <div class="two-col mt12">
-      <div class="info-quote"><b class="gold">性格：${esc(p.name)}</b><br>${esc(p.desc)}</div>
-      <div class="info-quote"><b class="gold">特性：${esc(t.name)}</b><br>${esc(t.desc)}</div>
-    </div>
+    <div class="two-col mt12">${traitInfoBoxesHTML(a)}</div>
     <div class="report-section"><h4>${icon("star", 14)} 能力値 <span class="badge badge-muted">Lv.${a.level}</span> <span class="xs muted">潜在 ${a.potential.toFixed(2)}</span></h4>
       <div class="progress thin" style="margin-bottom:8px"><span style="width:${xpPct}%"></span></div>
       <div class="xs muted" style="margin-top:-4px;margin-bottom:7px">経験値 ${a.xp} / ${a.xpNext}（${xpPct}%）${a.trauma ? `　／　トラウマ：${esc(a.trauma.name)}（${STAT_NAMES[a.trauma.stat]}-${a.trauma.value}）` : ""}</div>
@@ -6503,15 +7148,15 @@ function advModalHTML(a) {
 
 /* ---------- Candidate detail ---------- */
 function candidateModalHTML(c) {
-  const s = effectiveStats(c), p = PERSONALITIES[c.personality] || { name: c.personality, desc: "" }, t = TRAITS[c.trait] || { name: c.trait, desc: "" };
+  const s = effectiveStats(c);
   const stats = STAT_KEYS.map(k => `<div class="stat-box"><div class="k">${STAT_NAMES[k]}</div><div class="v">${s[k]}</div></div>`).join("");
   const price = candidatePrice(c);
   const contested = (c.rivals || []).length > 0;
   return `${modalHeader(`${esc(c.name)}${genderMarkHTML(c)}`, `${RACES[c.race].name}・${CLASSES[c.cls].name}（${ROLES[c.role]}）／ ${c.age}歳・第${c.gen || 1}代`)}
-    <div class="adv-hero">${portraitSVG(c, 88)}<div class="grow"><div class="chip-row">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">敵ギルド交渉中</span>' : ""}${c.origin ? `<span class="badge badge-purple">${c.origin.type === "child" ? "英雄の血脈" : "英雄の弟子"}</span>` : ""}</div><div class="row wrap mt8" style="gap:6px"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(t.name)}</span><span class="tag">忠誠 ${c.loyalty}</span></div><div class="small muted mt8" style="line-height:1.65">${esc(c.background || "")}</div></div></div>
+    <div class="adv-hero">${portraitSVG(c, 88)}<div class="grow"><div class="chip-row">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">敵ギルド交渉中</span>' : ""}${c.origin ? `<span class="badge badge-purple">${c.origin.type === "child" ? "英雄の血脈" : "英雄の弟子"}</span>` : ""}</div><div class="row wrap mt8" style="gap:6px">${advTagListHTML(c)}<span class="tag">忠誠 ${c.loyalty}</span></div><div class="small muted mt8" style="line-height:1.65">${esc(c.background || "")}</div></div></div>
     ${c.origin ? `<div class="info-quote mt12">${c.origin.type === "child" ? "英雄の血を引き、高い素質と家名を受け継いでいる。" : "英雄に師事し、その技と心を受け継いでいる。"}雇用すると家系図に記録されます。</div>` : ""}
     ${candidateRivalBoxHTML(c)}
-    <div class="two-col mt12"><div class="info-quote"><b class="gold">性格：${esc(p.name)}</b><br>${esc(p.desc)}</div><div class="info-quote"><b class="gold">特性：${esc(t.name)}</b><br>${esc(t.desc)}</div></div>
+    <div class="two-col mt12">${traitInfoBoxesHTML(c)}</div>
     <div class="report-section"><h4>${icon("star", 14)} 能力値 <span class="badge badge-muted">Lv.${c.level}</span> <span class="xs muted">潜在 ${c.potential.toFixed(2)}</span></h4><div class="stat-table">${stats}</div></div>
     <div class="report-section"><h4>${icon("scroll", 14)} 雇用条件</h4>
       ${contested ? `<div class="kv"><span>敵ギルドの交渉で高騰した契約金</span><b class="gold">${fmt(c.signingFee)}G</b></div><div class="kv"><span>上乗せ（＋10％）</span><b>+${fmt(price - c.signingFee)}G</b></div>` : ""}
@@ -6571,13 +7216,22 @@ function cityQuestReportHTML(rep) {
 /* ---------- Battle report ---------- */
 function roomLogHTML(room, idx) {
   const isBattle = ["normal", "elite", "boss"].includes(room.type);
+  const isJackpot = room.type === "treasure" && !!room.jackpot;
+  const isRareDrop = !!(room.drop && room.drop.rare);
   const cls = room.result === "win" || room.result === "clear" ? "win" : room.result === "retreat" ? "draw" : "lose";
-  const resultTxt = room.result === "win" ? "勝利" : room.result === "clear" ? (room.text === "隠し部屋は見つからなかった。" ? "未発見" : "突破") : room.result === "retreat" ? "撤退" : room.result === "fail" ? "失敗" : "敗北";
+  const resultTxt = isJackpot ? "大当たり" : isRareDrop ? "レア装備" : room.result === "win" ? "勝利" : room.result === "clear" ? (room.type === "spring" ? "回復" : room.type === "camp" ? "野営" : room.type === "rest" ? "休息" : room.text === "隠し部屋は見つからなかった。" ? "未発見" : "突破") : room.result === "retreat" ? "撤退" : room.result === "fail" ? "失敗" : "敗北";
   const open = idx === 0 ? "open" : "";
-  return `<details class="room-acc" ${open}>
-    <summary><span class="room-no">${String(idx + 1).padStart(2, "0")}</span><span class="facility-icon" style="width:32px;height:32px">${icon(room.icon || ROOMS[room.type].icon, 15)}</span><div class="grow"><b>${esc(room.title)}</b><div class="xs muted">${esc(room.text || "")}</div></div><span class="badge ${cls === "win" ? "badge-green" : cls === "draw" ? "badge-gold" : "badge-red"}">${resultTxt}</span><span class="chev">${icon("chevronDown", 14)}</span></summary>
+  const roomCls = [isJackpot ? "jackpot" : "", isRareDrop ? "rare-drop" : ""].filter(Boolean).join(" ");
+  return `<details class="room-acc${roomCls ? " " + roomCls : ""}" ${open}>
+    <summary><span class="room-no">${String(idx + 1).padStart(2, "0")}</span><span class="facility-icon" style="width:32px;height:32px">${icon(room.icon || ROOMS[room.type].icon, 15)}</span><div class="grow"><b>${esc(room.title)}</b><div class="xs muted">${esc(room.text || "")}</div></div><span class="badge ${isJackpot || isRareDrop ? "badge-gold" : cls === "win" ? "badge-green" : cls === "draw" ? "badge-gold" : "badge-red"}">${resultTxt}</span><span class="chev">${icon("chevronDown", 14)}</span></summary>
     <div class="round-log">${(room.log || []).map(l => `<div class="${l.cls || ""}">${esc(l.text)}</div>`).join("")}</div>
   </details>`;
+}
+function specialOfferingHTML(fin) {
+  const ev = fin && fin.specialOffering;
+  if (!ev) return "";
+  const text = ev.text || `礼拝堂に、富豪の信者からの特別なお布施が届いた（+${fmt(ev.amount)}G）。`;
+  return `<div class="alert-strip info mt12">${icon("gift", 15)}<div>${esc(text)}</div></div>`;
 }
 function reportModalHTML(rep) {
   if (!rep) return `${modalHeader("遠征レポート", "まだ遠征の記録がありません")}<div class="empty">${icon("compass", 30)}<b>まだ遠征をしていません</b><div class="small">遠征準備から最初の迷宮へ挑みましょう。</div></div><div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
@@ -6621,6 +7275,7 @@ function reportModalHTML(rep) {
     </div>
     ${ld ? `<div class="alert-strip mt12">${icon("swords", 15)}<div><b>リーグ決戦 敗北：</b>${esc((rep.leagueBattle && rep.leagueBattle.oppName) || "敵ギルド")}との決戦に敗れたため、迷宮攻略は失敗扱いです。踏破ボーナス・踏破経験値・評判上昇はなく、リーグ戦も敗北（勝点-1）になります。</div></div>` : ""}
     ${matchHTML}
+    ${rep.finance ? specialOfferingHTML(rep.finance) : ""}
     <div class="stat-grid mt12" style="grid-template-columns:repeat(4,1fr)">
       <div class="stat-tile"><div class="label">${icon("coins", 12)} 獲得ゴールド</div><div class="value gold">${signed(rep.rewards.gold)}<small>G</small></div></div>
       <div class="stat-tile"><div class="label">${icon("star", 12)} 経験値（各）</div><div class="value">${fmt(rep.rewards.xpEach)}</div></div>
@@ -6628,7 +7283,7 @@ function reportModalHTML(rep) {
       <div class="stat-tile"><div class="label">${icon("potion", 12)} 回復薬使用</div><div class="value">${rep.rewards.potionsUsed}<small>個</small></div></div>
     </div>
     ${rep.rewards.levels.length ? `<div class="alert-strip info mt12">${icon("arrowUp", 15)}<div><b>レベルアップ！</b> ${rep.rewards.levels.map(esc).join("　／　")}</div></div>` : ""}
-    ${rep.rewards.items.length ? `<div class="alert-strip info mt12">${icon("gem", 15)}<div><b>入手した装備：</b>${rep.rewards.items.map(esc).join("、")}　<span class="muted">（装備庫へ）</span></div></div>` : ""}
+    ${rep.rewards.items.length ? `<div class="alert-strip info mt12">${icon("gem", 15)}<div><b>入手した装備：</b>${rep.rewards.items.map((n, i) => { const d = Array.isArray(rep.rewards.drops) ? rep.rewards.drops[i] : null; return d && d.rare ? `${esc(n)} ${itemRankBadgeHTML(d)}` : esc(n); }).join("、")}　<span class="muted">（装備庫へ）</span></div></div>` : ""}
     ${deaths}${downed}${injuries}
     ${cityQuestReportHTML(rep)}
     ${senseiTrainingReportHTML(rep)}
@@ -6643,6 +7298,7 @@ function restReportHTML(rep) {
   return `${modalHeader("休養週", `${rep.year}年 ${seasonName(rep.season)} 第${rep.week}週 ／ 遠征を行わず、団員を休ませた`)}
     <div class="report-banner"><div class="eyebrow">休養</div><div class="desc" style="font-size:13px;margin-top:8px">${m ? `${esc(m.label)}：${esc(m.opp.name)}に不戦敗（勝点-1）。` : "王国杯は欠場となり、賞金はありません。"}療養中の怪我は1週分回復し、週次収支が精算されました。</div></div>
     ${rep.finance ? `<div class="stat-grid mt12" style="grid-template-columns:repeat(3,1fr)"><div class="stat-tile"><div class="label">週次収入</div><div class="value green">${signed(rep.finance.income)}<small>G</small></div></div><div class="stat-tile"><div class="label">週次支出</div><div class="value red">${signed(-rep.finance.expense)}<small>G</small></div></div><div class="stat-tile"><div class="label">所持金</div><div class="value ${state.gold < 0 ? "red" : ""}">${fmt(state.gold)}<small>G</small></div></div></div>` : ""}
+    ${rep.finance ? specialOfferingHTML(rep.finance) : ""}
     ${cityQuestReportHTML(rep)}
     ${rep.seasonEnd ? reportSeasonOnly(rep.seasonEnd) : ""}
     <div class="modal-actions"><button class="btn btn-primary" data-action="report_continue">${icon("compass", 15)}次へ進む</button><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
@@ -6752,6 +7408,7 @@ function poachModalHTML(team, di, m) {
       <div class="grow">
         <div class="chip-row"><span class="badge ${m.ekind === "elite" ? "badge-gold" : "badge-blue"}">${esc(m.slotLabel || "")}</span><span class="badge badge-purple gmember-persona">${esc(persona.name)}</span><span class="badge badge-muted">Lv.${m.level}</span>${scouted ? gradeBadge(m.potential) + growthBadge(m) : '<span class="badge badge-muted">素質 未偵察</span>'}</div>
         <div class="small muted mt8" style="line-height:1.65">${esc(race)}・${esc(cls)} ／ ${m.age}歳<br>${esc(persona.name)}：${esc(persona.desc)}</div>
+        ${scouted ? `<div class="gmember-tags mt8">${advTagListHTML(m)}</div>` : ""}
       </div>
     </div>
     <div class="report-section"><h4>${icon("coins", 14)} 引き抜き条件</h4>
@@ -6982,8 +7639,29 @@ function thDrawProp(c, type) {
   c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(x, y + 3 * s, 62 * s, 9 * s, 0, 0, Math.PI * 2); c.fill();
   c.translate(x, y); c.scale(s, s);
   const glow = (gx, gy, r, col, a) => { const gg = c.createRadialGradient(gx, gy, 2, gx, gy, r); gg.addColorStop(0, hexA(col, a)); gg.addColorStop(1, hexA(col, 0)); c.fillStyle = gg; c.beginPath(); c.arc(gx, gy, r, 0, Math.PI * 2); c.fill(); };
+  const jp = !!th.jackpot && type === "treasure";
+  if (jp) {
+    const age = Math.max(0, (th.clock - th.jackpot.born) / 1000);
+    const ease = thEaseOut(clamp(age / 0.32, 0, 1));
+    c.save();
+    c.translate(0, -46); c.rotate(t * 0.35); c.globalAlpha = ease;
+    for (let i = 0; i < 18; i++) {
+      const a0 = i * Math.PI * 2 / 18, a1 = a0 + Math.PI / 18, rad = (154 + Math.sin(t * 3 + i) * 14) * ease;
+      const rg = c.createRadialGradient(0, 0, 10, 0, 0, rad);
+      rg.addColorStop(0, "rgba(255,238,170,.50)"); rg.addColorStop(0.55, "rgba(255,201,92,.20)"); rg.addColorStop(1, "rgba(255,190,70,0)");
+      c.fillStyle = rg; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, rad, a0, a1); c.closePath(); c.fill();
+    }
+    c.restore();
+  }
   if (type === "treasure") {
-    glow(0, -40, 95, "#ffd76a", 0.34 + Math.sin(t * 2.4) * 0.06);
+    if (jp) {
+      const age = Math.max(0, (th.clock - th.jackpot.born) / 1000);
+      const beamA = clamp(age / 0.25, 0, 1) * (0.66 + Math.sin(t * 5.5) * 0.12);
+      const beam = c.createLinearGradient(0, -250, 0, -34);
+      beam.addColorStop(0, "rgba(255,238,170,0)"); beam.addColorStop(0.35, `rgba(255,224,128,${0.30 * beamA})`); beam.addColorStop(1, `rgba(255,214,96,${0.62 * beamA})`);
+      c.fillStyle = beam; c.beginPath(); c.moveTo(-30, -34); c.lineTo(30, -34); c.lineTo(74, -250); c.lineTo(-74, -250); c.closePath(); c.fill();
+    }
+    glow(0, -40, jp ? 140 : 95, "#ffd76a", (jp ? 0.56 : 0.34) + Math.sin(t * (jp ? 5 : 2.4)) * 0.07);
     rr(c, -46, -46, 92, 46, 8); c.fillStyle = "#5a3a22"; c.fill(); c.strokeStyle = "#e9c877"; c.lineWidth = 3; c.stroke();
     c.fillStyle = "#e9c877"; c.fillRect(-46, -30, 92, 6); c.fillRect(-8, -46, 16, 46);
     c.save(); c.translate(0, -46); c.rotate(-0.55);
@@ -6991,6 +7669,15 @@ function thDrawProp(c, type) {
     c.restore();
     for (let i = 0; i < 4; i++) { thEllipse(c, -22 + i * 15, -42 - Math.sin(t * 3 + i) * 4, 8, 4.5, "#ffd76a"); }
     for (let i = 0; i < 7; i++) { const p = (t * 0.6 + i * 0.17) % 1; thCircle(c, -34 + i * 11, -56 - p * 52, 2.4 * (1 - p), hexA("#fff1c1", 1 - p)); }
+    if (jp) {
+      for (let i = 0; i < 10; i++) {
+        const p = (t * 0.55 + i * 0.13) % 1;
+        const sx = Math.sin(i * 2.1 + t * 0.8) * (44 + (i % 3) * 18), sy = -58 - p * 116;
+        const starR = (3 + (i % 3) * 1.4) * (1 - p * 0.5);
+        c.fillStyle = hexA(i % 2 ? "#fff6cf" : "#ffe08a", 1 - p * 0.75);
+        c.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr2 = k % 2 ? starR * 0.38 : starR; c.lineTo(sx + Math.cos(a) * rr2, sy + Math.sin(a) * rr2); } c.closePath(); c.fill();
+      }
+    }
   } else if (type === "rest") {
     glow(0, -36, 92, "#7fe0ff", 0.32 + Math.sin(t * 1.8) * 0.06);
     c.fillStyle = "#6f7d8c"; c.beginPath(); c.ellipse(0, -8, 58, 17, 0, 0, Math.PI * 2); c.fill();
@@ -7100,6 +7787,37 @@ function thSparkle(actor, color, n, delay) {
     th.parts.push({ x: p.x + Math.cos(a) * r, y: p.y + 24 * th.s + Math.sin(a) * r * 0.6, vx: Math.cos(a) * 12, vy: -(46 + Math.random() * 58), g: -24, born: th.clock + (delay || 0) + i * 18, life: 640 + Math.random() * 320, color: i % 3 === 0 ? "#ffffff" : color, size: (2.2 + Math.random() * 2.2) * th.s, shape: "star" });
   }
 }
+function thJackpotFx() {
+  if (!th) return;
+  const x = th.W * (th.portrait ? 0.64 : 0.66), y = th.groundY - 58 * th.s;
+  const burst = (coins, stars, up, speed, size, delay) => {
+    thAfter(delay || 0, () => {
+      if (!th || !th.jackpot) return;
+      thSpawnParts(x, y, coins, ["#ffd76a", "#ffeaa6", "#f2b93f"], { speed, up, g: 560, life: 1500, size, shape: "coin" });
+      thSpawnParts(x, y, stars, ["#fff3c4", "#ffe08a"], { speed: speed * 0.8, up: up * 0.8, g: 160, life: 1100, size: 4.2, shape: "star" });
+    });
+  };
+  burst(14, 6, 220, 340, 5.4, 60);
+  burst(12, 5, 190, 300, 5.0, 260);
+  burst(10, 4, 160, 260, 4.6, 480);
+  burst(8, 4, 170, 280, 4.8, 760);
+  thSpawnFloat(x, y - 36 * th.s, "×10", "#ffe08a", 30, 1300, 120, { stroke: "rgba(74,40,6,.88)", serif: true });
+}
+function thRareDropFx(drop, delay, atCenter, roomIdx) {
+  if (!drop) return;
+  thAfter(delay || 0, () => {
+    if (!th) return;
+    if (roomIdx != null && (th.roomIdx !== roomIdx || th.phase === "done")) return;
+    const p = atCenter ? thHeroFx() : { x: th.W * (th.portrait ? 0.64 : 0.66), y: th.groundY - 64 * th.s };
+    th.rareFx = { born: th.clock, x: p.x, y: p.y };
+    thFlash("#ffe08a", 0.15);
+    thShake(2.5);
+    const pal = drop.rankCls === "rank-legend" ? ["#fff4c2", "#ffd76a", "#ff9edb", "#9fd8ff"] : drop.rankCls === "rank-epic" ? ["#fff4c2", "#e4c4ff", "#ffd76a"] : ["#fff4c2", "#ffe08a", "#ffd76a"];
+    thSpawnParts(p.x, p.y, 22, pal, { speed: 240, up: 170, g: 180, life: 1400, size: 5, shape: "star" });
+    thSpawnParts(p.x, p.y, 14, ["#ffd76a", "#ffeaa6", "#f2b93f"], { speed: 300, up: 210, g: 520, life: 1400, size: 4.6, shape: "coin" });
+    thSpawnFloat(p.x, p.y - (atCenter ? 46 : 26) * th.s, `《${drop.name}》`, "#ffe9a0", 18, 1800, 80, { stroke: "rgba(46,25,4,.9)", serif: true });
+  });
+}
 function thSlash(target, src, crit, color) {
   const p = thFxPos(target);
   const sp = thActorPos(src);
@@ -7137,6 +7855,21 @@ function thSpawnProjectile(src, tgt, kind, dur, onHit) {
 }
 
 function thDrawFxBack(c) {
+  // rare equipment discovery rays
+  if (th.rareFx && !(th.jackpot && th.phase === "show")) {
+    const age = Math.max(0, (th.clock - th.rareFx.born) / 1000);
+    if (age < 3.2) {
+      const fade = clamp(1 - Math.max(0, age - 1.7) / 1.4, 0, 1);
+      c.save(); c.translate(th.rareFx.x, th.rareFx.y); c.rotate(th.clock * 0.00035); c.globalAlpha = fade;
+      for (let i = 0; i < 16; i++) {
+        const a0 = i * Math.PI / 8, a1 = a0 + Math.PI / 16, rad = (92 + Math.sin(age * 4 + i) * 12) * th.s;
+        const g = c.createRadialGradient(0, 0, 4, 0, 0, rad);
+        g.addColorStop(0, "rgba(255,238,170,.55)"); g.addColorStop(0.55, "rgba(255,214,110,.22)"); g.addColorStop(1, "rgba(255,190,70,0)");
+        c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, rad, a0, a1); c.closePath(); c.fill();
+      }
+      c.restore();
+    }
+  }
   // glowing rings drawn behind actors
   for (const r of th.rings) {
     const p = (th.clock - r.born) / r.dur; if (p < 0 || p > 1) continue;
@@ -7222,13 +7955,17 @@ function thDrawBanners(c) {
     const p = (th.clock - b.born) / b.dur; if (p >= 0 && p <= 1) {
       const inP = clamp(p / 0.16, 0, 1), outP = clamp((1 - p) / 0.2, 0, 1), alpha = Math.min(inP, outP);
       const cy = H * (th.portrait ? 0.36 : 0.34);
-      const col = b.kind === "win" ? "#ffe6a8" : b.kind === "lose" ? "#ff9a8c" : b.kind === "danger" ? "#ffb27a" : b.kind === "warn" ? "#ffe0a0" : "#e8eeff";
+      const col = b.kind === "win" ? "#ffe6a8" : b.kind === "jackpot" ? "#ffe58a" : b.kind === "rare" ? "#ffe08a" : b.kind === "lose" ? "#ff9a8c" : b.kind === "danger" ? "#ffb27a" : b.kind === "warn" ? "#ffe0a0" : "#e8eeff";
       const band = c.createLinearGradient(0, cy - 62 * th.s, 0, cy + 62 * th.s);
       band.addColorStop(0, "rgba(5,7,12,0)"); band.addColorStop(0.5, `rgba(5,7,12,${0.62 * alpha})`); band.addColorStop(1, "rgba(5,7,12,0)");
       c.fillStyle = band; c.fillRect(0, cy - 62 * th.s, W, 124 * th.s);
       c.save(); c.globalAlpha = alpha;
       const sc = 1 + (1 - thEaseOut(inP)) * 0.3; c.translate(W / 2, cy); c.scale(sc, sc);
       const fs = Math.round(clamp(W * 0.085, 30, 62) * (th.portrait ? 0.86 : 1));
+      if (b.kind === "jackpot" || b.kind === "rare") {
+        const gg = c.createRadialGradient(0, 0, 8, 0, 0, fs * 3.4); gg.addColorStop(0, b.kind === "jackpot" ? "rgba(255,221,116,.42)" : "rgba(255,224,150,.30)"); gg.addColorStop(0.55, "rgba(255,196,70,.14)"); gg.addColorStop(1, "rgba(255,190,60,0)");
+        c.fillStyle = gg; c.beginPath(); c.arc(0, 0, fs * 3.4, 0, Math.PI * 2); c.fill();
+      }
       thText(c, b.text, 0, b.sub ? -fs * 0.18 : 0, fs, col, { serif: true, stroke: "rgba(0,0,0,.75)", strokeW: Math.max(3, fs * 0.12) });
       if (b.sub) thText(c, b.sub, 0, fs * 0.62, Math.max(13, fs * 0.3), "#f1e9d6", { stroke: "rgba(0,0,0,.75)", strokeW: 3, weight: 600 });
       c.restore();
@@ -7889,6 +8626,14 @@ function thSfx(kind) {
     case "miss": thTone(320, 210, 0.07, "sine", 0.026); break;
     case "page": thTone(500, 640, 0.09, "triangle", 0.024); break;
     case "win": [523, 659, 784, 1046].forEach((f, i) => thTone(f, f, 0.15, "triangle", 0.036, i * 0.085)); break;
+    case "jackpot":
+      [523, 659, 784, 1046, 1318].forEach((f, i) => thTone(f, f, 0.15, "triangle", 0.04, i * 0.07));
+      [1568, 1568, 2093, 2637].forEach((f, i) => thTone(f, f, 0.1, "sine", 0.026, 0.38 + i * 0.07));
+      break;
+    case "rare":
+      [659, 880, 1175, 1568].forEach((f, i) => thTone(f, f, 0.16, "sine", 0.034, i * 0.075));
+      thTone(2093, 2637, 0.24, "triangle", 0.03, 0.32);
+      break;
     case "lose": [330, 262, 196].forEach((f, i) => thTone(f, f * 0.92, 0.2, "sawtooth", 0.026, i * 0.15)); break;
     case "retreat": thTone(392, 294, 0.16, "triangle", 0.03); thTone(294, 220, 0.2, "triangle", 0.03, 0.14); break;
     case "special": thTone(190, 62, 0.32, "sawtooth", 0.05); thTone(96, 48, 0.34, "square", 0.036, 0.02); break;
@@ -7926,7 +8671,7 @@ function startTheater(report, onDone) {
     active: true, root, canvas, ctx: canvas.getContext("2d"), report, rooms: report.rooms, env, tier: report.dungeonTier || 1,
     roomIdx: -1, phase: "idle", clock: 0, lastTs: null, raf: 0, speed: 2, speedIdx: 1, muted: false,
     W: 0, H: 0, dpr: 1, s: 1, portrait: false, groundY: 0, hudH: 64, heroAnchor: { x: 0, y: 0 }, enemyAnchor: { x: 0, y: 0 },
-    actors: new Map(), heroes: [], enemies: [], boss: null, props: null,
+    actors: new Map(), heroes: [], enemies: [], boss: null, props: null, jackpot: null, rareFx: null,
     anims: [], timers: [], floats: [], parts: [], projs: [], slashes: [], rings: [], banner: null, flashFx: null, shakeAmp: 0, shakeAt: -9999,
     clockMs: 0, queue: [], nextAt: 0, endAt: Infinity, fade: 0, onDone,
     el: { pips: root.querySelector(".th-pips"), card: root.querySelector(".th-card"), tag: root.querySelector(".th-tag"), msg: root.querySelector(".th-msg"), result: root.querySelector(".th-result"), speed: root.querySelector(".th-top [data-th='speed']"), gem: root.querySelector(".th-gem") }
@@ -8052,12 +8797,15 @@ function thStartRoom(i) {
   th.roomIdx = i;
   th.anims = []; th.timers = []; th.floats = []; th.parts = []; th.projs = []; th.slashes = []; th.rings = []; th.banner = null; th.flashFx = null; th.shakeAmp = 0;
   th.boss = null; th.fade = 1; th.endAt = Infinity;
-  th.el.card.classList.remove("show");
+  th.jackpot = null; th.rareFx = null;
+  th.el.card.classList.remove("show", "jackpot", "rare-drop");
   th.el.result.classList.remove("show"); th.root.classList.remove("is-done");
   const isBattle = TH_BATTLE_TYPES.includes(entry.type);
+  const jackpot = entry.type === "treasure" && !!entry.jackpot;
+  const rareDrop = !isBattle && entry.drop && entry.drop.rare ? entry.drop : null;
   const pips = th.el.pips.querySelectorAll(".th-pip");
   pips.forEach((p, k) => { p.classList.toggle("done", k < i); p.classList.toggle("now", k === i); });
-  th.el.tag.textContent = entry.title || (ROOMS[entry.type] ? ROOMS[entry.type].title : "");
+  th.el.tag.textContent = jackpot ? "大当たり！" : rareDrop ? "レア装備！" : (entry.title || (ROOMS[entry.type] ? ROOMS[entry.type].title : ""));
   if (isBattle && entry.heroes) {
     thEnsureHeroes(entry);
     if (entry.isLeague) {
@@ -8091,11 +8839,38 @@ function thStartRoom(i) {
     th.heroes.forEach(h => { h.inRoom = true; h.flash = 0; h.cast = 0; h.dx = 0; h.dy = 0; h.kx = 0; });
     th.phase = "show";
     th.props = entry.type;
-    th.nextAt = th.clock + 5200;
-    thSetMsg(entry.text || "");
-    th.el.card.innerHTML = `<div class="th-card-head">${icon(entry.icon || ROOMS[entry.type].icon, 16)}<b>${esc(entry.title)}</b><span class="th-card-tap">タップで次の部屋へ</span></div><div class="th-card-text">${esc(entry.text || "")}</div>`;
+    th.nextAt = th.clock + (jackpot && rareDrop ? 7600 : jackpot ? 6600 : rareDrop ? 6200 : 5200);
+    const rareTxt = rareDrop ? `《${rareDrop.name}》【${rareDrop.rank} ${rareDrop.starsText}】` : "";
+    thSetMsg(jackpot && rareDrop ? `大当たり！ 金貨${fmt(entry.gold || 0)}枚（10倍） ／ レア装備${rareTxt}！` : jackpot ? `金貨${fmt(entry.gold || 0)}枚、通常の10倍だ！` : rareDrop ? `レア装備${rareTxt}を手に入れた！` : (entry.text || ""));
+    if (jackpot || rareDrop) {
+      if (jackpot) th.el.card.classList.add("jackpot");
+      if (rareDrop) th.el.card.classList.add("rare-drop");
+      if (jackpot && rareDrop) {
+        th.el.card.innerHTML = `<div class="th-card-head"><span class="th-jp-gem">${icon("gem", 17)}</span><b>大当たり！</b><span class="th-jp-mult">×10</span><span class="rank-badge ${rareDrop.rankCls}">${esc(rareDrop.rank)}</span><span class="th-card-tap">タップで次の部屋へ</span></div><div class="th-card-text">金貨 <b class="th-jp-gold">${fmt(entry.gold || 0)}枚</b>（10倍）！ さらに <b class="th-jp-gold">《${esc(rareDrop.name)}》</b> <span class="th-rare-stars">${esc(rareDrop.starsText)}</span> も発見！</div>`;
+      } else if (rareDrop) {
+        th.el.card.innerHTML = `<div class="th-card-head"><span class="th-jp-gem">${icon("gem", 17)}</span><b>レア装備発見！</b><span class="rank-badge ${rareDrop.rankCls}">${esc(rareDrop.rank)}</span><span class="th-card-tap">タップで次の部屋へ</span></div><div class="th-card-text"><span class="th-rare-stars">${esc(rareDrop.starsText)}</span> <b class="th-jp-gold">《${esc(rareDrop.name)}》</b>を手に入れた！</div>`;
+      } else {
+        th.el.card.innerHTML = `<div class="th-card-head"><span class="th-jp-gem">${icon("gem", 17)}</span><b>大当たり！</b><span class="th-jp-mult">×10</span><span class="th-card-tap">タップで次の部屋へ</span></div><div class="th-card-text">宝箱が黄金の光に包まれた！ <b class="th-jp-gold">金貨 ${fmt(entry.gold || 0)}枚</b>、通常の10倍！</div>`;
+      }
+      if (jackpot) {
+        th.jackpot = { gold: entry.gold || 0, born: th.clock };
+        thFlash("#ffd76a", 0.20);
+        thShake(4);
+        thBanner("大当たり！", `金貨 ${fmt(entry.gold || 0)}枚 ― 通常の10倍`, 2500, "jackpot");
+        thJackpotFx();
+      }
+      if (rareDrop) {
+        thRareDropFx(rareDrop, jackpot ? 900 : 80, false, i);
+        if (jackpot) thAfter(1350, () => { if (th && th.roomIdx === i && th.phase === "show") thBanner("レア装備！", `《${rareDrop.name}》 ${rareDrop.starsText}`, 1900, "rare"); });
+        else thBanner("レア装備！", `《${rareDrop.name}》 ${rareDrop.starsText}`, 2300, "rare");
+      }
+    } else {
+      th.el.card.innerHTML = `<div class="th-card-head">${icon(entry.icon || ROOMS[entry.type].icon, 16)}<b>${esc(entry.title)}</b><span class="th-card-tap">タップで次の部屋へ</span></div><div class="th-card-text">${esc(entry.text || "")}</div>`;
+    }
     th.el.card.classList.add("show");
-    if (entry.type === "treasure" || entry.type === "merchant") thSfx("coin"); else if (entry.type === "rest" || entry.type === "event") thSfx("heal"); else if (entry.type === "trap" || entry.type === "puzzle") thSfx("hurt"); else thSfx("page");
+    if (jackpot) { thSfx("jackpot"); if (rareDrop) thAfter(650, () => { if (th && th.roomIdx === i && th.phase === "show") thSfx("rare"); }); }
+    else if (rareDrop) thSfx("rare");
+    else if (entry.type === "treasure" || entry.type === "merchant") thSfx("coin"); else if (entry.type === "rest" || entry.type === "event") thSfx("heal"); else if (entry.type === "trap" || entry.type === "puzzle") thSfx("hurt"); else thSfx("page");
   }
   thSetAria(entry.result || "");
 }
@@ -8105,12 +8880,13 @@ function thAdvance() {
     const entry = th.rooms[th.roomIdx];
     if (entry && entry.heroes) for (const h of entry.heroes) { const a = th.actors.get(h.uid); if (!a) continue; a.hp = h.alive ? h.hp : 0; a.alive = !!h.alive; if (!h.alive) { a.deadT = 1; a.deadStarted = true; } else { a.deadT = 0; a.deadStarted = false; } }
   }
-  th.el.card.classList.remove("show");
+  th.el.card.classList.remove("show", "jackpot", "rare-drop");
   th.prop = null;
+  th.jackpot = null; th.rareFx = null;
   if (th.roomIdx + 1 < th.rooms.length) thStartRoom(th.roomIdx + 1); else thFinal();
 }
 function thFinal() {
-  th.phase = "done"; th.prop = null; th.enemies = []; th.boss = null; th.banner = null; th.el.card.classList.remove("show");
+  th.phase = "done"; th.prop = null; th.enemies = []; th.boss = null; th.banner = null; th.jackpot = null; th.rareFx = null; th.el.card.classList.remove("show", "jackpot", "rare-drop");
   const r = th.report, out = r.outcome, ld = !!r.leagueDefeat;
   const title = ld ? "攻略失敗…" : out === "clear" ? "完全踏破！" : out === "defeat" ? "全滅…" : "撤退";
   const tone = ld ? "lose" : out === "clear" ? "win" : out === "defeat" ? "lose" : "warn";
@@ -8270,6 +9046,16 @@ function thPlay(ev, entry) {
           thAfter(280, () => thSfx("coin"));
         }
         thSetMsg(entry.text || "勝利！");
+        const rareDrop = entry && entry.drop && entry.drop.rare ? entry.drop : null;
+        if (rareDrop) {
+          thAfter(1050, () => {
+            if (!th || th.phase !== "battle") return;
+            thBanner("レア装備！", `《${rareDrop.name}》 ${rareDrop.starsText}`, 2100, "rare");
+            thSfx("rare");
+            thRareDropFx(rareDrop, 0, true, th.roomIdx);
+          });
+          return 3400;
+        }
         if (entry.type !== "boss" && entry.type !== "elite") thShake(4);
         return 1120;
       }
@@ -8915,7 +9701,7 @@ function trainAdv(id) {
   if (a.level >= MAX_LEVEL) { showToast("すでに最大レベルです", "info"); return; }
   const cost = trainCost(a);
   if (!spend(cost, `${a.name}の訓練費`)) return;
-  const xp = Math.round((38 + a.level * 7) * trainingXpMult() * (hasCityProject("academy") ? 1.1 : 1));
+  const xp = Math.round((38 + a.level * 7) * trainingXpMult() * (hasCityProject("academy") ? 1.1 : 1) * mentorTrainingMult());
   const res = awardXp(a, xp, 1);
   addActivity(`${a.name}を訓練した（経験値+${res.gained}${res.levels ? `・Lv.${a.level}に上昇` : ""}）`);
   showToast(`${a.name}が訓練で経験値+${res.gained}${res.levels ? `、Lv.${a.level}に上がった！` : ""}`, "good");
@@ -8976,6 +9762,9 @@ function investCity(id) {
   if (!spend(p.cost, `${p.name}への投資`)) return;
   state.cityProjects.push(id);
   if (id === "grand_arena") state.reputation = clamp(state.reputation + 6, 0, 100);
+  if (id === "royal_clinic") {
+    for (const a of state.adventurers) if (a.injury && a.injury.weeks > 1) a.injury.weeks = Math.max(1, a.injury.weeks - 1);
+  }
   addActivity(`${p.name}に投資した`);
   addChronicle("guild", `${p.name}に投資`, `${dateStr(state)}、${state.guild.name}は王都の発展のため${fmt(p.cost)}Gを投じ、${p.name}を後押しした。効果：${p.effect}。`);
   showToast(`${p.name}に投資しました`, "good");
@@ -8996,6 +9785,27 @@ function buyPotion() {
   if (!spend(35, "回復薬の購入")) return;
   state.potions = (state.potions || 0) + 1;
   showToast("回復薬を1個購入しました", "good");
+  saveGame(true);
+}
+function sellItem(uid) {
+  const idx = state.inventory.findIndex(it => it.uid === uid); if (idx < 0) return;
+  const it = state.inventory[idx];
+  const price = sellPriceOf(it);
+  if (price <= 0) { showToast(`《${it.name}》は売却できません`, "info"); return; }
+  state.inventory.splice(idx, 1);
+  recordTx(`装備売却：${it.name}`, price);
+  addActivity(`装備《${it.name}》を${price}Gで売却した`);
+  showToast(`《${it.name}》を${price}Gで売却しました`, "good");
+  saveGame(true);
+}
+function sellAllInventory() {
+  const sellable = state.inventory.filter(it => sellPriceOf(it) > 0);
+  if (!sellable.length) { showToast("売却できる装備がありません", "info"); return; }
+  const total = sellable.reduce((n, it) => n + sellPriceOf(it), 0);
+  state.inventory = state.inventory.filter(it => sellPriceOf(it) <= 0);
+  recordTx(`装備一括売却（${sellable.length}点）`, total);
+  addActivity(`装備庫の在庫${sellable.length}点を${total}Gで売却した`);
+  showToast(`装備${sellable.length}点を${total}Gで売却しました`, "good");
   saveGame(true);
 }
 function equipItem(advId, uid) {
@@ -9065,19 +9875,98 @@ function removePartyAdv(id) {
   state.party = state.party.filter(x => x !== id);
   saveGame(true);
 }
+const AUTO_PARTY_TEMPLATES = {
+  4: [[1, 2, 1]],
+  5: [[1, 3, 1], [1, 2, 2]],
+  6: [[1, 3, 2], [1, 4, 1]]
+};
 function autoParty() {
   const pool = activeAdvs().filter(a => !(a.injury && a.injury.weeks > 0) && !isOnCityQuest(a.id));
   if (!pool.length) { showToast("編成できる元気な冒険者がいません", "bad"); return; }
   const pcap = partyCap();
   const byRating = pool.slice().sort((a, b) => combatRating(b) - combatRating(a));
-  const chosen = [];
-  const take = a => { if (a && !chosen.includes(a) && chosen.length < pcap) chosen.push(a); };
-  take(byRating.find(a => a.role === "tank"));
-  take(byRating.find(a => a.role === "support"));
-  for (const a of byRating) { if (chosen.length >= pcap) break; take(a); }
+  const byRole = { tank: [], dps: [], support: [] };
+  for (const a of byRating) (byRole[a.role] || byRole.dps).push(a);
+  const templates = AUTO_PARTY_TEMPLATES[pcap] || [[1, Math.max(0, pcap - 2), 1]];
+  const avail = role => (byRole[role] || []).length;
+  let template = null;
+  for (const tpl of templates) {
+    if (avail("tank") >= tpl[0] && avail("dps") >= tpl[1] && avail("support") >= tpl[2]) { template = tpl; break; }
+  }
+  if (!template) {
+    let bestScore = -1;
+    for (const tpl of templates) {
+      const score = Math.min(avail("tank"), tpl[0]) + Math.min(avail("dps"), tpl[1]) + Math.min(avail("support"), tpl[2]);
+      if (score > bestScore) { bestScore = score; template = tpl; }
+    }
+  }
+  const picked = { tank: [], dps: [], support: [] };
+  const used = new Set();
+  const count = () => picked.tank.length + picked.dps.length + picked.support.length;
+  const takeRole = (role, limit) => {
+    for (const a of (byRole[role] || [])) {
+      if (limit <= 0 || count() >= pcap) break;
+      if (used.has(a.id)) continue;
+      picked[role].push(a); used.add(a.id); limit--;
+    }
+  };
+  takeRole("tank", template[0]);
+  takeRole("dps", template[1]);
+  takeRole("support", template[2]);
+  for (const a of byRating) {
+    if (count() >= pcap) break;
+    if (used.has(a.id)) continue;
+    const role = picked[a.role] ? a.role : "dps";
+    picked[role].push(a); used.add(a.id);
+  }
+  for (const role of ["tank", "dps", "support"]) picked[role].sort((a, b) => combatRating(b) - combatRating(a));
+  const chosen = [...picked.tank, ...picked.dps, ...picked.support];
   state.party = chosen.map(a => a.id);
   addActivity("おまかせでパーティーを編成した");
-  showToast(`${chosen.length}人のパーティーを編成しました`, "good");
+  showToast(`${chosen.length}人のパーティーを編成しました（盾${picked.tank.length}・攻撃${picked.dps.length}・支援${picked.support.length}）`, "good");
+  saveGame(true);
+}
+function autoEquipGroup(advs, slot) {
+  let changed = 0, guard = 0;
+  while (guard++ < 2000) {
+    let best = null;
+    for (const a of advs) {
+      if (!a || a.status !== "active" || !a.equipment) continue;
+      const cur = combatRating(a);
+      for (const it of state.inventory) {
+        if (!it || it.basic || it.slot !== slot) continue;
+        if (slot === "weapon" && it.classes && !it.classes.includes(a.cls)) continue;
+        const gain = combatRatingWithItem(a, slot, it) - cur;
+        if (gain > 0 && (!best || gain > best.gain)) best = { a, it, gain };
+      }
+    }
+    if (!best) break;
+    const idx = state.inventory.indexOf(best.it);
+    if (idx < 0) break;
+    state.inventory.splice(idx, 1);
+    const old = best.a.equipment[slot];
+    if (old && !old.basic) state.inventory.push(old);
+    best.a.equipment[slot] = best.it;
+    changed++;
+  }
+  return changed;
+}
+function autoEquip() {
+  const party = partyAdvs().filter(a => a && a.status === "active" && a.equipment);
+  const partyIds = new Set(party.map(a => a.id));
+  const bench = sortBenchList(activeAdvs().filter(a => !partyIds.has(a.id))).filter(a => a && a.status === "active" && a.equipment);
+  if (!party.length && !bench.length) { showToast("装備できる冒険者がいません", "bad"); return; }
+  let changed = 0;
+  for (const slot of ["weapon", "armor", "accessory"]) {
+    changed += autoEquipGroup(party, slot);
+    changed += autoEquipGroup(bench, slot);
+  }
+  if (changed) {
+    addActivity(`所持している装備で最強の装備に整えた（${changed}点）`);
+    showToast(`最強装備に整えました（${changed}点）`, "good");
+  } else {
+    showToast("すでに最強の装備です", "info");
+  }
   saveGame(true);
 }
 
@@ -9199,6 +10088,7 @@ function handleClick(e) {
         fireAdv(m.args.id);
         if (state) { render(); if (getAdv(m.args.id)) showAdvModal(m.args.id); }
       } else if (m.action === "reset") doResetToStart();
+      else if (m.action === "sell_all") { sellAllInventory(); closeModal(); afterStateChange(); }
       else if (m.action === "dismiss_sensei") { dismissInstructor(m.args.id); afterStateChange(); }
       else if (m.action === "rest") {
         const rep = restWeek();
@@ -9215,6 +10105,7 @@ function handleClick(e) {
     case "party_add": addPartyAdv(id); afterStateChange(); break;
     case "party_remove": removePartyAdv(id); afterStateChange(); break;
     case "party_auto": autoParty(); afterStateChange(); break;
+    case "auto_equip": autoEquip(); afterStateChange(); break;
     case "adv_filter": view.advFilter = el.dataset.filter; render(); break;
     case "select_dungeon": {
       const d = state.dungeons.find(x => x.id === id); if (!d || d.tier > unlockedTier()) break;
@@ -9265,8 +10156,10 @@ function handleClick(e) {
       break;
     }
     case "refresh_market": {
-      if (state.gold < 30) { showToast("ゴールドが足りません（30G必要）", "bad"); break; }
-      refreshMarket(false); saveGame(true); render(); showToast("酒場の顔ぶれを入れ替えました", "good"); break;
+      const cost = marketRefreshCost();
+      if (state.gold < cost) { showToast(`ゴールドが足りません（${fmt(cost)}G必要）`, "bad"); break; }
+      if (refreshMarket(false)) { saveGame(true); render(); showToast(`酒場の顔ぶれを入れ替えました（${fmt(cost)}G）`, "good"); }
+      break;
     }
     case "hire_sensei": { const t = hireInstructor(id); if (t) afterStateChange(); break; }
     case "ask_dismiss_sensei": {
@@ -9279,6 +10172,14 @@ function handleClick(e) {
     case "buy_potion": buyPotion(); afterStateChange(); break;
     case "refresh_shop": if (state.gold < 40) { showToast("ゴールドが足りません（40G必要）", "bad"); break; } if (refreshShop(false)) { saveGame(true); render(); showToast("装備庫に新しい品が入りました", "good"); } break;
     case "buy_item": buyItem(el.dataset.uid); afterStateChange(); break;
+    case "sell_item": sellItem(el.dataset.uid); afterStateChange(); break;
+    case "ask_sell_all": {
+      const sellable = state.inventory.filter(it => sellPriceOf(it) > 0);
+      if (!sellable.length) { showToast("売却できる装備がありません", "info"); break; }
+      const total = sellable.reduce((n, it) => n + sellPriceOf(it), 0);
+      askConfirm("装備中以外を全部売る", `装備庫の在庫 <b>${sellable.length}点</b> を合計 <b class="gold">${fmt(total)}G</b> で売却します。売却価格は購入価格の半額（5G単位）、支給品は5Gです。この操作は取り消せません。`, "すべて売る", "sell_all", {}, true);
+      break;
+    }
     case "upgrade_facility": upgradeFacility(id); afterStateChange(); break;
     case "invest_city": investCity(id); afterStateChange(); break;
     case "sign_patron": signPatron(id); afterStateChange(); break;
