@@ -100,15 +100,15 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .sidebar-foot{padding:10px 12px 14px;border-top:1px solid var(--line2);display:flex;gap:6px}
 .sidebar-foot .btn{flex:1;justify-content:center;padding:8px 6px;font-size:11.5px}
 .app-main{flex:1;min-width:0;height:100%;display:flex;flex-direction:column}
-.topbar{flex:0 0 auto;min-height:62px;display:flex;align-items:center;gap:14px;padding:10px 24px;border-bottom:1px solid var(--line2);background:rgba(9,15,24,.62);backdrop-filter:blur(10px);position:relative;z-index:20}
+.topbar{flex:0 0 auto;min-height:70px;display:flex;align-items:center;gap:14px;padding:10px 24px;border-bottom:1px solid var(--line2);background:rgba(9,15,24,.62);backdrop-filter:blur(10px);position:relative;z-index:20}
 .topbar-title{min-width:0}
 .topbar-title h1{font-family:var(--serif);font-size:20px;letter-spacing:.07em;line-height:1.2;color:#f3ead8;white-space:nowrap}
 .topbar-title .crumb{font-size:10.5px;color:var(--muted);letter-spacing:.08em;margin-top:1px}
-.topbar-res{display:flex;align-items:center;gap:7px;margin-left:auto}
-.res-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--line2);background:rgba(18,28,43,.75);font-size:12px;white-space:nowrap}
-.res-chip svg{color:var(--gold);opacity:.9}
-.res-chip b{font-family:var(--serif);color:var(--gold2);font-size:13.5px;font-weight:600}
-.res-chip small{color:var(--muted);font-size:10px}
+.topbar-res{display:flex;align-items:center;gap:9px;margin-left:auto}
+.res-chip{display:flex;align-items:center;gap:7px;padding:8px 13px;min-height:42px;border-radius:11px;border:1px solid rgba(201,164,93,.24);background:linear-gradient(145deg,rgba(24,37,56,.92),rgba(14,23,36,.88));box-shadow:inset 0 1px 0 rgba(255,255,255,.035);font-size:13px;white-space:nowrap}
+.res-chip svg{width:17px;height:17px;color:var(--gold);opacity:.95;flex-shrink:0}
+.res-chip b{font-family:var(--serif);color:var(--gold2);font-size:16px;font-weight:600}
+.res-chip small{color:var(--ink2);font-size:11px}
 .topbar-btns{display:flex;gap:6px;margin-left:4px}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:rgba(18,28,43,.7);color:var(--ink2);transition:.16s}
 .icon-btn:hover{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,93,.1)}
@@ -231,6 +231,8 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .party-mini-row{display:flex;gap:7px;flex-wrap:wrap}
 .party-mini{flex:1;min-width:92px;display:flex;align-items:center;gap:7px;padding:7px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line2);text-align:left}
 .party-mini:hover{border-color:var(--line)}
+.party-mini.injured{background:linear-gradient(180deg,rgba(154,58,70,.86),rgba(98,33,45,.92));border-color:rgba(255,150,150,.62)}
+.party-mini.injured:hover{border-color:rgba(255,180,180,.9)}
 .party-mini .n{font-size:11.5px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .party-mini .c{font-size:10px;color:var(--muted)}
 
@@ -249,7 +251,49 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .adv-card .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.08);font-size:11px;color:var(--muted)}
 .role-tank{color:#a9c5e6}.role-dps{color:#efaa9d}.role-support{color:#a9d8bd}
 .adv-card .injury-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.adv-card.injured{background:linear-gradient(180deg,rgba(154,58,70,.90),rgba(98,33,45,.95));border-color:rgba(255,150,150,.72);box-shadow:inset 0 0 0 1px rgba(255,190,190,.14)}
+.adv-card.injured:hover{border-color:rgba(255,180,180,.9)}
+.adv-card.injured .injury-bar{width:4px;background:#ffb3b3}
+.adv-card.injured .nm{color:#fff0f0}
+.adv-card.injured .mini-stats div{background:rgba(255,255,255,.08)}
+.adv-card.injured .foot{border-top-color:rgba(255,210,210,.2)}
 .adv-card .hero-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+/* ---------- Guild leader ---------- */
+.leader-star{color:#ffd56b;margin-right:2px;text-shadow:0 0 7px rgba(255,213,107,.45)}
+.btn-leader{border-color:rgba(201,164,93,.55);background:rgba(201,164,93,.1);color:#ffe3a1}
+.btn-leader:hover{border-color:rgba(201,164,93,.8);background:rgba(201,164,93,.18)}
+.leader-year-box{padding:12px;border-radius:12px;border:1px solid rgba(201,164,93,.45);background:rgba(201,164,93,.06)}
+.leader-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px;margin-top:10px}
+.leader-choice{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.035);text-align:left;min-width:0;color:var(--ink)}
+.leader-choice:hover{border-color:rgba(201,164,93,.6);background:rgba(201,164,93,.09)}
+.leader-choice:disabled{opacity:.55}
+.leader-choice .grow{min-width:0}
+.leader-choice b{display:block;font-family:var(--serif);font-size:13px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leader-choice .xs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leader-choice .badge{flex:0 0 auto;font-size:9.5px;padding:2px 6px}
+/* ---------- Contract expiry negotiation ---------- */
+.contract-neg-card{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);margin-top:12px}
+.contract-neg-top{display:flex;gap:10px;align-items:center}
+.contract-neg-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);line-height:1.3;overflow-wrap:anywhere}
+.contract-terms{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.contract-term{display:flex;flex-direction:column;gap:2px;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid var(--line2);min-width:0}
+.contract-term span{font-size:10px;color:var(--muted)}
+.contract-term b{font-size:12.5px;line-height:1.25}
+.contract-mods .tag{font-size:10px;padding:3px 7px}
+.tag.tag-down{border-color:rgba(207,114,99,.4);background:rgba(207,114,99,.10);color:#f0a79c}
+.contract-options{display:flex;flex-direction:column;gap:8px}
+.contract-option{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.contract-option:hover{border-color:rgba(201,164,93,.6);background:rgba(201,164,93,.08)}
+.contract-option:active{transform:scale(.995)}
+.co-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.co-head b{font-family:var(--serif);font-size:13.5px}
+.co-detail{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:var(--ink2)}
+.co-bonus{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:10.5px;color:#a9d8ad}
+.co-bonus.muted{color:var(--muted)}
+.contract-dismiss{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;border:1px solid rgba(207,114,99,.32);background:rgba(207,114,99,.06);flex-wrap:wrap}
+.contract-dismiss-btn{border-color:rgba(207,114,99,.45);color:#f0a79c;background:rgba(207,114,99,.10);flex:0 0 auto}
+.contract-dismiss-btn:hover{background:rgba(207,114,99,.2);border-color:rgba(207,114,99,.7)}
+@media(max-width:520px){.contract-neg-card{padding:8px;margin-top:6px}.contract-neg-name{font-size:15px}.contract-terms{gap:4px;margin-top:6px}.contract-term{padding:4px 6px}.contract-term span{font-size:9px}.contract-term b{font-size:11px}.contract-mods .tag{font-size:9.5px;padding:2px 6px}.contract-neg-card>div.xs.muted{font-size:10px;line-height:1.45;margin-top:5px}.contract-options{gap:5px;margin-top:8px}.contract-option{padding:7px 9px}.co-head b{font-size:12.5px}.co-detail{font-size:10.5px;margin-top:2px}.co-bonus{margin-top:2px;font-size:10px}.contract-dismiss{padding:7px 9px;margin-top:8px}.contract-dismiss .xs{font-size:10px}.contract-dismiss-btn{width:100%}.contract-hint{display:none}}
 
 /* ---------- Party ---------- */
 .party-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -297,6 +341,13 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .match-strip .m-team{display:flex;align-items:center;gap:8px;min-width:0}
 .match-strip .m-name{font-family:var(--serif);font-size:14px;color:var(--ink);line-height:1.25}
 .match-strip .m-sub{font-size:10.5px;color:var(--muted)}
+.match-strip .match-league{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 11px;border-radius:10px;border:1px solid rgba(201,164,93,.28);background:rgba(8,14,23,.42);flex-shrink:0}
+.match-strip .ml-item{display:flex;flex-direction:column;gap:1px;min-width:0}
+.match-strip .ml-k{font-size:9px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.match-strip .ml-v{font-family:var(--serif);font-size:12.5px;color:var(--ink);line-height:1.25;white-space:nowrap}
+.match-strip .ml-v.gold{color:var(--gold2)}
+.match-strip .ml-of{font-family:inherit;font-size:10px;font-weight:400;color:var(--muted)}
+.match-strip .ml-sep{width:1px;align-self:stretch;background:rgba(201,164,93,.22)}
 .start-cta{width:100%;padding:15px 20px;font-size:16px;letter-spacing:.06em;margin-top:14px}
 .potion-row{display:flex;align-items:center;gap:12px}
 
@@ -417,6 +468,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
 .modal-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .modal-actions .btn{flex:1;min-width:110px}
+.adv-top-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
 .adv-hero{display:flex;gap:14px;align-items:center;margin-top:10px}
 .adv-hero .nm{font-family:var(--serif);font-size:22px;color:#f4ead7;line-height:1.25;letter-spacing:.03em}
 .adv-hero .sub{font-size:12px;color:var(--muted);margin-top:2px}
@@ -471,6 +523,18 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
 .reward-pill.bad b{color:var(--red)}
 
 /* ---------- Responsive ---------- */
+@media(max-width:1080px){
+  .topbar{flex-wrap:wrap;row-gap:7px;padding:9px 16px;min-height:0}
+  .toast-root{top:112px}
+  .topbar-title{flex:1;min-width:0}
+  .topbar-res{order:3;flex:1 0 100%;margin-left:0;gap:7px}
+  .res-chip{flex:1;justify-content:center;padding:7px 8px;min-height:38px;font-size:12px;gap:5px}
+  .res-chip:first-child{flex:1.35}
+  .res-chip b{font-size:14px}
+  .res-chip small{display:inline;font-size:10px}
+  .res-chip svg{width:15px;height:15px}
+  .topbar-btns{margin-left:0}
+}
 @media(max-width:1180px){
   .home-grid{grid-template-columns:1fr}
   .prep-grid{grid-template-columns:1fr}
@@ -481,7 +545,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .sidebar{width:200px;flex-basis:200px}
   .view{padding:18px 16px 36px}
   .topbar{padding:9px 16px;gap:8px}
-  .res-chip small{display:none}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .start-wrap{grid-template-columns:1fr;gap:22px;padding:28px 24px 40px;max-width:640px}
@@ -499,14 +562,17 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .nav-item.active::before{left:14px;right:14px;top:0;bottom:auto;width:auto;height:2px}
   .nav-item .nav-dot{display:none}
   .app-main{height:100%}
-  .topbar{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));min-height:54px;gap:6px;flex-wrap:nowrap}
+  .topbar{padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));min-height:0;gap:6px;row-gap:6px;flex-wrap:wrap}
   .topbar-title h1{font-size:16px}
   .topbar-title .crumb{font-size:9.5px}
-  .topbar-res{gap:4px}
-  .res-chip{padding:5px 7px;font-size:11px;gap:4px;border-radius:8px}
-  .res-chip b{font-size:12px}
-  .res-chip.hide-mobile{display:none}
-  .topbar-btns{margin-left:0}
+  .topbar-res{order:3;flex:1 0 100%;margin-left:0;gap:4px}
+  .res-chip{flex:1;justify-content:center;padding:6px 5px;min-height:36px;font-size:10.5px;gap:3px;border-radius:9px}
+  .res-chip:first-child{flex:1.35}
+  .res-chip b{font-size:12.5px}
+  .res-chip small{display:inline;font-size:9px}
+  .res-chip svg{width:13px;height:13px}
+  .res-chip.hide-mobile{display:flex}
+  .topbar-btns{margin-left:auto}
   .topbar-btns .icon-btn{width:30px;height:30px}
   .view{padding:14px 11px 86px}
   .page-head{margin-bottom:12px;gap:8px}
@@ -533,6 +599,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .dungeon-card{min-height:0;padding:13px}
   .match-strip{padding:11px;gap:8px}
   .match-strip .vs-big{font-size:16px}
+  .match-strip .match-league{margin-left:0;width:100%;box-sizing:border-box;justify-content:space-between;padding:6px 9px}
+  .match-strip .ml-v{font-size:12px}
   .card{padding:13px 14px;border-radius:12px}
   .modal-backdrop{padding:0;align-items:flex-end}
   .modal{width:100%;max-height:92vh;border-radius:18px 18px 0 0;padding:16px 15px 22px;border-left:0;border-right:0;border-bottom:0}
@@ -542,7 +610,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .stat-box b{font-size:14px}
   .two-col,.report-two{grid-template-columns:1fr}
   .adv-hero .nm{font-size:19px}
-  .toast-root{top:60px;right:10px;left:10px;align-items:stretch}
+  .toast-root{top:101px;right:10px;left:10px;align-items:stretch}
   .toast{font-size:12px}
   .start-wrap{padding:22px 16px 30px;gap:18px}
   .start-title{font-size:38px}
@@ -581,6 +649,10 @@ body.modal-open{overflow:hidden}
 .split-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
 .guild-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.market-grid.training-recruit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.training-recruit-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.training-recruit-card .tags{margin-top:8px}
+.training-recruit-card .c-foot{flex-wrap:wrap}
 .facility-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .section-title-row{height:10px}
 .guild-card .g-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -636,6 +708,7 @@ body.modal-open{overflow:hidden}
 }
 @media (max-width:760px){
   .guild-grid,.market-grid,.facility-grid,.inv-grid,.service-grid{grid-template-columns:minmax(0,1fr)}
+  .market-grid.training-recruit-grid{grid-template-columns:minmax(0,1fr)}
   .item-row{align-items:flex-start;flex-wrap:wrap}
   .item-row .btn{margin-left:auto}
   .split-main{gap:10px}
@@ -1006,6 +1079,10 @@ body.modal-open{overflow:hidden}
 .train-report .train-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line2);margin-top:5px}
 .train-report .train-row b{font-family:var(--serif);color:var(--ink);font-size:13px}
 .train-report .train-xp{font-size:12px;color:#9fd8a4;font-weight:700;font-variant-numeric:tabular-nums}
+.train-report .train-limit-block{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.1)}
+.train-report .train-limit-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--gold2);margin-bottom:4px}
+.train-report .train-row-limit{background:rgba(201,164,93,.06);border-color:rgba(201,164,93,.22)}
+.progress.lb-progress>span{background:linear-gradient(90deg,#7d68c9,#c4a4ff)}
 .sensei-offers-report .sensei-offer-row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:9px 10px;border-radius:10px;border:1px solid rgba(162,139,218,.35);background:rgba(162,139,218,.05);margin-top:7px}
 .sensei-offers-report .sensei-offer-row .grow{min-width:180px;flex:1 1 200px}
 .sensei-offers-report .s-acts{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -1300,6 +1377,7 @@ body.modal-open{overflow:hidden}
 .avail-card{transition:opacity .15s}
 .avail-card:hover{border:0;background:transparent}
 .avail-card.inparty{opacity:.6}
+.avail-card.injured{opacity:1}
 .avail-card .adv-card .top{padding-right:76px}
 .avail-add{position:absolute;top:8px;right:8px;z-index:3;white-space:nowrap;padding:4px 9px;height:28px}
 .avail-state{position:absolute;top:12px;right:10px;z-index:3}
@@ -1325,8 +1403,24 @@ const SAVE_VERSION = 1;
 const SEASON_WEEKS = 6;
 const MAX_LEVEL = 20;
 const HERO_LEVEL = 18;
+/* 限界突破：Lv.20で発動。Lv.20で経験値を貯めるとクラス相応の能力が+1（最大5回）。
+   必要経験値は1回目3万・2回目5万・3回目10万・4回目15万・5回目20万。 */
+const LIMIT_BREAK_MAX = 5;
+const LIMIT_BREAK_XP = [30000, 50000, 100000, 150000, 200000];
+/* 冒険者の限界突破特性（特性なし=0、基本=1、上位=2） */
+const LIMIT_BREAK_GAIN_BONUS = [0, 0.15, 0.25];
+const LIMIT_BREAK_NEED_REDUCTION = [0, 0.10, 0.18];
+const LIMIT_BREAK_STAT = { guardian: "hp", knight: "def", paladin: "spi", warrior: "str", lancer: "agi", ranger: "dex", mage: "mag", priest: "spi", druid: "int", bard: "luck" };
 const ROSTER_BASE = 6;
 const START_GOLD = 1200;
+/* 契約交渉：基本成功率70%。給与アップは+10%で成功率+10%、+20%で成功率+20%。 */
+const CONTRACT_BASE_CHANCE = 0.70;
+const CONTRACT_CHANCE_MAX = 0.95;
+const CONTRACT_RAISE_OPTIONS = [
+  { pct: 0, bonus: 0 },
+  { pct: 10, bonus: 0.10 },
+  { pct: 20, bonus: 0.20 }
+];
 
 const RACES = {
   human: { name: "人間", desc: "成長の伸びがよく、どんな役割もそつなくこなす万能型。", mods: { hp: 2, atk: 1, def: 1, str: 1, agi: 1, int: 1, spi: 1, dex: 1, luck: 1, mag: 1 }, growth: 1.08, peak: 28, retire: 40, oldAge: 36, skin: "#e6b58e", hair: "#5b3b28", eye: "#3a291e" },
@@ -1342,6 +1436,7 @@ const CLASSES = {
   knight: { name: "ナイト", role: "tank", roleLabel: "盾役", desc: "攻守のバランスに優れ、仲間を守りながら斬り込む。", skill: "かばう・盾撃", color: "#d0a55a", mods: { hp: 8, atk: 2, def: 3, str: 2, agi: 0, spi: 2, int: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 3.3, atk: 1.0, def: 1.2, str: 0.8, agi: 0.4, spi: 0.4, int: 0.1, dex: 0.2, luck: 0.1, mag: 0 } },
   paladin: { name: "パラディン", role: "tank", roleLabel: "盾役", desc: "聖なる光で仲間を癒やし、邪気を払う守護騎士。", skill: "かばう・聖癒", color: "#f0d58c", mods: { hp: 8, atk: 2, def: 3, str: 1, agi: 0, spi: 3, int: 1, dex: 0, luck: 0, mag: 2 }, growth: { hp: 3.1, atk: 0.9, def: 1.1, str: 0.5, agi: 0.3, spi: 0.8, int: 0.4, dex: 0.1, luck: 0.1, mag: 0.5 } },
   warrior: { name: "戦士", role: "dps", roleLabel: "攻撃役", desc: "鍛え上げた腕力で敵を叩き伏せる前線の主砲。", skill: "強撃", color: "#c76b55", mods: { hp: 6, atk: 4, def: 1, str: 4, agi: 1, int: 0, spi: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 2.9, atk: 1.7, def: 0.6, str: 1.1, agi: 0.5, spi: 0.2, int: 0, dex: 0.3, luck: 0.1, mag: 0 } },
+  lancer: { name: "ランサー", role: "dps", roleLabel: "攻撃役", desc: "長槍を操り、間合いを保って敵を貫く前線の攻撃役。戦士に近い堅実な能力で、連続の突きを畳みかける。", skill: "連槍・貫き", color: "#58a6b0", mods: { hp: 5, atk: 4, def: 1, str: 3, agi: 2, int: 0, spi: 0, dex: 1, luck: 0, mag: 0 }, growth: { hp: 2.8, atk: 1.65, def: 0.6, str: 1.0, agi: 0.7, spi: 0.2, int: 0, dex: 0.5, luck: 0.1, mag: 0 } },
   ranger: { name: "レンジャー", role: "dps", roleLabel: "攻撃役", desc: "弓と罠を操る狩人。素早く弱点を狙い撃つ。", skill: "連射・罠看破", color: "#7aaa76", mods: { hp: 2, atk: 3, def: 0, str: 0, agi: 4, int: 0, spi: 0, dex: 3, luck: 2, mag: 0 }, growth: { hp: 2.3, atk: 1.4, def: 0.5, str: 0.4, agi: 1.2, int: 0.2, spi: 0.2, dex: 0.8, luck: 0.4, mag: 0 } },
   mage: { name: "魔術師", role: "dps", roleLabel: "攻撃役", desc: "強力な攻撃魔法で敵集団をまとめて焼き払う。", skill: "範囲魔法", color: "#8a82d6", mods: { hp: -4, atk: -1, def: 0, str: -1, agi: 0, int: 5, spi: 2, dex: 1, luck: 0, mag: 6 }, growth: { hp: 1.8, atk: 0.2, def: 0.4, str: 0.1, agi: 0.4, int: 1.4, spi: 0.8, dex: 0.4, luck: 0.2, mag: 1.9 } },
   priest: { name: "僧侶", role: "support", roleLabel: "支援役", desc: "神の加護で傷を癒やし、仲間の命を繋ぐ。", skill: "回復・祝福", color: "#e6d6a8", mods: { hp: 1, atk: 0, def: 1, str: 0, agi: 0, int: 2, spi: 5, dex: 0, luck: 1, mag: 4 }, growth: { hp: 2.2, atk: 0.3, def: 0.6, str: 0.1, agi: 0.3, int: 0.7, spi: 1.4, dex: 0.2, luck: 0.3, mag: 1.4 } },
@@ -1394,7 +1489,9 @@ const TRAIT_DEFS = [
   { id: "charisma", name: "求心力", desc: "自分を雇用する時の契約金-10%。", upName: "カリスマ", upDesc: "自分を雇用する時の契約金-18%。" },
   { id: "night_eye", name: "夜目", desc: "暗闇でも視界を失わない（暗闇の命中低下を無効化）。", upName: "常夜の瞳", upDesc: "暗闇の命中低下を無効化し、暗闇での与ダメージ+10%。" },
   { id: "wildborn", name: "野性の適応", desc: "極寒の敏捷低下と高温・毒霧のダメージを半減する。", upName: "過酷環境の申し子", upDesc: "極寒の敏捷低下と高温・毒霧のダメージを無効化する。" },
-  { id: "veteran", name: "歴戦の勘", desc: "リーグ決戦で倒れた時の怪我率-20%。", upName: "歴戦の英雄", upDesc: "リーグ決戦で倒れた時の怪我率-40%。" }
+  { id: "veteran", name: "歴戦の勘", desc: "リーグ決戦で倒れた時の怪我率-20%。", upName: "歴戦の英雄", upDesc: "リーグ決戦で倒れた時の怪我率-40%。" },
+  { id: "limit_gift", name: "限界の才", desc: "Lv.20で得る限界突破経験値+15%。", upName: "無限の才", upDesc: "Lv.20で得る限界突破経験値+25%。" },
+  { id: "limit_insight", name: "突破の勘", desc: "限界突破に必要な経験値-10%。", upName: "超克の理", upDesc: "限界突破に必要な経験値-18%。" }
 ];
 const TRAITS = {};
 const BASE_TRAIT_IDS = [];
@@ -1504,29 +1601,34 @@ const CITY_QUEST_POOL = [
   { id: "pilgrim_escort", cat: "escort", title: "巡礼者の同行", desc: "隣町の神殿まで向かう神官や巡礼者の安全な移動のサポート。" }
 ];
 const FACILITIES = [
-  { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。", levels: [{ cost: 0, upkeep: 5, effect: "訓練・遠征の経験値 +0%" }, { cost: 260, upkeep: 10, effect: "訓練・遠征の経験値 +15%" }, { cost: 400, upkeep: 15, effect: "訓練・遠征の経験値 +22%" }, { cost: 540, upkeep: 20, effect: "訓練・遠征の経験値 +28%" }, { cost: 720, upkeep: 25, effect: "訓練・遠征の経験値 +35%" }] },
+  { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。王国民の冒険者を目指す子どもたちの訓練所も併設され、年の始まりに入団申し込みの新人候補生が訪れる。Lv.3まで拡張すると基礎訓練場が完成し、英雄の子も現れやすくなる。", levels: [{ cost: 0, upkeep: 5, effect: "訓練・遠征の経験値 +0%／入団申し込み候補生 2人" }, { cost: 260, upkeep: 10, effect: "訓練・遠征の経験値 +15%／入団申し込み候補生 4人" }, { cost: 400, upkeep: 15, effect: "訓練・遠征の経験値 +22%／基礎訓練場（候補生 6人）" }, { cost: 540, upkeep: 20, effect: "訓練・遠征の経験値 +28%／基礎訓練場（候補生 8人）" }, { cost: 720, upkeep: 25, effect: "訓練・遠征の経験値 +35%／基礎訓練場（候補生 10人・英雄の子が現れやすい）" }] },
   { id: "infirmary", name: "療養所", icon: "heart", desc: "傷ついた冒険者を癒やす設備。治療費が下がり、拡張ごとに生還率が+5%ずつ上がる。拡張すると遠征に持ち込める回復薬の数も増える。", levels: [{ cost: 0, upkeep: 4, effect: "生還率 +0%／治療費 -0G／携行薬 3個" }, { cost: 280, upkeep: 8, effect: "生還率 +5%／治療費 -10G／携行薬 4個" }, { cost: 420, upkeep: 9, effect: "生還率 +10%／治療費 -13G／携行薬 5個" }, { cost: 560, upkeep: 11, effect: "生還率 +15%／治療費 -17G／携行薬 6個" }, { cost: 740, upkeep: 12, effect: "生還率 +20%／治療費 -20G・療養が早まる／携行薬 8個" }] },
-  { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。拡張すると売上が5Gずつ上がり、酒場に並ぶ人材の質と数も上がる。Lv.5になると特別な常連客が訪れることがある。", levels: [{ cost: 0, upkeep: 3, effect: "売上 +10G/週／酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 6, effect: "売上 +15G/週／酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 8, effect: "売上 +20G/週／酒場枠 6人／血脈出現 +10%" }, { cost: 530, upkeep: 9, effect: "売上 +25G/週／酒場枠 7人／血脈出現 +12%" }, { cost: 680, upkeep: 10, effect: "売上 +30G/週／酒場枠 7人／血脈出現 +14%／特別な常連客" }] },
+  { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。拡張すると売上と酒場に並ぶ人材の枠が増え、質も上がる。Lv.5になると特別な常連客が訪れることがある。", levels: [{ cost: 0, upkeep: 3, effect: "売上 +10G/週／酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 6, effect: "売上 +20G/週／酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 8, effect: "売上 +30G/週／酒場枠 7人／血脈出現 +10%" }, { cost: 530, upkeep: 9, effect: "売上 +50G/週／酒場枠 8人／血脈出現 +12%" }, { cost: 680, upkeep: 10, effect: "売上 +70G/週／酒場枠 9人／血脈出現 +14%／特別な常連客" }] },
   { id: "questdesk", name: "クエスト受付所", icon: "scroll", desc: "街の民から寄せられるおつかい・採集・討伐・雑用・護衛の依頼を受け付ける窓口。拡張すると街のクエストの掲載枠と受付所の売上が増えるが維持費も上がる。売上はギルドの評判が高いほど伸びる（評判100で2倍）。街の依頼は毎週1〜2件追加され、期間は1〜3週間。控えの冒険者がこなすと期間に応じた報酬（1週間100〜150G、2週間180〜220G、3週間270〜310G）を得られる。", levels: QUEST_DESK_REV.map((rev, i) => ({ cost: QUEST_DESK_COST[i], upkeep: QUEST_DESK_UPKEEP[i], effect: `街のクエスト枠 ${QUEST_DESK_SLOTS[i]}件／売上 ${rev}G（評判で最大2倍）` })) },
   { id: "chapel", name: "ギルド礼拝堂", icon: "spark", desc: "英雄たちの武勇を称える聖所。遠征成功時の評判が上がり、信者たちからのお布施が毎週の収入になる。", levels: [{ cost: 0, upkeep: 3, effect: "遠征成功時の評判 +1／お布施 +15G/週" }, { cost: 240, upkeep: 6, effect: "遠征成功時の評判 +2／お布施 +32G/週" }, { cost: 380, upkeep: 7, effect: "遠征成功時の評判 +2・引退勧告がやや和らぐ／お布施 +54G/週" }, { cost: 500, upkeep: 8, effect: "遠征成功時の評判 +3・引退勧告がやや和らぐ／お布施 +80G/週" }, { cost: 640, upkeep: 9, effect: "遠征成功時の評判 +3・引退勧告が和らぐ／お布施 +110G/週" }] },
-  { id: "guildhall", name: "ギルド本館", icon: "shield", desc: "ギルドの心臓部。拡張すると団員枠が増えるが、毎週の維持費もかさむ。Lv.2で修練場が併設され、拡張に応じて師範を雇えるようになる（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。", levels: [{ cost: 0, upkeep: 5, effect: "団員枠 6人／維持費 5G/週" }, { cost: 340, upkeep: 10, effect: "団員枠 8人／維持費 10G/週／修練場を併設（師範1人）" }, { cost: 560, upkeep: 15, effect: "団員枠 9人／維持費 15G/週／師範2人" }, { cost: 820, upkeep: 21, effect: "団員枠 10人／維持費 21G/週／師範3人" }, { cost: 1100, upkeep: 28, effect: "団員枠 11人／維持費 28G/週" }, { cost: 1400, upkeep: 36, effect: "団員枠 12人／維持費 36G/週／師範3人" }] }
+  { id: "guildhall", name: "ギルド本館", icon: "shield", desc: "ギルドの心臓部。拡張すると団員枠が最大14人まで増えるが、毎週の維持費もかさむ。Lv.2で修練場が併設され、拡張に応じて師範を雇えるようになる（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。", levels: [{ cost: 0, upkeep: 5, effect: "団員枠 6人／維持費 5G/週" }, { cost: 340, upkeep: 10, effect: "団員枠 8人／維持費 10G/週／修練場を併設（師範1人）" }, { cost: 560, upkeep: 15, effect: "団員枠 9人／維持費 15G/週／師範2人" }, { cost: 820, upkeep: 21, effect: "団員枠 10人／維持費 21G/週／師範3人" }, { cost: 1100, upkeep: 28, effect: "団員枠 11人／維持費 28G/週" }, { cost: 1400, upkeep: 36, effect: "団員枠 12人／維持費 36G/週／師範3人" }, { cost: 5000, upkeep: 45, effect: "団員枠 13人／維持費 45G/週／師範3人" }, { cost: 10000, upkeep: 55, effect: "団員枠 14人／維持費 55G/週／師範3人" }] }
 ];
-/* 施設レベル別の効果値（Lv.1〜5。ギルド本館のみLv.1〜6）。数値の唯一の情報源。 */
-const HALL_ROSTER = [6, 8, 9, 10, 11, 12];
-const DOJO_SENSEI_CAP = [0, 1, 2, 3, 3, 3];
+/* 施設レベル別の効果値（Lv.1〜5。ギルド本館のみLv.1〜8）。数値の唯一の情報源。 */
+const HALL_ROSTER = [6, 8, 9, 10, 11, 12, 13, 14];
+const DOJO_SENSEI_CAP = [0, 1, 2, 3, 3, 3, 3, 3];
 const TRAINING_BONUS = [0, 0.15, 0.22, 0.28, 0.35];
+/* 訓練場Lv.1〜5の入団申し込み候補生（毎年の始まりにリストアップ）：2→4→6→8→10人。
+   駆け出し年齢は17〜20歳、英雄の子の出現率はLvごとに上昇する。 */
+const TRAINING_RECRUIT_COUNT = [2, 4, 6, 8, 10];
+const TRAINING_RECRUIT_AGES = [17, 20];
+const TRAINING_LEGACY_CHANCE = [0.25, 0.35, 0.45, 0.55, 0.65];
 const INFIRM_SURV_STEP = 0.05;
 const INFIRM_SURV = [0, 1, 2, 3, 4].map(i => i * INFIRM_SURV_STEP);
 const INFIRM_TREAT = [0, 10, 13, 17, 20];
 /* 遠征に持ち込める回復薬の数（療養所Lv.1〜5） */
 const INFIRM_POTIONS = [3, 4, 5, 6, 8];
-const TAVERN_MARKET_COUNT = [5, 6, 6, 7, 7];
+const TAVERN_MARKET_COUNT = [5, 6, 7, 8, 9];
 const TAVERN_LEGACY_CHANCE = [0.04, 0.08, 0.11, 0.125, 0.14];
 /* 冒険者酒場「顔ぶれを変える」の週内料金。4回目以降は1000G、週が変わると30Gに戻る。 */
 const MARKET_REFRESH_COSTS = [30, 100, 500, 1000];
 const TAVERN_POT_BONUS = [0, 0.035, 0.05, 0.06, 0.07];
-/* 酒場《銀の杯》Lv.1〜5の毎週の売上（Lv.1の10Gから5Gずつ増える） */
-const TAVERN_REVENUE = [10, 15, 20, 25, 30];
+/* 酒場《銀の杯》Lv.1〜5の毎週の売上（10, 20, 30, 50, 70G） */
+const TAVERN_REVENUE = [10, 20, 30, 50, 70];
 /* 酒場Lv.5の特別な常連客：週次精算時に一定確率で訪れ、恵みをもたらす */
 const TAVERN_REGULARS = [
   { id: "grant", name: "豪商グラント", icon: "coins", gold: 150, text: "常連の豪商グラントが酒場を訪れ、景気づけに祝儀をはずんだ（+150G）。" },
@@ -1551,6 +1653,11 @@ const SENSEI_SKILL_MAX = 13;
 const SENSEI_TRAIT_MAX = 5;
 const SENSEI_TRAIT_MATCH_BONUS = 0.05;
 const SENSEI_TRAIN_BASE = 0.8;
+/* 師範の限界突破特性。在籍しているだけでLv.20の限界突破訓練の経験値を底上げする（複数在籍時は最も高い効果のみ）。 */
+const SENSEI_LIMIT_TRAITS = [
+  { kind: "limit", key: "guide", name: "限界突破指南", desc: "在籍しているだけで、Lv.20の限界突破訓練の経験値+10%。", bonus: 10 },
+  { kind: "limit", key: "master", name: "限界突破の達人", desc: "在籍しているだけで、Lv.20の限界突破訓練の経験値+20%。", bonus: 20 }
+];
 const SENSEI_BACKGROUNDS = [
   "かつて王国の騎士団で剣を教えていた",
   "各地の道場を巡り、多くの弟子を育ててきた",
@@ -1579,6 +1686,8 @@ const PATRON_TEMPLATES = [
   { id: "crown_coffers", name: "王冠金庫", title: "王家の後援者", weekly: 210, reqRep: 50, reqTier: 2, desc: "王国再建を担う大ギルドに投資する。王国に名を知られることが条件だ。" },
   { id: "dragon_archive", name: "竜文書院", title: "伝説の後援者", weekly: 300, reqRep: 65, reqTier: 1, desc: "竜の夢に挑む英雄たちへ、惜しみない支援を約束する。" }
 ];
+/* 財務画面に並べる後援者オファーの数（3件から倍の6件へ） */
+const PATRON_OFFER_COUNT = 6;
 
 const POLICIES = {
   steady: { name: "堅実", desc: "防御を重んじ、無理をしない。攻撃-5%、防御+8%、撤退基準+5%。", atk: 0.95, def: 1.08, retreat: 5, score: 0.97 },
@@ -1688,7 +1797,7 @@ const ITEM_TEMPLATES = [
   { key: "moonlit_mantle", name: "月影の外套", slot: "armor", tier: 3, price: 720, bonuses: { def: 9, hp: 20, agi: 5, luck: 3 }, classes: null, desc: "月明かりに溶け込む薄絹の外套。" },
   { key: "archmage_orb", name: "大賢者の宝珠", slot: "accessory", tier: 3, price: 690, bonuses: { mag: 7, int: 4, spi: 3 }, classes: null, desc: "澄み切った魔力が揺らめく宝珠。" },
   { key: "aegis_pendant", name: "守護神の首飾り", slot: "accessory", tier: 3, price: 680, bonuses: { def: 6, hp: 18, spi: 3 }, classes: null, desc: "守りの加護を授ける古い首飾り。" },
-  { key: "judgment_lance", name: "審判の聖槍", slot: "weapon", tier: 4, price: 1200, bonuses: { atk: 15, def: 8, mag: 6, spi: 4 }, classes: ["paladin", "priest"], desc: "罪を断ち切る光の槍。" },
+  { key: "judgment_lance", name: "審判の聖槍", slot: "weapon", tier: 4, price: 1200, bonuses: { atk: 15, def: 8, mag: 6, spi: 4 }, classes: ["paladin", "priest", "lancer"], desc: "罪を断ち切る光の槍。" },
   { key: "starlight_robe", name: "星光の法衣", slot: "armor", tier: 4, price: 1280, bonuses: { def: 13, hp: 32, int: 6, mag: 6, spi: 4 }, classes: null, desc: "星の瞬きを纏う高位の法衣。" },
   { key: "phoenix_crown", name: "不死鳥の冠", slot: "accessory", tier: 4, price: 1220, bonuses: { spi: 8, int: 4, luck: 5, hp: 18 }, classes: null, desc: "炎の中で何度も蘇る者の証。" },
   { key: "titan_bracer", name: "巨神の腕輪", slot: "accessory", tier: 4, price: 1240, bonuses: { atk: 10, str: 5, def: 6, hp: 20 }, classes: null, desc: "巨人の力が宿る重い腕輪。" },
@@ -1701,7 +1810,12 @@ const ITEM_TEMPLATES = [
   { key: "astral_robe", name: "星幽の法衣", slot: "armor", tier: 5, price: 2050, bonuses: { def: 12, hp: 28, int: 7, mag: 7, spi: 4 }, classes: null, desc: "星幽の彼方から織り上げた法衣。" },
   { key: "world_ring", name: "万象の指輪", slot: "accessory", tier: 5, price: 1950, bonuses: { atk: 8, def: 8, mag: 8, int: 4, spi: 4, luck: 4 }, classes: null, desc: "あらゆる力が通うという伝説の指輪。" },
   { key: "dragon_crown", name: "竜王の冠", slot: "accessory", tier: 5, price: 2200, bonuses: { atk: 12, def: 11, mag: 11, spi: 7, hp: 25 }, classes: null, desc: "竜王が戴いたとされる黄金の冠。" },
-  { key: "fate_compass", name: "運命の羅針盤", slot: "accessory", tier: 5, price: 1900, bonuses: { luck: 13, agi: 7, int: 3 }, classes: null, desc: "進むべき道を示す、運命の羅針盤。" }
+  { key: "fate_compass", name: "運命の羅針盤", slot: "accessory", tier: 5, price: 1900, bonuses: { luck: 13, agi: 7, int: 3 }, classes: null, desc: "進むべき道を示す、運命の羅針盤。" },
+  { key: "steel_spear", name: "鋼の槍", slot: "weapon", tier: 1, price: 125, bonuses: { atk: 5, agi: 1 }, classes: ["lancer"], desc: "王都の鍛冶師が打った頑丈な槍。間合いを生かして突く。" },
+  { key: "garrison_lance", name: "守備隊の長槍", slot: "weapon", tier: 2, price: 295, bonuses: { atk: 8, def: 2 }, classes: ["lancer"], desc: "城門を守る守備隊の制式長槍。重厚な一突き。" },
+  { key: "dragonpiercer", name: "竜穿ちの槍", slot: "weapon", tier: 3, price: 635, bonuses: { atk: 12, str: 2, agi: 1 }, classes: ["lancer"], desc: "竜の鱗をも貫くという、鋭くしなやかな槍。" },
+  { key: "stormlance", name: "嵐裂きの長槍", slot: "weapon", tier: 4, price: 1160, bonuses: { atk: 17, str: 3, def: 2 }, classes: ["lancer"], desc: "空を裂く嵐を宿すという伝説の長槍。" },
+  { key: "starlight_spear", name: "星穿の神槍", slot: "weapon", tier: 5, price: 1865, bonuses: { atk: 24, str: 4, def: 3 }, classes: ["lancer"], desc: "星の彼方まで届くと謳われる究極の槍。" }
 ];
 const ITEM_RANKS = [
   { tier: 0, key: "basic", name: "支給品", cls: "rank-basic", stars: 0, rare: false, dropWeight: 0 },
@@ -1718,20 +1832,17 @@ const STAT_KEYS = ["hp", "atk", "def", "str", "agi", "int", "spi", "dex", "luck"
 const STAT_NAMES = { hp: "HP", atk: "攻撃", def: "防御", str: "筋力", agi: "敏捷", int: "知力", spi: "精神", dex: "器用", luck: "運", mag: "魔法" };
 const STAT_WEIGHTS = { tank: { hp: 1.6, def: 1.5, atk: 1.0, str: 1.1, spi: 0.8, agi: 0.6 }, dps: { atk: 1.6, magic: 1.6, agi: 1.2, hp: 0.8 }, support: { mag: 1.5, spi: 1.5, hp: 1.0, int: 0.8 } };
 const ADV_BASE = { hp: 44, atk: 8, def: 6, str: 7, agi: 7, int: 7, spi: 7, dex: 7, luck: 5, mag: 7 };
-/* 成長度：レベルで上がる段階（若手→有望株、中堅〜ベテラン→期待の星、Lv.18以上→英雄、高齢→衰え） */
+/* 成長度：レベルで上がる段階（駆け出し→ルーキー→伸び盛り→熟練→ベテラン、高齢→衰え） */
 const GROWTH_STAGES = [
   { key: "rookie", name: "駆け出し", min: 1 },
-  { key: "novice", name: "見習い", min: 3 },
-  { key: "young", name: "若手", min: 5 },
-  { key: "core", name: "中堅", min: 8 },
-  { key: "main", name: "主力", min: 11 },
-  { key: "skilled", name: "熟練", min: 14 },
-  { key: "veteran", name: "ベテラン", min: 16 },
-  { key: "hero", name: "英雄", min: 18 }
+  { key: "novice", name: "ルーキー", min: 3 },
+  { key: "young", name: "伸び盛り", min: 5 },
+  { key: "skilled", name: "熟練", min: 11 },
+  { key: "veteran", name: "ベテラン", min: 16 }
 ];
 
 const CHRONICLE_FILTERS = { all: "すべて", league: "リーグ", hero: "英雄", legacy: "誕生と継承", guild: "ギルド" };
-const CHRONICLE_ICONS = { founding: "shield", season: "flag", promotion: "arrowUp", demotion: "arrowDown", champion: "trophy", cup: "crown", dd: "trophy", death: "skull", retirement: "feather", legacy: "tree", relation: "heart", finance: "coins", hero: "star", world: "scroll", guild: "book" };
+const CHRONICLE_ICONS = { founding: "shield", season: "flag", promotion: "arrowUp", demotion: "arrowDown", champion: "trophy", cup: "crown", dd: "trophy", death: "skull", retirement: "feather", legacy: "tree", relation: "heart", finance: "coins", hero: "star", world: "scroll", guild: "book", leader: "crown" };
 
 
 /* ===== core.js ===== */
@@ -1925,21 +2036,15 @@ function growthStageByLevel(level) {
   for (const st of GROWTH_STAGES) if (lv >= st.min) cur = st;
   return cur;
 }
-/* 表示される成長度：駆け出し・見習いは素質Sなら有望株、若手は有望株、中堅〜ベテランは期待の星、
-   Lv.18以上は英雄、高齢（衰え）は衰え。 */
+/* 表示される成長度：レベルに応じて 駆け出し・ルーキー・伸び盛り・熟練・ベテラン、高齢は衰え。
+   英雄はLv.18到達で別バッジ表示（成長度には含めない）。 */
 function growthStageOf(a) {
   const base = growthStageByLevel(a && a.level);
   const old = isDeclining(a);
-  const grade = gradeOf((a && a.potential) || 1.1);
-  let key = base.key, label = base.name, tone = base.key;
-  if (old) { key = "decline"; label = "衰え"; tone = "decline"; }
-  else if (base.key === "hero") { label = "英雄"; tone = "hero"; }
-  else if (base.key === "young") { key = "promising"; label = "有望株"; tone = "promising"; }
-  else if (base.key === "core" || base.key === "main" || base.key === "skilled" || base.key === "veteran") { key = "star"; label = "期待の星"; tone = "star"; }
-  else if ((base.key === "rookie" || base.key === "novice") && grade === "S") { key = "promising"; label = "有望株"; tone = "promising"; }
-  return { key, tone, label, baseKey: base.key, baseName: base.name, old };
+  if (old) return { key: "decline", tone: "decline", label: "衰え", baseKey: base.key, baseName: base.name, old: true };
+  return { key: base.key, tone: base.key, label: base.name, baseKey: base.key, baseName: base.name, old: false };
 }
-const GROWTH_BADGE_CLASS = { rookie: "badge-teal", novice: "badge-blue", promising: "badge-purple", star: "badge-gold", hero: "badge-gold", decline: "badge-red" };
+const GROWTH_BADGE_CLASS = { rookie: "badge-muted", novice: "badge-teal", young: "badge-green", skilled: "badge-blue", veteran: "badge-purple", decline: "badge-red" };
 function growthBadge(a) {
   if (!a || a.age == null) return "";
   if (a.status && a.status !== "active" && !a.isCandidate) return "";
@@ -2024,12 +2129,41 @@ function normalizeState(s) {
     c.gender = inferGender(c);
     c.appearance = upgradeAppearance(c.appearance, c.race, c.gender, c.id || c.name);
     normalizeOwnerTraits(c);
+    normalizeLimitBreakFields(c);
     applyCandidateRivals(c);
+  }
+  // 訓練場の入団申し込み候補生（旧セーブは未生成の状態から始め、読み込み時に今年分を用意する）
+  s.trainingRecruits = (s.trainingRecruits && typeof s.trainingRecruits === "object") ? s.trainingRecruits : { year: 0, list: [] };
+  s.trainingRecruits.year = Math.max(0, Math.floor(Number(s.trainingRecruits.year) || 0));
+  s.trainingRecruits.list = Array.isArray(s.trainingRecruits.list) ? s.trainingRecruits.list.filter(c => c && typeof c === "object" && c.name) : [];
+  for (const c of s.trainingRecruits.list) {
+    c.isCandidate = true;
+    c.status = "active";
+    c.gender = inferGender(c);
+    c.appearance = upgradeAppearance(c.appearance, c.race, c.gender, c.id || c.name);
+    normalizeOwnerTraits(c);
+    normalizeLimitBreakFields(c);
+    c.childrenIds = c.childrenIds || []; c.apprentices = c.apprentices || [];
   }
   s.inventory = s.inventory || [];
   s.shop = s.shop || [];
   s.patrons = s.patrons || [];
   s.activePatrons = s.activePatrons || [];
+  s.guildLeaderId = s.guildLeaderId || null;
+  s.guildLeaderYear = Math.max(0, Math.floor(Number(s.guildLeaderYear) || 0));
+  // 契約交渉待ちの団員（旧セーブに契約0季の在籍者がいれば拾う）
+  s.contractQueue = Array.isArray(s.contractQueue) ? s.contractQueue.filter(id => {
+    const a = s.adventurers.find(x => x && x.id === id);
+    return a && a.status === "active" && (a.contract || 0) <= 0;
+  }) : [];
+  for (const a of s.adventurers) if (a && a.status === "active" && (a.contract || 0) <= 0 && !s.contractQueue.includes(a.id)) s.contractQueue.push(a.id);
+  // 後援者オファーを3件から6件へ増やす（旧セーブも一度だけ並べ直す）
+  if (!s.patronOffers6 && Array.isArray(s.divisions)) {
+    const prevPatronState = state;
+    state = s;
+    try { refreshPatronOffers(); } finally { state = prevPatronState; }
+    s.patronOffers6 = true;
+  }
   s.prep = Object.assign({ policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, s.prep || {});
   s.nextId = s.nextId || 100000;
   s.facilities = s.facilities || { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 };
@@ -2112,6 +2246,17 @@ function normalizeState(s) {
     a.gender = inferGender(a);
     a.appearance = upgradeAppearance(a.appearance, a.race, a.gender, a.id || a.name);
     normalizeOwnerTraits(a);
+    // 限界突破（Lv.20〜）：旧セーブは0回・0XPから始める
+    normalizeLimitBreakFields(a);
+  }
+  // 旧セーブの成長度タイトルを新しい呼び方へ移行（若手→伸び盛り、中堅/主力→熟練）
+  if (!s.growthNames2) {
+    const growthTitleMap = { "見習い": "ルーキー", "若手": "伸び盛り", "中堅": "熟練", "主力": "熟練" };
+    for (const a of s.adventurers) {
+      if (!a || !Array.isArray(a.titles)) continue;
+      a.titles = a.titles.map(t => growthTitleMap[t] || t).filter((t, i, arr) => arr.indexOf(t) === i);
+    }
+    s.growthNames2 = true;
   }
   // Older saves: give every rival guild its four members (stats like adventurers).
   if (s.divisions) {
@@ -2147,6 +2292,7 @@ function playerTeam() {
 function leaguePartySize(div) { return PARTY_SIZES[clamp(div == null ? playerDivisionIndex() : div, 0, 5)]; }
 function partyCap() { return leaguePartySize(playerDivisionIndex()); }
 function unlockedTier() { return 6 - playerDivisionIndex(); }
+function patronLeagueMet(p) { const req = Number(p && p.reqTier) || 6; return playerDivisionIndex() + 1 <= req; }
 function facilityMaxLevel(id) { const f = FACILITIES.find(x => x.id === id); return f ? f.levels.length : 1; }
 function facilityLevel(id) { return clamp((state.facilities && state.facilities[id]) || 1, 1, facilityMaxLevel(id)); }
 function facilityDef(id, level) { const f = FACILITIES.find(x => x.id === id); return f.levels[clamp((level || 1) - 1, 0, f.levels.length - 1)]; }
@@ -2287,14 +2433,50 @@ function leagueInjuryChanceFor(adv) {
   const vet = adv ? traitTier(adv, "veteran") : 0;
   return clamp(base * (vet === 2 ? 0.6 : vet === 1 ? 0.8 : 1), 0.01, 1);
 }
-/* 契約満了時の自動更新成功率 */
-function contractKeepChance(adv) {
-  if (!adv) return 0;
-  const neg = traitTier(adv, "negotiator") === 2 ? 0.18 : traitTier(adv, "negotiator") === 1 ? 0.10 : 0;
-  const loyal = hasPers(adv, "loyal") ? (persTierOf(adv) === 2 ? 0.10 : 0.06) : 0;
-  const selfish = hasPers(adv, "selfish") ? (persTierOf(adv) === 2 ? 0 : 0.04) : 0;
-  return clamp(0.58 + (adv.loyalty || 0) / 400 + ((state && state.reputation) || 0) / 400 + neg + loyal - selfish, 0.2, 0.95);
+/* 契約交渉：基本成功率70%に特性・性格の補正と給与アップのボーナスを加算（上限95%） */
+function contractNegotiationMods(adv) {
+  const mods = [];
+  if (!adv) return mods;
+  const neg = traitTier(adv, "negotiator");
+  if (neg === 2) mods.push({ key: "negotiator", label: "大交渉人", delta: 0.18, kind: "trait" });
+  else if (neg === 1) mods.push({ key: "negotiator", label: "交渉上手", delta: 0.10, kind: "trait" });
+  if (hasPers(adv, "loyal")) {
+    const tier = persTierOf(adv);
+    mods.push({ key: "loyal", label: tier === 2 ? "揺るぎない忠誠" : "忠誠心が高い", delta: tier === 2 ? 0.10 : 0.06, kind: "person" });
+  }
+  if (hasPers(adv, "selfish") && persTierOf(adv) === 1) mods.push({ key: "selfish", label: "自己中心的", delta: -0.04, kind: "person" });
+  return mods;
 }
+function contractRaiseOption(pct) {
+  const p = Number(pct) || 0;
+  return CONTRACT_RAISE_OPTIONS.find(o => o.pct === p) || CONTRACT_RAISE_OPTIONS[0];
+}
+function contractNegotiationInfo(adv, raisePct) {
+  const opt = contractRaiseOption(raisePct);
+  const mods = contractNegotiationMods(adv);
+  let raw = CONTRACT_BASE_CHANCE;
+  for (const m of mods) raw += m.delta;
+  if (opt.bonus) raw += opt.bonus;
+  return { base: CONTRACT_BASE_CHANCE, mods, raise: opt, raw, chance: clamp(raw, 0.05, CONTRACT_CHANCE_MAX), capped: raw > CONTRACT_CHANCE_MAX + 1e-9 };
+}
+function contractNegotiationChance(adv, raisePct) { return contractNegotiationInfo(adv, raisePct).chance; }
+function contractOfferSalary(adv, raisePct) {
+  const opt = contractRaiseOption(raisePct);
+  return Math.max(10, round5((adv && adv.salary || 0) * (1 + opt.pct / 100)));
+}
+/* 契約が切れて交渉待ちになっている在籍団員のID一覧 */
+function pendingContractIds() {
+  if (!state || !Array.isArray(state.adventurers)) return [];
+  const q = Array.isArray(state.contractQueue) ? state.contractQueue : [];
+  const seen = new Set(), out = [];
+  for (const id of q) {
+    if (seen.has(id)) continue;
+    const a = state.adventurers.find(x => x && x.id === id);
+    if (a && a.status === "active" && (a.contract || 0) <= 0) { seen.add(id); out.push(id); }
+  }
+  return out;
+}
+function pendingContractCount() { return pendingContractIds().length; }
 /* 怪我の名前ごとの療養週数。不屈の肉体は-1週、鋼の肉体は-2週。療養所Lv.5はさらに-1週、王都の療養院への投資も-1週（最短1週） */
 function injuryWeeksFor(name, adv) {
   let w = INJURY_WEEKS[name] || 3;
@@ -2464,6 +2646,7 @@ const BASIC_WEAPONS = {
   knight: { name: "支給の長剣", bonuses: { atk: 3, def: 1 } },
   paladin: { name: "支給の聖銀剣", bonuses: { atk: 2, mag: 1, spi: 1 } },
   warrior: { name: "支給の戦斧", bonuses: { atk: 4 } },
+  lancer: { name: "支給の槍", bonuses: { atk: 4 } },
   ranger: { name: "支給の狩弓", bonuses: { atk: 3, agi: 1 } },
   mage: { name: "支給の魔杖", bonuses: { mag: 4, spi: 1 } },
   priest: { name: "支給の聖杖", bonuses: { mag: 3, spi: 2 } },
@@ -2525,6 +2708,58 @@ function calcGuildPower() {
   return clamp(Math.round(teamPow), 5, 99);
 }
 function xpNextFor(level) { return 45 + level * 35; }
+/* ---------- 限界突破（Lv.20〜） ---------- */
+function limitBreakCount(adv) { return clamp(Math.floor(Number(adv && adv.limitBreak) || 0), 0, LIMIT_BREAK_MAX); }
+function limitBreakMaxed(adv) { return !!(adv && (adv.level || 1) >= MAX_LEVEL && limitBreakCount(adv) >= LIMIT_BREAK_MAX); }
+/* 冒険者の特性「限界の才」による限界突破経験値の倍率 */
+function limitBreakGainMult(adv) {
+  return 1 + (LIMIT_BREAK_GAIN_BONUS[traitTier(adv, "limit_gift")] || 0);
+}
+function limitBreakNeed(adv) {
+  if (!adv) return 0;
+  const n = limitBreakCount(adv);
+  const base = LIMIT_BREAK_XP[n] || 0;
+  if (!base) return 0;
+  /* 特性「突破の勘」は必要経験値を軽減する */
+  const red = LIMIT_BREAK_NEED_REDUCTION[traitTier(adv, "limit_insight")] || 0;
+  return Math.max(1, Math.round(base * (1 - red)));
+}
+function limitBreakStatKey(adv) { return LIMIT_BREAK_STAT[adv && adv.cls] || "str"; }
+function limitBreakStatName(adv) { const k = limitBreakStatKey(adv); return STAT_NAMES[k] || k; }
+function normalizeLimitBreakFields(x) {
+  if (!x) return;
+  x.limitBreak = clamp(Math.floor(Number(x.limitBreak) || 0), 0, LIMIT_BREAK_MAX);
+  x.limitXp = Math.max(0, Math.floor(Number(x.limitXp) || 0));
+  if ((x.level || 1) < MAX_LEVEL) x.limitXp = 0;
+  if (x.limitBreak >= LIMIT_BREAK_MAX) x.limitXp = 0;
+}
+/* Lv.20の経験値を受け取り、限界突破の必要量に達したらクラス相応の能力を+1する */
+function addLimitBreakXp(adv, amount) {
+  if (!adv) return { breaks: 0, stats: [], maxed: true, lastStat: null, gainedXp: 0 };
+  normalizeLimitBreakFields(adv);
+  if ((adv.level || 1) < MAX_LEVEL) return { breaks: 0, stats: [], maxed: false, lastStat: null, gainedXp: 0 };
+  if (adv.limitBreak >= LIMIT_BREAK_MAX) { adv.limitXp = 0; return { breaks: 0, stats: [], maxed: true, lastStat: null, gainedXp: 0 }; }
+  const gainedXp = Math.max(0, Math.round((Number(amount) || 0) * limitBreakGainMult(adv)));
+  adv.limitXp += gainedXp;
+  const gained = [];
+  let need = limitBreakNeed(adv);
+  while (adv.limitBreak < LIMIT_BREAK_MAX && need > 0 && adv.limitXp >= need) {
+    adv.limitXp -= need;
+    adv.limitBreak += 1;
+    const stat = limitBreakStatKey(adv);
+    adv.base = adv.base || {};
+    adv.base[stat] = (adv.base[stat] || 0) + 1;
+    gained.push({ n: adv.limitBreak, stat });
+    if (adv.limitBreak >= LIMIT_BREAK_MAX) { adv.limitXp = 0; break; }
+    need = limitBreakNeed(adv);
+  }
+  for (const br of gained) {
+    const statName = STAT_NAMES[br.stat] || br.stat;
+    addActivity(`${adv.name}が限界突破（${br.n}/${LIMIT_BREAK_MAX}回目）！ ${statName}+1`);
+    addChronicle("hero", "限界突破", `${dateStr(state)}、${RACES[adv.race] ? RACES[adv.race].name : ""}の${CLASSES[adv.cls] ? CLASSES[adv.cls].name : ""}${adv.name}は${br.n}回目の限界突破を果たし、${statName}が1上がった。`, { entityId: adv.id });
+  }
+  return { breaks: gained.length, stats: gained.map(x => x.stat), maxed: adv.limitBreak >= LIMIT_BREAK_MAX, lastStat: gained.length ? gained[gained.length - 1].stat : null, gainedXp };
+}
 function growOnLevel(adv, times) {
   const cls = CLASSES[adv.cls], race = RACES[adv.race];
   for (let t = 0; t < times; t++) {
@@ -2537,33 +2772,58 @@ function growOnLevel(adv, times) {
     }
   }
 }
+function guildLeaderOfYear() {
+  if (!state || !state.guildLeaderId) return null;
+  if (Number(state.guildLeaderYear) !== Number(state.year)) return null;
+  const a = state.adventurers.find(x => x && x.id === state.guildLeaderId);
+  return a && a.status === "active" ? a : null;
+}
+function isGuildLeader(adv) { const l = guildLeaderOfYear(); return !!(l && adv && l.id === adv.id); }
+function leaderNeedsSelection() { return activeAdvs().length > 0 && !guildLeaderOfYear(); }
+function leaderStarHTML(adv) { return isGuildLeader(adv) ? '<span class="leader-star" aria-label="団長">☆</span>' : ""; }
 function awardXp(adv, amount, mult) {
-  if (!adv || adv.status !== "active") return { gained: 0, levels: 0 };
+  if (!adv || adv.status !== "active") return { gained: 0, levels: 0, limitBreaks: 0, limitStats: [], limitStatName: null, limitMaxed: false, limitGained: 0 };
   const prodigy = [0, 0.15, 0.25][traitTier(adv, "prodigy")] || 0;
   const ambition = hasPers(adv, "ambitious") ? (persTierOf(adv) === 2 ? 0.14 : 0.08) : 0;
-  let xp = Math.max(1, Math.round(amount * (mult || 1) * (1 + prodigy) * (1 + ambition)));
-  adv.xp += xp;
+  const leaderMult = isGuildLeader(adv) ? 1.05 : 1;
+  let xp = Math.max(1, Math.round(amount * (mult || 1) * (1 + prodigy) * (1 + ambition) * leaderMult));
   let levels = 0;
-  while (adv.xp >= adv.xpNext && adv.level < MAX_LEVEL) {
-    adv.xp -= adv.xpNext; adv.level++; levels++;
-    adv.xpNext = xpNextFor(adv.level);
-    if (adv.level >= 8) adv.xpNext = Math.round(adv.xpNext * 1.06);
-  }
-  if (adv.level >= MAX_LEVEL) adv.xp = 0;
-  if (levels > 0) {
-    growOnLevel(adv, levels);
-    const fromLv = adv.level - levels;
-    for (let lv = fromLv + 1; lv <= adv.level; lv++) {
-      const st = growthStageByLevel(lv);
-      if (st.min >= 5 && !adv.titles.includes(st.name)) adv.titles.push(st.name);
+  let lb = { breaks: 0, stats: [], maxed: false, lastStat: null, gainedXp: 0 };
+  let limitGained = 0;
+  let displayGain = xp;
+  if (adv.level >= MAX_LEVEL) {
+    lb = addLimitBreakXp(adv, xp);
+    limitGained = lb.gainedXp || 0;
+    displayGain = limitGained;
+  } else {
+    adv.xp += xp;
+    while (adv.xp >= adv.xpNext && adv.level < MAX_LEVEL) {
+      adv.xp -= adv.xpNext; adv.level++; levels++;
+      adv.xpNext = xpNextFor(adv.level);
+      if (adv.level >= 8) adv.xpNext = Math.round(adv.xpNext * 1.06);
     }
-    if (adv.level >= HERO_LEVEL && !adv.hero) {
-      adv.hero = true;
-      addChronicle("hero", "英雄の誕生", `${RACES[adv.race].name}の${CLASSES[adv.cls].name}、${adv.name}がレベル${HERO_LEVEL}に到達し、英雄の名を得た。${state.guild.name}の歴代記録に、その名が刻まれる。`, { entityId: adv.id });
-      addActivity(`${adv.name}がLv.${HERO_LEVEL}に到達し、英雄になりました`);
+    if (adv.level >= MAX_LEVEL) {
+      // Lv.20に到達したときの余り経験値も限界突破経験値へ引き継ぐ
+      const carry = Math.max(0, Math.floor(adv.xp || 0));
+      adv.xp = 0;
+      if (carry > 0) { lb = addLimitBreakXp(adv, carry); limitGained = lb.gainedXp || 0; }
+    }
+    if (levels > 0) {
+      growOnLevel(adv, levels);
+      const fromLv = adv.level - levels;
+      for (let lv = fromLv + 1; lv <= adv.level; lv++) {
+        const st = growthStageByLevel(lv);
+        if (st.min >= 5 && !adv.titles.includes(st.name)) adv.titles.push(st.name);
+      }
+      if (adv.level >= HERO_LEVEL && !adv.hero) {
+        adv.hero = true;
+        addChronicle("hero", "英雄の誕生", `${RACES[adv.race].name}の${CLASSES[adv.cls].name}、${adv.name}がレベル${HERO_LEVEL}に到達し、英雄の名を得た。${state.guild.name}の歴代記録に、その名が刻まれる。`, { entityId: adv.id });
+        addActivity(`${adv.name}がLv.${HERO_LEVEL}に到達し、英雄になりました`);
+      }
     }
   }
-  return { gained: xp, levels };
+  const lastStat = lb.lastStat || null;
+  return { gained: displayGain, levels, limitBreaks: lb.breaks || 0, limitStats: lb.stats || [], limitStatName: lastStat ? (STAT_NAMES[lastStat] || lastStat) : null, limitMaxed: !!lb.maxed, limitGained };
 }
 
 /* ---------- names & adventurer generation ---------- */
@@ -2630,6 +2890,8 @@ function usedAppearanceSigs() {
   if (typeof state !== "undefined" && state) {
     for (const a of state.adventurers || []) if (a && a.status === "active") add(a);
     for (const c of state.market || []) add(c);
+    const tr = state.trainingRecruits;
+    if (tr && Array.isArray(tr.list)) for (const c of tr.list) add(c);
     for (const t of state.instructors || []) add(t);
     for (const t of state.instructorMarket || []) add(t);
   }
@@ -2640,6 +2902,8 @@ function uniqueFullName(given, family) {
   const used = new Set();
   for (const a of state.adventurers) used.add(a.name);
   for (const c of state.market || []) used.add(c.name);
+  const tr = state.trainingRecruits;
+  if (tr && Array.isArray(tr.list)) for (const c of tr.list) if (c && c.name) used.add(c.name);
   for (let i = 0; i < 20; i++) {
     const g = i === 0 ? given : pick(pool);
     const nm = `${g}・${family}`;
@@ -2661,12 +2925,15 @@ const BACKGROUNDS = {
   dps: ["腕利きの傭兵団で揉まれてきた", "森の狩人に育てられ、弓と罠を学んだ", "王立学院に学んだが、実戦に憧れて旅立った", "路上で身につけた喧嘩術を武器に変えた"],
   support: ["田舎の寺院で傷ついた旅人を看てきた", "吟遊詩人として各地の英雄譚を集めて歩いた", "薬草師の祖母に自然の理を学んだ", "孤児院を支えるため、祈りと癒やしの道へ進んだ"]
 };
+const CLASS_BACKGROUNDS = {
+  lancer: ["王国の騎兵隊で長槍の扱いを学んだ", "傭兵団の槍働きで名を上げた", "辺境の守備隊で城門を守ってきた", "旅の武芸者に槍の間合いを叩き込まれた"]
+};
 function generateAdventurer(opts) {
   opts = opts || {};
   const legacy = opts.legacy || null;
   const racePool = ["human", "human", "human", "elf", "elf", "dwarf", "dwarf", "beast", "lizard", "halfling", "halfling"];
   const raceKey = opts.race || (legacy && legacy.type === "child" ? legacy.parent.race : pick(racePool));
-  const clsPool = ["guardian", "knight", "paladin", "warrior", "warrior", "ranger", "ranger", "mage", "mage", "priest", "druid", "bard"];
+  const clsPool = ["guardian", "knight", "paladin", "warrior", "warrior", "lancer", "ranger", "ranger", "mage", "mage", "priest", "druid", "bard"];
   const clsKey = opts.cls || (legacy && legacy.type === "disciple" ? legacy.parent.cls : pick(clsPool));
   const race = RACES[raceKey], cls = CLASSES[clsKey];
   const age = opts.age || (legacy && legacy.type === "child" ? randInt(17, 21) : randInt(17, 33));
@@ -2692,7 +2959,7 @@ function generateAdventurer(opts) {
   const trait = traits[0];
   const persB = persBase(personality), persTier = (PERSONALITIES[personality] || {}).tier || 1;
   const gear = makeBasicGear(clsKey);
-  let background = opts.background || pick(BACKGROUNDS[cls.role]);
+  let background = opts.background || (CLASS_BACKGROUNDS[clsKey] ? pick(CLASS_BACKGROUNDS[clsKey]) : pick(BACKGROUNDS[cls.role]));
   if (legacy && legacy.type === "child") background = `${legacy.parent.name}の血を引き、${legacy.parent.titles && legacy.parent.titles[0] ? legacy.parent.titles[0] + "の系譜" : "その武勇"}を受け継ぐ`;
   if (legacy && legacy.type === "disciple") background = `${legacy.parent.name}に師事し、その技と心を学んだ`;
   const salary = round5(22 + level * 7 + (potential - 1) * 48 + (age < 21 ? 4 : 0) + (age > race.peak ? -4 : 0));
@@ -2700,7 +2967,7 @@ function generateAdventurer(opts) {
   const adv = {
     id: advId, name: uniqueFullName(given, familyName), familyName, given, gender, race: raceKey, cls: clsKey, role: cls.role, age, gen: legacy && legacy.type === "child" ? legacy.parent.gen + 1 : 1,
     parentId: legacy && legacy.type === "child" ? legacy.parent.id : null, masterId: legacy && legacy.type === "disciple" ? legacy.parent.id : null,
-    childrenIds: [], apprentices: [], level, xp: 0, xpNext: xpNextFor(level), potential, base,
+    childrenIds: [], apprentices: [], level, xp: 0, xpNext: xpNextFor(level), limitBreak: 0, limitXp: 0, potential, base,
     salary, contract: opts.contract || (legacy && legacy.type === "child" ? randInt(3, 4) : randInt(2, 4)), joinedYear: state.year, joinedSeason: state.season,
     status: "active", injury: null, trauma: null, death: null, retired: null, departed: null,
     background, personality, traits, trait, loyalty: clamp(Math.round(52 + rand() * 28 + (persB === "loyal" ? (persTier === 2 ? 18 : 14) : 0) + (persB === "selfish" ? (persTier === 2 ? -4 : -10) : 0)), 10, 98),
@@ -2798,9 +3065,9 @@ const GUILD_STYLES = ["堅実な防衛", "攻勢的な攻略", "伝統と規律"
    member is individual - and the numbers shown in 他ギルド are exactly the numbers fought in battle. */
 const GUILD_SLOTS = [
   { key: "front", label: "前衛", role: "tank", ekind: "normal", cls: ["guardian", "knight", "paladin"], age: [22, 36] },
-  { key: "skirmish", label: "遊撃", role: "dps", ekind: "normal", cls: ["warrior", "ranger", "warrior", "ranger"], age: [19, 30] },
+  { key: "skirmish", label: "遊撃", role: "dps", ekind: "normal", cls: ["warrior", "lancer", "ranger", "warrior", "ranger", "lancer"], age: [19, 30] },
   { key: "caster", label: "術師", role: "dps", ekind: "normal", cls: ["mage"], age: [20, 34] },
-  { key: "captain", label: "主将", role: "dps", ekind: "elite", cls: ["warrior", "knight", "paladin", "guardian"], age: [28, 40] }
+  { key: "captain", label: "主将", role: "dps", ekind: "elite", cls: ["warrior", "knight", "paladin", "guardian", "lancer"], age: [28, 40] }
 ];
 /* リーグごとの所属冒険者のレベル帯（0 = 第1リーグ … 5 = 第6リーグ）。
    6部 2〜3 / 5部 4〜7 / 4部 8〜12 / 3部 12〜16 / 2部 16〜18 / 1部 18〜20。 */
@@ -2812,7 +3079,12 @@ const GUILD_ROSTER_MIN = 7;
 const GUILD_ROSTER_MAX = 10;
 const GUILD_ROSTER_REFILL_TO = 8;
 const GUILD_PROMISING_POT = 1.44; // 「有望」ライン（素質Bの上位〜A・S）
-const GUILD_MARKET_MAX_RIVALS = 5; // 1人の候補に交渉してくる敵ギルドの上限
+/* 1人の候補に交渉してくる他ギルドの上限：素質S=10、A=7、B以下=5 */
+const GUILD_MARKET_RIVAL_CAPS = { S: 10, A: 7, B: 5 };
+function guildMarketRivalCap(c) {
+  const cap = GUILD_MARKET_RIVAL_CAPS[gradeOf(c && c.potential)];
+  return cap || 5;
+}
 const GUILD_EXTRA_SLOT_POOL = ["front", "front", "skirmish", "skirmish", "skirmish", "caster", "caster", "captain"];
 
 /* レベル別ステータステーブル（Lv.1〜20）。各行は「標準的なギルド冒険者1名」の値で、
@@ -2872,6 +3144,7 @@ const GUILD_CLASS_MOD = {
   knight:   { hp: 1.00, atk: 1.05, def: 1.05, mag: 0.95, spi: 1.00 },
   paladin:  { hp: 0.98, atk: 0.95, def: 1.00, mag: 1.14, spi: 1.24 },
   warrior:  { hp: 1.00, atk: 1.14, def: 0.92, agi: 0.95 },
+  lancer:   { hp: 1.00, atk: 1.12, def: 0.94, agi: 1.00, dex: 1.04 },
   ranger:   { hp: 0.92, atk: 1.06, def: 0.90, agi: 1.16, dex: 1.15, luck: 1.10 },
   mage:     { hp: 0.92, atk: 0.86, def: 0.90, mag: 1.18, int: 1.22, spi: 1.08 },
   priest:   { hp: 0.95, atk: 0.86, def: 0.95, mag: 1.10, spi: 1.22 },
@@ -3017,6 +3290,8 @@ function setAdventurerLevelFromScratch(adv, level) {
   if (target > 1) growOnLevel(adv, target - 1);
   adv.level = target;
   adv.xp = 0;
+  adv.limitBreak = 0;
+  adv.limitXp = 0;
   adv.xpNext = xpNextFor(target);
   if (target >= 8) adv.xpNext = Math.round(adv.xpNext * 1.06);
   const race = RACES[adv.race] || RACES.human;
@@ -3345,22 +3620,40 @@ function initFounders() {
    Rival guilds field 7-10 members. When poaching or retirement leaves 6-7 they immediately refill from the
    adventurer market (highest aptitude first); with 8-9 members they court a promising candidate that
    shows up in the market. A candidate courted by several guilds has a steeply rising contract fee, and the
-   player can still sign them for that fee +10%. */
+   player can still sign them for that fee plus an aptitude-based markup. */
 function candidateBaseFee(c) { return round5((c.salary || 0) * 2 + ((c.potential || 1.2) - 1.1) * 60); }
-/* 1 guild courting -> x1.5, 2 -> x2.3, 3 -> x3.5, 4 -> x4.9, 5 -> x6.7 */
+/* 1 guild courting -> x1.5, 2 -> x2.3, 3 -> x3.5, 4 -> x4.9, 5 -> x6.7 ... 10 -> x20.4 */
 function marketRivalMultiplier(n) { return 1 + 0.5 * n + 0.16 * n * (n - 1); }
+/* 他ギルド交渉中の上乗せ率（％）：素質S=20〜25、A=15〜20、B=5〜15。C・Dは10固定。 */
+const MARKET_RIVAL_MARKUP = { S: [20, 25], A: [15, 20], B: [5, 15] };
+function marketMarkupRange(c) { return MARKET_RIVAL_MARKUP[gradeOf(c && c.potential)] || null; }
+function rollMarketRivalMarkup(c) {
+  const range = marketMarkupRange(c);
+  return range ? randInt(range[0], range[1]) : 10;
+}
+function marketRivalMarkupPct(c) {
+  const range = marketMarkupRange(c);
+  if (!range) return 10;
+  let pct = Math.round(Number(c && c.rivalMarkup));
+  if (!Number.isFinite(pct) || pct < range[0] || pct > range[1]) {
+    const key = String((c && ((c.id || "") + "|" + (c.name || "") + "|" + (c.potential || ""))) || "market");
+    pct = range[0] + ((hashSeed(key) >>> 0) % (range[1] - range[0] + 1));
+    if (c) c.rivalMarkup = pct;
+  }
+  return pct;
+}
 function applyCandidateRivals(c) {
   if (!c) return 0;
   c.rivals = Array.isArray(c.rivals) ? c.rivals : [];
   if (c.baseFee == null) c.baseFee = candidateBaseFee(c);
   const n = c.rivals.length;
   c.signingFee = n ? round5(c.baseFee * marketRivalMultiplier(n)) : c.baseFee;
-  c.buyPrice = n ? round5(c.signingFee * 1.1) : c.signingFee;
+  c.buyPrice = n ? round5(c.signingFee * (1 + marketRivalMarkupPct(c) / 100)) : c.signingFee;
   const cha = traitTier(c, "charisma");
   if (cha) c.buyPrice = Math.max(1, round5(c.buyPrice * (1 - (cha === 2 ? 0.18 : 0.10))));
   return c.buyPrice;
 }
-/* What the player actually pays: the (raised) contract fee, plus 10% when enemy guilds are courting. */
+/* What the player actually pays: the (raised) contract fee, plus an aptitude-based markup when rival guilds are courting. */
 function candidatePrice(c) { return c && c.buyPrice != null ? c.buyPrice : (c ? c.signingFee : 0); }
 function findGuildTeamById(id) {
   if (!state || !Array.isArray(state.divisions)) return null;
@@ -3374,7 +3667,7 @@ function guildDivOfTeam(team) {
 }
 function guildSlotForCandidate(cand, roster) {
   const role = (CLASSES[cand.cls] || {}).role || "dps";
-  const pref = role === "tank" ? ["front", "captain"] : role === "support" ? ["caster"] : (cand.cls === "mage" ? ["caster", "skirmish"] : ["skirmish", "caster"]);
+  const pref = role === "tank" ? ["front", "captain"] : role === "support" ? ["caster"] : (cand.cls === "mage" ? ["caster", "skirmish"] : cand.cls === "lancer" ? ["skirmish", "captain"] : ["skirmish", "caster"]);
   let best = pref[0], fewest = 99;
   for (const slot of pref) {
     const n = (roster || []).filter(m => m && m.slot === slot).length;
@@ -3412,7 +3705,7 @@ function guildJoinPromisingNegotiation(team, di) {
   for (const c of pool) {
     c.rivals = Array.isArray(c.rivals) ? c.rivals : [];
     if (c.rivals.some(r => r.teamId === team.id)) return false;
-    if (c.rivals.length >= GUILD_MARKET_MAX_RIVALS) continue;
+    if (c.rivals.length >= guildMarketRivalCap(c)) continue;
     c.rivals.push({ teamId: team.id, name: team.name, div: di });
     applyCandidateRivals(c);
     return true;
@@ -3434,7 +3727,7 @@ function guildJoinMarketCourtship(team, di) {
       if (need <= 0) break;
       c.rivals = Array.isArray(c.rivals) ? c.rivals : [];
       if (c.rivals.some(r => r.teamId === team.id)) continue;
-      if (c.rivals.length >= GUILD_MARKET_MAX_RIVALS) continue;
+      if (c.rivals.length >= guildMarketRivalCap(c)) continue;
       c.rivals.push({ teamId: team.id, name: team.name, div: di });
       applyCandidateRivals(c);
       need--; changed = true;
@@ -3455,6 +3748,8 @@ function pruneMarketRivals() {
       if (n >= GUILD_ROSTER_REFILL_TO && (c.potential || 0) < GUILD_PROMISING_POT) return false;
       return true;
     });
+    const cap = guildMarketRivalCap(c);
+    if (c.rivals.length > cap) c.rivals = c.rivals.slice(0, cap);
     applyCandidateRivals(c);
   }
 }
@@ -3479,7 +3774,7 @@ function simulateGuildMarketInterest() {
     let need = GUILD_ROSTER_REFILL_TO - g.n;
     for (const c of sorted) {
       if (need <= 0) break;
-      if (c.rivals.length >= GUILD_MARKET_MAX_RIVALS) continue;
+      if (c.rivals.length >= guildMarketRivalCap(c)) continue;
       if (c.rivals.some(r => r.teamId === g.t.id)) continue;
       c.rivals.push({ teamId: g.t.id, name: g.t.name, div: g.d });
       need--;
@@ -3487,7 +3782,7 @@ function simulateGuildMarketInterest() {
   }
   for (const g of order) {
     if (g.n < GUILD_ROSTER_REFILL_TO) continue;
-    const c = sorted.find(c => (c.potential || 0) >= GUILD_PROMISING_POT && c.rivals.length < GUILD_MARKET_MAX_RIVALS && !c.rivals.some(r => r.teamId === g.t.id));
+    const c = sorted.find(c => (c.potential || 0) >= GUILD_PROMISING_POT && c.rivals.length < guildMarketRivalCap(c) && !c.rivals.some(r => r.teamId === g.t.id));
     if (c) c.rivals.push({ teamId: g.t.id, name: g.t.name, div: g.d });
   }
   for (const c of market) applyCandidateRivals(c);
@@ -3549,23 +3844,17 @@ function resolveGuildMarketSignings() {
 }
 
 /* ---------- poaching (引き抜き) ---------- */
-/* 移籍金は「凄く高い」設定：素質・レベル次第で数百G〜数千G。 */
+/* 移籍金は基本額の300％（3倍）。素質・レベル次第で高額になる。 */
 function guildPoachFee(m) {
   const rp = guildMemberRating(m);
-  return round5(200 + 0.42 * Math.pow(rp, 1.5));
+  return round5((200 + 0.42 * Math.pow(rp, 1.5)) * 3);
 }
-/* 同リーグ 50% ／ 1つ上のリーグ 25% ／ 2つ以上上 5% ／ 格下のリーグ 75% */
+/* 引き抜きは必ず成功する（100％）。 */
 function guildPoachChance(targetDiv) {
-  const pd = playerDivisionIndex();
-  if (pd === targetDiv) return 0.5;
-  if (targetDiv > pd) return 0.75;            // 格下のリーグから引き抜く
-  return (pd - targetDiv === 1) ? 0.25 : 0.05; // 1つ上のリーグ / 2つ以上上
+  return 1;
 }
 function guildPoachChanceLabel(targetDiv) {
-  const pd = playerDivisionIndex();
-  if (pd === targetDiv) return "同じリーグ";
-  if (targetDiv > pd) return "格下のリーグ";
-  return (pd - targetDiv === 1) ? "1つ上のリーグ" : "2つ以上上のリーグ";
+  return "確実";
 }
 const POACH_QUOTES = {
   fail: {
@@ -3672,7 +3961,7 @@ function poachGuildMember(teamId, memberId, div) {
   if (state.gold < fee) { showToast("引き抜き費用が足りません", "bad"); return null; }
   recordTx(`引き抜き費用：${t.name}の${m.name}`, -fee);
   const chanceP = guildPoachChance(di);
-  const success = chance(chanceP);
+  const success = chanceP >= 1 ? true : chance(chanceP);
   const quote = poachQuote(m, success);
   const res = { success, fee, chance: chanceP, chanceLabel: guildPoachChanceLabel(di), memberName: m.name, guildName: t.name, teamId: t.id, memberId: m.id, div: di, member: m, quote };
   if (success) {
@@ -3728,6 +4017,7 @@ function refreshMarket(free) {
     try { freed = freedEnemyToCandidate(rec, appAvoid); } catch (err) { freed = null; }
     if (!freed) continue;
     freed.rivals = [];
+    freed.rivalMarkup = rollMarketRivalMarkup(freed);
     applyCandidateRivals(freed);
     candidates.push(freed);
   }
@@ -3754,6 +4044,7 @@ function refreshMarket(free) {
     cand.signingFee = candidateBaseFee(cand);
     cand.baseFee = cand.signingFee;
     cand.rivals = [];
+    cand.rivalMarkup = rollMarketRivalMarkup(cand);
     applyCandidateRivals(cand);
     candidates.push(cand);
   }
@@ -3762,6 +4053,79 @@ function refreshMarket(free) {
   simulateGuildMarketInterest();
   refreshInstructorMarket(free);
   return true;
+}
+/* ---------- 訓練場の入団申し込み候補生（毎年の始まりにリストアップ） ---------- */
+function trainingRecruitCap() { return TRAINING_RECRUIT_COUNT[clamp(facilityLevel("training"), 1, TRAINING_RECRUIT_COUNT.length) - 1] || 0; }
+function trainingRecruitList() {
+  const tr = state && state.trainingRecruits;
+  return tr && Array.isArray(tr.list) ? tr.list : [];
+}
+function trainingRecruitPlaceName() { return facilityLevel("training") >= 3 ? "基礎訓練場" : "訓練場"; }
+function appendTrainingRecruits(count) {
+  if (!state.trainingRecruits || !Array.isArray(state.trainingRecruits.list)) state.trainingRecruits = { year: state.year, list: [] };
+  const list = state.trainingRecruits.list;
+  const lv = facilityLevel("training");
+  const legacyChance = TRAINING_LEGACY_CHANCE[clamp(lv, 1, TRAINING_LEGACY_CHANCE.length) - 1] || 0;
+  const ageMin = TRAINING_RECRUIT_AGES[0], ageMax = TRAINING_RECRUIT_AGES[1];
+  const usedParent = new Set(list.map(c => c && c.origin && c.origin.type === "child" ? c.origin.masterId : null).filter(Boolean));
+  const appAvoid = usedAppearanceSigs();
+  for (let i = 0; i < count; i++) {
+    let cand = null;
+    const legends = state.adventurers.filter(a => (a.status === "retired" || a.status === "dead") && a.gen <= 3 && a.childrenIds.length < 3 && a.apprentices.length < 3 && !usedParent.has(a.id));
+    if (legends.length && chance(legacyChance)) {
+      const p = pick(legends);
+      cand = generateAdventurer({ legacy: { type: "child", parent: p }, age: randInt(ageMin, ageMax), level: 1, contract: randInt(3, 4), isCandidate: true, avoid: appAvoid });
+      cand.gen = p.gen + 1;
+      cand.origin = { type: "child", masterId: p.id };
+      usedParent.add(p.id);
+    } else {
+      cand = generateAdventurer({ age: randInt(ageMin, ageMax), level: 1, contract: randInt(2, 4), isCandidate: true, avoid: appAvoid });
+    }
+    cand.trainingYear = state.year;
+    list.push(cand);
+  }
+}
+/* fresh=true で新年のリストに総入れ替え、topUp=true で拡張分を追加する。 */
+function ensureTrainingRecruits(fresh, topUp) {
+  if (!state) return false;
+  const cap = trainingRecruitCap();
+  if (!state.trainingRecruits || typeof state.trainingRecruits !== "object") state.trainingRecruits = { year: 0, list: [] };
+  const tr = state.trainingRecruits;
+  if (!Array.isArray(tr.list)) tr.list = [];
+  tr.year = Math.max(0, Math.floor(Number(tr.year) || 0));
+  if (fresh || tr.year !== state.year) {
+    state.trainingRecruits = { year: state.year, list: [] };
+    if (cap > 0) appendTrainingRecruits(cap);
+    return true;
+  }
+  if (topUp && cap > tr.list.length) {
+    appendTrainingRecruits(cap - tr.list.length);
+    return true;
+  }
+  return false;
+}
+function hireTrainingRecruit(id) {
+  if (!state || state.gameOver) return null;
+  const list = trainingRecruitList();
+  const idx = list.findIndex(c => c && c.id === id);
+  if (idx < 0) return null;
+  const c = list[idx];
+  if (activeAdvs().length >= rosterCap()) { showToast(`団員枠が一杯です（上限${rosterCap()}人）。ギルド本館を強化するか、誰かを解雇してください`, "bad"); return null; }
+  list.splice(idx, 1);
+  c.status = "active"; c.isCandidate = false; c.joinedYear = state.year; c.joinedSeason = state.season;
+  delete c.trainingYear;
+  const child = !!(c.origin && c.origin.type === "child");
+  const master = child ? getAdv(c.origin.masterId) : null;
+  if (master) {
+    master.childrenIds.push(c.id); c.parentId = master.id; c.gen = master.gen + 1;
+    addChronicle("legacy", "英雄の血脈、ギルドへ", `${master.name}の血を引く${c.name}が、${state.guild.name}の門を叩いた。${RACES[c.race].name}の${CLASSES[c.cls].name}、${c.age}歳。その素質は${gradeOf(c.potential)}。`, { entityId: c.id });
+  }
+  state.adventurers.push(c);
+  if (state.party.length < partyCap()) state.party.push(c.id);
+  addActivity(`${c.name}を${trainingRecruitPlaceName()}から迎えた（${RACES[c.race].name}・${CLASSES[c.cls].name}・${c.age}歳${child ? "・英雄の子" : ""}）`);
+  showToast(`${c.name}がギルドに入団しました`, "good");
+  saveGame(true);
+  return c;
 }
 function hireCandidate(candId) {
   if (state.gameOver) return;
@@ -3787,24 +4151,35 @@ function hireCandidate(candId) {
     }
   }
   if (state.party.length < partyCap()) state.party.push(c.id);
-  addActivity(`${c.name}を雇用した（週給${c.salary}G）${c.freedFrom ? `・元${c.freedFrom.guild}の団員` : ""}${contested ? "・敵ギルドとの交渉を振り切った" : ""}`);
-  showToast(contested ? `${c.name}を敵ギルドとの競り合いの末に迎えました` : c.freedFrom ? `${c.name}（元${c.freedFrom.guild}）を仲間に迎えました` : `${c.name}を仲間に迎えました`, "good");
+  addActivity(`${c.name}を雇用した（週給${c.salary}G）${c.freedFrom ? `・元${c.freedFrom.guild}の団員` : ""}${contested ? "・他ギルドとの交渉を振り切った" : ""}`);
+  showToast(contested ? `${c.name}を他ギルドとの競り合いの末に迎えました` : c.freedFrom ? `${c.name}（元${c.freedFrom.guild}）を仲間に迎えました` : `${c.name}を仲間に迎えました`, "good");
   saveGame(true);
 }
 
 /* ---------- 修練場の師範（sensei） ----------
-   師範は「指導力」（+3%〜+13%）と「特性」を持つ。特性は9クラス・3役割・6種族のいずれかに紐づき、
-   団員との相性として働く。一致する特性1つにつき、その団員への指導力が+5%される（特性なしもいれば最大5つ持つ師範もいる）。 */
+   師範は「指導力」（+3%〜+13%）と「特性」を持つ。特性は10クラス・3役割・6種族のいずれかに紐づき、
+   団員との相性として働く。一致する特性1つにつき、その団員への指導力が+5%される（特性なしもいれば最大5つ持つ師範もいる）。
+   さらに限界突破訓練を強化する特性（SENSEI_LIMIT_TRAITS）を持ち、在籍しているだけでLv.20の限界突破経験値を底上げする。 */
+function senseiLimitTraitDef(t) {
+  if (!t || t.kind !== "limit") return null;
+  return SENSEI_LIMIT_TRAITS.find(x => x.key === t.key) || null;
+}
+function senseiLimitTraitPct(t) {
+  const d = senseiLimitTraitDef(t);
+  return d ? d.bonus : 0;
+}
 function senseiTraitLabel(t) {
   if (!t) return "";
   if (t.kind === "class") return `${(CLASSES[t.key] || {}).name || t.key}指南`;
   if (t.kind === "role") return `${ROLES[t.key] || t.key}指南`;
+  if (t.kind === "limit") { const d = senseiLimitTraitDef(t); return d ? d.name : t.key; }
   return `${(RACES[t.key] || {}).name || t.key}指南`;
 }
 function senseiTraitDesc(t) {
   if (!t) return "";
   if (t.kind === "class") return `相性：${(CLASSES[t.key] || {}).name || t.key}の団員への指導力 +5%`;
   if (t.kind === "role") return `相性：${ROLES[t.key] || t.key}の団員への指導力 +5%`;
+  if (t.kind === "limit") { const d = senseiLimitTraitDef(t); return d ? d.desc : ""; }
   return `相性：${(RACES[t.key] || {}).name || t.key}の団員への指導力 +5%`;
 }
 function senseiTraitName(t) { return senseiTraitLabel(t); }
@@ -3813,6 +4188,7 @@ function allSenseiTraits() {
   for (const k of Object.keys(CLASSES)) out.push({ kind: "class", key: k });
   for (const k of Object.keys(ROLES)) out.push({ kind: "role", key: k });
   for (const k of Object.keys(RACES)) out.push({ kind: "race", key: k });
+  for (const t of SENSEI_LIMIT_TRAITS) out.push({ kind: t.kind, key: t.key });
   return out;
 }
 function senseiTraitKey(t) { return `${t.kind}|${t.key}`; }
@@ -3826,9 +4202,9 @@ function rollSenseiTraits() {
   const used = new Set(), out = [];
   let guard = 0;
   while (out.length < n && guard++ < 80) {
-    // クラス45%／役割25%／種族30%の割合で選ぶ
+    // クラス40%／役割22%／種族28%／限界突破10%の割合で選ぶ
     const r = rand();
-    const kind = r < 0.45 ? "class" : r < 0.70 ? "role" : "race";
+    const kind = r < 0.40 ? "class" : r < 0.62 ? "role" : r < 0.90 ? "race" : "limit";
     const cands = pool.filter(t => t.kind === kind && !used.has(senseiTraitKey(t)));
     if (!cands.length) continue;
     const t = pick(cands);
@@ -3866,15 +4242,41 @@ function senseiTrainMult(sensei, adv) {
   return 1 + senseiEffectiveSkill(sensei, m) / 100;
 }
 /* 在籍師範の中から、その団員にとって最も伸びる師範を選ぶ */
-function bestSenseiFor(adv) {
-  let best = null, mult = 1, matches = 0;
+function senseiOptionsFor(adv) {
+  const out = [];
   for (const s of (state.instructors || [])) {
-    const m = senseiMatchTraits(s, adv).length;
-    const v = senseiTrainMult(s, adv);
-    if (v > mult + 1e-9) { best = s; mult = v; matches = m; }
+    const matches = senseiMatchTraits(s, adv).length;
+    const mult = senseiTrainMult(s, adv);
+    out.push({ sensei: s, mult, matches, effSkill: senseiEffectiveSkill(s, matches) });
   }
-  return { sensei: best, mult, matches };
+  out.sort((a, b) => (b.mult - a.mult) || (b.matches - a.matches));
+  return out;
 }
+/* 在籍師範の中から、その団員にとって最も伸びる師範を選ぶ */
+function bestSenseiFor(adv) {
+  const opts = senseiOptionsFor(adv);
+  return opts.length ? opts[0] : { sensei: null, mult: 1, matches: 0, effSkill: 0 };
+}
+/* 追加の師範（1人目とは別の師範）。Lv.20の限界突破訓練を担当する */
+function extraSenseiFor(adv) {
+  if (!hasDojo() || (state.instructors || []).length < 2) return null;
+  const opts = senseiOptionsFor(adv);
+  return opts.length >= 2 ? opts[1] : null;
+}
+function hasLimitBreakTraining() { return hasDojo() && (state.instructors || []).length >= 2; }
+/* 在籍師範の限界突破特性のうち、最も高い効果を採用する */
+function senseiLimitBreakBonusInfo() {
+  let best = { pct: 0, sensei: null, traitName: null };
+  if (!state) return best;
+  for (const s of state.instructors || []) {
+    for (const t of s.traits || []) {
+      const pct = senseiLimitTraitPct(t);
+      if (pct > best.pct) best = { pct, sensei: s, traitName: senseiTraitLabel(t) };
+    }
+  }
+  return best;
+}
+function senseiLimitBreakBonusPct() { return senseiLimitBreakBonusInfo().pct; }
 function makeSenseiAppearance(race, gender, avoid) {
   return makeAppearance(race, gender || (rand() < 0.5 ? "female" : "male"), rand, avoid instanceof Set ? avoid : null);
 }
@@ -4028,8 +4430,8 @@ function createNewGame(seedInput, guildInput) {
     version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, gold: START_GOLD, reputation: 12,
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
     instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
-    cityProjects: [], patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
-    cityQuests: [], lastQuestReport: null,
+    cityProjects: [], patronOffers6: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
+    cityQuests: [], lastQuestReport: null, contractQueue: [], trainingRecruits: { year: 0, list: [] },
     chronicle: [], worldNews: [], guildLevelHistory: [], ledger: [], financeHistory: [], activity: [], lastReport: null, gameOver: null, potions: 4, selectedDungeon: "d1",
     prep: { policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, stats: { expeditions: 0, clears: 0, deaths: 0, hires: 0, bestRank: 6, seasons: 1 }, savedAt: 0
   };
@@ -4044,6 +4446,7 @@ function createNewGame(seedInput, guildInput) {
   refreshPatronOffers();
   refreshShop(true);
   refreshMarket(true);
+  ensureTrainingRecruits(true);
   refreshCityQuests();
   recordGuildLevelHistory();
   addChronicle("founding", "ギルド設立", `王国暦1年、${state.world.continent}の${state.guild.region}に、冒険者ギルド《${state.guild.name}》が設立された。ギルド長は${state.world.kingdom}の下、最下位リーグからの躍進を誓った。古き騎士エルダンと息子リオン、魔術師セレス、僧侶ミラの四人が最初の旗を掲げる。`);
@@ -4326,6 +4729,22 @@ function heroTurn(h, ctx) {
     const heavy = h.turns % 3 === 2;
     const pw = buffedAtk * (heavy ? 1.58 : 1.22) * lowHpMult;
     strike(h, target, pw, { type: "phys", label: heavy ? "強撃" : "斬撃", defFactor: 0.55, canCrit: true, critChance: 0.05 + h.luck * 0.006 + (heavy ? 0.05 : 0) }, ctx);
+  } else if (h.cls === "lancer") {
+    target = chooseEnemyTarget(h, ctx); actedDamage = true;
+    const combo = h.turns % 3 === 2;
+    if (!combo) {
+      strike(h, target, buffedAtk * 1.18 * lowHpMult, { type: "phys", label: "槍撃", defFactor: 0.50, canCrit: true, critChance: 0.05 + h.luck * 0.006 }, ctx);
+    } else {
+      evPush(ctx, { k: "skill", src: h.uid, name: "連槍" });
+      roundLog(ctx, `${h.name}の《連槍》！`, "rl-good");
+      const first = target;
+      strike(h, first, buffedAtk * 0.82 * lowHpMult, { type: "phys", label: "連槍・一突き", defFactor: 0.42, canCrit: true, critChance: 0.05 + h.luck * 0.006 }, ctx);
+      let second = first && first.alive ? first : chooseEnemyTarget(h, ctx);
+      if (second) {
+        strike(h, second, buffedAtk * 0.82 * lowHpMult, { type: "phys", label: "連槍・貫き", defFactor: 0.38, canCrit: true, critChance: 0.06 + h.luck * 0.006 }, ctx);
+        if (!target || !target.alive) target = second;
+      }
+    }
   } else if (h.cls === "ranger") {
     target = chooseEnemyTarget(h, ctx); actedDamage = true;
     const volley = h.turns % 2 === 1;
@@ -4915,6 +5334,54 @@ function resolveDowned(adv, run, ctxInfo) {
   return { dead: false, id: adv.id, name: adv.name, injury: adv.injury.name, weeks: adv.injury.weeks, text: `${adv.name}は${adv.injury.name}を負ったが、一命を取り留めた。療養が必要だ（${adv.injury.weeks}週）。${traumaText}` };
 }
 
+/* 修練場の訓練。遠征に出なかった団員は、最も相性の良い師範1人から80%の訓練経験を得る。
+   追加で師範が1人以上いると、Lv.20の団員全員（遠征メンバーを含む）が追加師範から限界突破訓練を得る。
+   在籍師範が限界突破の特性（限界突破指南など）を持つと、限界突破訓練の経験値がさらに増える。 */
+function applySenseiTraining(party, refXp, report) {
+  const inParty = new Set(party.map(a => a.id));
+  const list = [], limitList = [];
+  const base = Math.round(refXp * SENSEI_TRAIN_BASE);
+  const lbBonus = senseiLimitBreakBonusInfo();
+  const rewards = report && report.rewards ? report.rewards : null;
+  if (rewards && !Array.isArray(rewards.levels)) rewards.levels = [];
+  if (rewards && !Array.isArray(rewards.limitBreaks)) rewards.limitBreaks = [];
+  if (refXp > 0) {
+    for (const a of activeAdvs()) {
+      if (inParty.has(a.id)) continue;
+      const best = bestSenseiFor(a);
+      const gain = Math.round(refXp * SENSEI_TRAIN_BASE * best.mult * mentorTrainingMult());
+      const lvBefore = a.level;
+      const res = awardXp(a, gain, 1);
+      list.push({
+        id: a.id, name: a.name, xp: res.gained, levels: res.levels, lvBefore, lvAfter: a.level,
+        sensei: best.sensei ? best.sensei.name : null, skill: best.sensei ? best.sensei.skill : 0,
+        effSkill: best.sensei ? Math.round(senseiEffectiveSkill(best.sensei, best.matches) * 10) / 10 : 0,
+        matches: best.matches, mult: Math.round(best.mult * 100) / 100,
+        limitBreaks: res.limitBreaks || 0, limitStat: res.limitStatName || null, limitAfter: limitBreakCount(a)
+      });
+      if (a.level > lvBefore && rewards) rewards.levels.push(`${a.name}  Lv.${lvBefore} → Lv.${a.level}`);
+      if (res.limitBreaks && rewards) rewards.limitBreaks.push(`${a.name} 限界突破${res.limitBreaks}回（${res.limitStatName}+1）`);
+    }
+    if (hasLimitBreakTraining()) {
+      for (const a of activeAdvs()) {
+        if ((a.level || 1) < MAX_LEVEL || limitBreakCount(a) >= LIMIT_BREAK_MAX) continue;
+        const extra = extraSenseiFor(a);
+        if (!extra || !extra.sensei) continue;
+        const gain = Math.round(refXp * SENSEI_TRAIN_BASE * extra.mult * mentorTrainingMult() * (1 + lbBonus.pct / 100));
+        if (gain <= 0) continue;
+        const lbBefore = limitBreakCount(a);
+        const res = awardXp(a, gain, 1);
+        limitList.push({
+          id: a.id, name: a.name, xp: res.gained, sensei: extra.sensei.name, skill: extra.sensei.skill,
+          effSkill: Math.round(extra.effSkill * 10) / 10, matches: extra.matches, mult: Math.round(extra.mult * 100) / 100,
+          lbBefore, lbAfter: limitBreakCount(a), limitBreaks: res.limitBreaks || 0, limitStat: res.limitStatName || null
+        });
+        if (res.limitBreaks && rewards) rewards.limitBreaks.push(`${a.name} 限界突破${res.limitBreaks}回（${res.limitStatName}+1）`);
+      }
+    }
+  }
+  return { base, senseiCount: (state.instructors || []).length, list, limitBase: base, limitTraining: hasLimitBreakTraining(), limitBonus: lbBonus.pct, limitBonusName: lbBonus.traitName, limitBonusSensei: lbBonus.sensei ? lbBonus.sensei.name : null, limitList };
+}
 function runDungeon(dungeon, prep) {
   const party = partyAdvs();
   const dangerKey = DANGERS[prep.danger] ? prep.danger : "mid";
@@ -4929,7 +5396,7 @@ function runDungeon(dungeon, prep) {
     id: uid("rep"), year: state.year, season: state.season, week: state.week, dungeonId: dungeon.id, dungeonName: dungeon.name, dungeonTier: dungeon.tier,
     env: dungeon.env, envName: ENVS[dungeon.env].name, danger: dangerKey, dangerName: DANGERS[dangerKey].name, policy: policyKey, policyName: POLICIES[policyKey].name,
     retreatThreshold: retreat, rooms: [], roomsTotal: rooms.length, roomsDone: 0, battleWins: 0, bossDefeated: false, cleared: false, outcome: "", score: 0, areaScore: 0,
-    rewards: { gold: 0, xpEach: 0, xpTotal: 0, items: [], rep: 0, levels: [], potionsUsed: 0 }, deaths: [], downedSurvivors: [], injuries: [], survivors: [], finalParty: [],
+    rewards: { gold: 0, xpEach: 0, xpTotal: 0, items: [], rep: 0, levels: [], limitBreaks: [], potionsUsed: 0 }, deaths: [], downedSurvivors: [], injuries: [], survivors: [], finalParty: [],
     match: null, cup: null, finance: null, seasonEnd: null, gameOver: null, createdAt: Date.now()
   };
   let retreated = false, defeated = false;
@@ -4999,7 +5466,8 @@ function runDungeon(dungeon, prep) {
     if (a.status !== "active") continue;
     a.expeditions++; a.fame += report.cleared ? 3 : (retreated ? 1 : 0);
     const xpGain = Math.max(1, Math.round((run.xp[a.id] || 0) * xpMult));
-    awardXp(a, xpGain, 1);
+    const xpRes = awardXp(a, xpGain, 1);
+    if (xpRes.limitBreaks) report.rewards.limitBreaks.push(`${a.name} 限界突破${xpRes.limitBreaks}回（${xpRes.limitStatName}+1）`);
   }
   for (const a of party) {
     if (a.status !== "active") continue;
@@ -5007,25 +5475,13 @@ function runDungeon(dungeon, prep) {
   }
   report.rewards.xpEach = (run.xp[party[0].id] || 0) * xpMult;
   report.rewards.xpTotal = party.reduce((n, a) => n + (run.xp[a.id] || 0) * xpMult, 0);
-  /* 修練場（ギルド本館Lv.2〜）：遠征に出なかった団員は、遠征経験の80%を訓練で獲得する。
-     遠征メンバーは遠征の経験だけ。在籍師範のうち最も相性の良い1人が指導し、相性（一致する特性1つにつき+5%）で上がった指導力（+3〜13%）が上乗せされる。 */
+  /* 修練場（ギルド本館Lv.2〜）：遠征に出なかった団員は、遠征経験の80%の訓練経験を得る（遠征メンバーは遠征の経験だけ）。
+     在籍師範のうち最も相性の良い1人が指導し、指導力（+3〜13%）に相性（一致特性1つにつき+5%）が上乗せされる。
+     追加で師範が1人以上いると、Lv.20の団員全員（遠征メンバーを含む）が追加師範の限界突破訓練を受けられる。 */
   report.training = null;
   if (hasDojo()) {
-    const inParty = new Set(party.map(a => a.id));
     const refXp = party.length ? party.reduce((n, a) => n + Math.max(1, Math.round((run.xp[a.id] || 0) * xpMult)), 0) / party.length : 0;
-    const list = [];
-    if (refXp > 0) {
-      for (const a of activeAdvs()) {
-        if (inParty.has(a.id)) continue;
-        const best = bestSenseiFor(a);
-        const base = Math.round(refXp * SENSEI_TRAIN_BASE * best.mult * mentorTrainingMult());
-        const lvBefore = a.level;
-        const res = awardXp(a, base, 1);
-        list.push({ id: a.id, name: a.name, xp: res.gained, levels: res.levels, lvBefore, lvAfter: a.level, sensei: best.sensei ? best.sensei.name : null, skill: best.sensei ? best.sensei.skill : 0, effSkill: best.sensei ? Math.round(senseiEffectiveSkill(best.sensei, best.matches) * 10) / 10 : 0, matches: best.matches, mult: Math.round(best.mult * 100) / 100 });
-        if (a.level > lvBefore) report.rewards.levels.push(`${a.name}  Lv.${lvBefore} → Lv.${a.level}`);
-      }
-    }
-    report.training = { base: Math.round(refXp * SENSEI_TRAIN_BASE), senseiCount: (state.instructors || []).length, list };
+    report.training = applySenseiTraining(party, refXp, report);
   }
 
   // resolve everyone who fell during the expedition
@@ -5310,7 +5766,7 @@ function refreshShop(free) {
 function refreshPatronOffers() {
   const activeIds = (state.activePatrons || []).map(p => p.id);
   const pool = PATRON_TEMPLATES.filter(p => !activeIds.includes(p.id)).sort((a, b) => a.reqRep - b.reqRep);
-  state.patrons = pool.slice(0, 3).map(p => Object.assign({}, p));
+  state.patrons = pool.slice(0, PATRON_OFFER_COUNT).map(p => Object.assign({}, p));
 }
 
 function finishSeason(report) {
@@ -5420,25 +5876,15 @@ function finishSeason(report) {
     }
   }
 
-  // contract clock & automatic renewal
+  // contract clock: 契約が切れる団員は自動更新せず、交渉ウインドウで「交渉するか除名するか」を決める
+  const contractDue = [];
   for (const a of state.adventurers.filter(x => x.status === "active").slice()) {
-    a.contract--;
-    if (a.contract <= 0) {
-      const keepChance = contractKeepChance(a);
-      if (chance(keepChance)) {
-        a.contract = 2; a.salary = Math.max(10, round5(a.salary * 1.08)); a.loyalty = clamp(a.loyalty + 4, 0, 100);
-        renewals.push(`${a.name}（週給${a.salary}G）`);
-      } else {
-        a.status = "departed";
-        a.departed = { year: oldYear, season: oldSeason, reason: "契約満了" };
-        archiveGear(a);
-        state.party = state.party.filter(id => id !== a.id);
-        const text = `${dateStr({ year: oldYear, season: oldSeason, week: SEASON_WEEKS })}、${a.name}は契約更新の交渉に合意せず、${state.guild.name}を去った。${a.expeditions}回の遠征で${a.kills}の敵を討った功績は、年代記に残される。`;
-        addChronicle("retirement", `${a.name}、契約満了で退団`, text, { entityId: a.id });
-        departures.push(a.name);
-      }
-    }
+    if ((a.contract || 0) > 0) a.contract--;
+    if ((a.contract || 0) <= 0) { a.contract = 0; contractDue.push(a.id); }
   }
+  const queueNow = pendingContractIds().slice();
+  for (const id of contractDue) if (!queueNow.includes(id)) queueNow.push(id);
+  state.contractQueue = queueNow;
 
   // reset league records
   for (let d = 0; d < 6; d++) {
@@ -5572,12 +6018,25 @@ function finishSeason(report) {
   updatePlayerPower();
   refreshPatronOffers();
   refreshShop(true);
+  // 新年の始まり：訓練場の入団申し込み候補生をリストアップ（施設拡張に応じた人数）
+  let trainingRecruitsInfo = null;
+  if (winterEnd) {
+    ensureTrainingRecruits(true);
+    const trainingList = trainingRecruitList();
+    trainingRecruitsInfo = trainingList.length ? {
+      year: state.year, count: trainingList.length,
+      heroChildren: trainingList.filter(c => c && c.origin && c.origin.type === "child").length
+    } : null;
+    if (trainingRecruitsInfo) addActivity(`${trainingRecruitPlaceName()}に${trainingRecruitsInfo.year}年の入団申し込み候補生が${trainingRecruitsInfo.count}人集まりました${trainingRecruitsInfo.heroChildren ? `（英雄の子${trainingRecruitsInfo.heroChildren}人）` : ""}`);
+  }
   refreshMarket(true);
   recordGuildLevelHistory(); // first snapshot of the new season (new divisions, new levels)
 
   report.seasonEnd = {
     oldYear, oldSeason, oldDiv: diOld, divName: DIVISION_NAMES[diOld], rank, championName: standings[diOld][0].name, playerChampion: rank === 1,
     promoted, demoted, newDiv: diNew, newDivName: DIVISION_NAMES[diNew], prize, retirees, departures, renewals, newDeclines, dismissals, senseiOffers: senseiOffersMade, partyTrim, partyCap: capAfter, partyCapBefore: capBefore,
+    contractPending: pendingContractIds().map(id => { const a = getAdv(id); return a ? { id: a.id, name: a.name, salary: a.salary } : null; }).filter(Boolean),
+    yearRolled: winterEnd, newYear: state.year, trainingRecruits: trainingRecruitsInfo,
     ddTournament: winterEnd && state.tournament ? { year: oldYear, hasPlayer: state.tournament.teams.some(t => t.isPlayer) } : null,
     standings: standings[diOld].map(t => ({ name: t.name, isPlayer: !!t.isPlayer, points: t.points, w: t.w, d: t.d, l: t.l })), news
   };
@@ -5839,6 +6298,7 @@ function portraitSVG(adv, size, extraCls) {
   let bg = `<rect width="80" height="80" fill="url(#${uidp})"/><circle cx="40" cy="33" r="34" fill="${c}" opacity=".11"/><circle cx="63" cy="13" r="25" fill="${c}" opacity=".12"/><path d="M66 0 80 0 54 80 38 80Z" fill="#fff" opacity=".028"/>`;
   if (cls === "mage" || cls === "priest" || cls === "paladin") bg += `<circle cx="40" cy="36" r="31" fill="none" stroke="${c}" stroke-width=".7" opacity=".22" stroke-dasharray="1.5 4.5"/><circle cx="40" cy="36" r="26" fill="none" stroke="${gold}" stroke-width=".4" opacity=".22"/>`;
   else if (cls === "bard" || cls === "druid") bg += `<g fill="${c}" opacity=".18"><circle cx="16" cy="18" r="1.2"/><circle cx="66" cy="26" r="1"/><circle cx="62" cy="58" r="1.3"/><circle cx="18" cy="50" r=".9"/></g>`;
+  else if (cls === "lancer") bg += `<path d="M12 68 68 12" stroke="${c}" stroke-width="1" opacity=".18"/><path d="M22 60 62 20" stroke="${gold}" stroke-width=".5" opacity=".2"/>`;
 
   /* class back flourishes */
   let back = "";
@@ -5849,6 +6309,7 @@ function portraitSVG(adv, size, extraCls) {
     if (cls === "paladin") back += `<path d="M38.2 5h3.6v5h-3.6zM35 7h10v3.2H35z" fill="${gold}" opacity=".9"/>`;
   } else if (cls === "knight" || cls === "guardian") back += `<path d="M25 59c-4-12-3-26 4-36l11-6 11 6c7 10 8 24 4 36l-8 4H33l-8-4Z" fill="${hoodDark}" opacity=".88"/><path d="M31 58c-2-10-1-22 3-30h12c4 8 5 20 3 30Z" fill="${hoodDeep}" opacity=".6"/>`;
   else if (cls === "warrior") back += `<path d="M22 55c-3-11 0-23 8-31l10-6 10 6c8 8 11 20 8 31l-9 5H31l-9-5Z" fill="${hoodDark}" opacity=".85"/>`;
+  else if (cls === "lancer") back += `<path d="M18 62 60 11" stroke="${darken(c,.55)}" stroke-width="3.2" stroke-linecap="round" opacity=".9"/><path d="M60 11l8-9 1 11-9-2Z" fill="${c}" opacity=".95"/><path d="M24 54l9 2" stroke="${gold}" stroke-width="1.6" opacity=".8"/><path d="M23 56c-3-4-4-8-3-11 3 2 5 5 6 8Z" fill="${c}" opacity=".85"/>`;
   else if (cls === "ranger") back += `<path d="M20 58c-3-11 0-23 8-30l12-8 12 8c8 7 11 19 8 30l-10 4H30l-10-4Z" fill="${hoodDark}"/>`;
   else if (cls === "bard") back += `<path d="M52 11c8 4 11 12 8 18-2-5-5-8-9-9l1-9Z" fill="#e4b06a" opacity=".92"/><path d="M24 23c3-7 9-10 16-10s13 3 16 10c-10-4-22-4-32 0Z" fill="${darken(c,.7)}"/>`;
   else if (cls === "druid") back += `<path d="M24 25c2-8 8-12 16-12s14 4 16 12c-4-3-9-4-16-4s-12 1-16 4Z" fill="#4f8f5f"/><path d="M19 52c-4-1-7-4-8-8 5 0 9 2 12 6ZM61 52c4-1 7-4 8-8-5 0-9 2-12 6Z" fill="#5a9a6a" opacity=".88"/>`;
@@ -5888,6 +6349,7 @@ function portraitSVG(adv, size, extraCls) {
   let body = `<path d="M4 80c1-16 14-25 36-25s35 9 36 25Z" fill="${darken(c,.5)}"/><path d="M28 58c4 6 7 8 12 8s8-2 12-8l-5-5H33l-5 5Z" fill="${darken(c,.94)}"/>`;
   if (cls === "knight" || cls === "guardian") body += `<path d="M3 80c1-12 8-20 18-22l6 9-6 13Z" fill="${darken(c,.78)}" stroke="${darken(c,1.28)}" stroke-width=".9"/><path d="M77 80c-1-12-8-20-18-22l-6 9 6 13Z" fill="${darken(c,.78)}" stroke="${darken(c,1.28)}" stroke-width=".9"/><path d="M40 58v22" stroke="${c}" stroke-width="2" opacity=".55"/>`;
   else if (cls === "warrior") body += `<path d="M5 78c2-8 7-14 14-17l5 7-4 10ZM75 78c-2-8-7-14-14-17l-5 7 4 10Z" fill="${darken(hair,.7)}" opacity=".85"/><path d="M33 59h14v21H33z" fill="${darken(c,.7)}" opacity=".75"/><path d="M29 63 51 78M51 63 29 78" stroke="${gold}" stroke-width="1" opacity=".4"/>`;
+  else if (cls === "lancer") body += `<path d="M4 79c1-11 8-19 18-22l5 8-5 13Z" fill="${darken(c,.78)}" stroke="${darken(c,1.28)}" stroke-width=".8"/><path d="M76 79c-1-11-8-19-18-22l-5 8 5 13Z" fill="${darken(c,.78)}" stroke="${darken(c,1.28)}" stroke-width=".8"/><path d="M27 62 53 79" stroke="${gold}" stroke-width="2" opacity=".6"/><path d="M40 63v13M36 67l4-5 4 5" fill="none" stroke="${gold}" stroke-width="1.3" opacity=".9"/>`;
   else if (cls === "paladin" || cls === "priest") body += `<path d="M28 60 40 71 52 60" fill="none" stroke="${gold}" stroke-width="1.6"/><path d="M40 62v13M34 68h12" stroke="${gold}" stroke-width="1.2" opacity=".8"/><circle cx="40" cy="68" r="2" fill="${gold}"/>`;
   else if (cls === "mage") body += `<path d="M27 60c2-7 5-8 7-5l6 8 6-8c2-3 5-2 7 5-8-3-18-3-26 0Z" fill="${darken(c,.8)}" stroke="${c}" stroke-width=".8"/><path d="M40 69l1.6 3.6 3.8.4-2.9 2.6.8 3.8L40 77.6l-3.3 1.8.8-3.8-2.9-2.6 3.8-.4Z" fill="${gold}" opacity=".9"/>`;
   else if (cls === "ranger" || cls === "druid" || cls === "beast" || cls === "bard") {
@@ -5991,6 +6453,7 @@ function portraitSVG(adv, size, extraCls) {
   let headGear = "";
   if (cls === "paladin" || cls === "knight" || cls === "priest") headGear = `<path d="M28.4 27.4c6.8-2.8 16.4-2.8 23.2 0" fill="none" stroke="${cls === "priest" ? gold : c}" stroke-width="1.9" opacity=".92"/><circle cx="40" cy="26.1" r="2.1" fill="${gold}" stroke="${darken(c,.7)}" stroke-width=".6"/>`;
   else if (cls === "warrior" || cls === "guardian") headGear = `<path d="M27 28.2c8-2.8 18-2.8 26 0" fill="none" stroke="${c}" stroke-width="2.3" opacity=".85"/><circle cx="40" cy="26.9" r="1.7" fill="${darken(c,1.25)}"/>`;
+  else if (cls === "lancer") headGear = `<path d="M27.8 27.8c7.2-2.7 17.2-2.7 24.4 0" fill="none" stroke="${darken(c,1.08)}" stroke-width="2.1" opacity=".9"/><path d="M49 26c5-4 9-5 11-4-1 4-4 7-9 8Z" fill="${c}" opacity=".95"/><circle cx="40" cy="25.8" r="1.8" fill="${gold}" stroke="${darken(c,.7)}" stroke-width=".6"/>`;
   else if (cls === "ranger" || cls === "druid") headGear = `<path d="M51 26c4-5 8-6 10-5-1 4-4 7-9 8Z" fill="${cls === "druid" ? "#6aa86a" : darken(c,1.12)}"/><path d="M52 27c3-3 5-4 7-4" stroke="${darken(c,.65)}" stroke-width=".8" fill="none" opacity=".7"/>`;
   else if (cls === "bard") headGear = `<path d="M27 25c-2-4-1-7 1-9 1 3 2 6 4 8Z" fill="${darken(c,.75)}"/><circle cx="29" cy="27" r="1.6" fill="${gold}"/>`;
 
@@ -6203,7 +6666,7 @@ function marketLeagueLevelHTML() {
 function senseiTraitBadges(traits) {
   const list = traits || [];
   if (!list.length) return `<span class="badge badge-muted">特性なし</span>`;
-  return list.map(t => `<span class="badge ${t.kind === "class" ? "badge-gold" : t.kind === "role" ? "badge-blue" : "badge-teal"}" title="${esc(senseiTraitDesc(t))}">${esc(senseiTraitLabel(t))}</span>`).join("");
+  return list.map(t => `<span class="badge ${t.kind === "class" ? "badge-gold" : t.kind === "role" ? "badge-blue" : t.kind === "limit" ? "badge-purple" : "badge-teal"}" title="${esc(senseiTraitDesc(t))}">${esc(senseiTraitLabel(t))}</span>`).join("");
 }
 function senseiCardHTML(t, mode) {
   const fee = fmt(t.fee);
@@ -6238,11 +6701,11 @@ function senseiMarketHTML() {
   if (cap <= 0) {
     return `<section class="card sensei-wrap">
       ${head}
-      <div class="sensei-locked">${icon("lock", 14)}<span>ギルド本館をLv.2に拡張すると<b>修練場</b>が併設され、師範を雇えるようになります（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。師範は冒険者酒場に並び、遠征に出なかった団員の訓練経験を底上げします。</span></div>
+      <div class="sensei-locked">${icon("lock", 14)}<span>ギルド本館をLv.2に拡張すると<b>修練場</b>が併設され、師範を雇えるようになります（Lv.2で1人、Lv.3で2人、Lv.4で最大3人）。師範は冒険者酒場に並び、遠征に出なかった団員の訓練経験を底上げします。2人目以降の師範は、Lv.20の団員全員に限界突破訓練を行います。</span></div>
       ${offerBlock}
     </section>`;
   }
-  const rule = `<div class="sensei-rule">${icon("info", 13)}<span>遠征に出なかった団員は、遠征経験の<b>80%</b>の訓練経験を得ます（遠征メンバーは遠征の経験だけ）。在籍師範のうち最も相性の良い1人が指導し、<b>指導力 +${SENSEI_SKILL_MIN}〜${SENSEI_SKILL_MAX}%</b>に、相性（一致する特性1つにつき<b>+5%</b>）が上乗せされ、指導力が高いほど経験値が増えます。</span></div>`;
+  const rule = `<div class="sensei-rule">${icon("info", 13)}<span>遠征に出なかった団員は、遠征経験の<b>80%</b>の訓練経験を得ます（遠征メンバーは遠征の経験だけ）。在籍師範のうち最も相性の良い1人が指導し、<b>指導力 +${SENSEI_SKILL_MIN}〜${SENSEI_SKILL_MAX}%</b>に、相性（一致する特性1つにつき<b>+5%</b>）が上乗せされ、指導力が高いほど経験値が増えます。追加で師範がいると限界突破訓練ができ、<b>ギルドメンバー全員に効果があります</b>（Lv.20の団員は遠征メンバーを含めて限界突破経験値を獲得）。「限界突破指南」など限界突破の特性を持つ師範がいると、限界突破訓練の経験値がさらに増えます。</span></div>`;
   const hiredHtml = `<div class="sensei-sub">${icon("shield", 13)} 在籍中の師範</div><div class="sensei-grid">` +
     hired.map(t => senseiCardHTML(t, "hired")).join("") +
     Array.from({ length: Math.max(0, cap - hired.length) }).map(() => `<div class="sensei-card sensei-empty"><div class="s-empty-t">師範の席（空き）</div><div class="xs muted">下の候補から雇うか、引退する元団員にオファーを出せます。</div></div>`).join("") +
@@ -6255,9 +6718,22 @@ function senseiTrainingReportHTML(rep) {
   const tr = rep && rep.training;
   if (!tr) return "";
   const list = tr.list || [];
-  const rows = list.map(t => { const eff = t.effSkill != null ? t.effSkill : (t.skill || 0) + (t.matches || 0) * SENSEI_TRAIT_MATCH_BONUS * 100; return `<div class="train-row"><b>${esc(t.name)}</b><span class="train-xp">+${fmt(t.xp)} XP${t.levels ? `　Lv.${t.lvBefore}→Lv.${t.lvAfter}` : ""}</span><span class="xs muted">${t.sensei ? `師範：${esc(t.sensei)}（${t.matches ? `指導力 +${t.skill}%＋相性${t.matches}×5%＝+${eff}%` : `指導力 +${t.skill}%`}）` : "師範なし"}</span></div>`; }).join("");
+  const limitList = tr.limitList || [];
+  const rows = list.map(t => {
+    const eff = t.effSkill != null ? t.effSkill : (t.skill || 0) + (t.matches || 0) * SENSEI_TRAIT_MATCH_BONUS * 100;
+    const brk = t.limitBreaks ? `　限界突破 ${t.limitAfter != null ? t.limitAfter : ""}/${LIMIT_BREAK_MAX}（${esc(t.limitStat || "")}+1）` : "";
+    return `<div class="train-row"><b>${esc(t.name)}</b><span class="train-xp">+${fmt(t.xp)} XP${t.levels ? `　Lv.${t.lvBefore}→Lv.${t.lvAfter}` : ""}${brk}</span><span class="xs muted">${t.sensei ? `師範：${esc(t.sensei)}（${t.matches ? `指導力 +${t.skill}%＋相性${t.matches}×5%＝+${eff}%` : `指導力 +${t.skill}%`}）` : "師範なし"}</span></div>`;
+  }).join("");
+  const limitRows = limitList.map(t => {
+    const eff = t.effSkill != null ? t.effSkill : (t.skill || 0) + (t.matches || 0) * SENSEI_TRAIT_MATCH_BONUS * 100;
+    const brk = t.limitBreaks ? `　限界突破 ${t.lbAfter != null ? t.lbAfter : ""}/${LIMIT_BREAK_MAX}（${esc(t.limitStat || "")}+1）` : "";
+    return `<div class="train-row train-row-limit"><b>${esc(t.name)}</b><span class="train-xp">+${fmt(t.xp)} 限界突破XP${brk}</span><span class="xs muted">${t.sensei ? `追加師範：${esc(t.sensei)}（${t.matches ? `指導力 +${t.skill}%＋相性${t.matches}×5%＝+${eff}%` : `指導力 +${t.skill}%`}）` : "追加師範なし"}</span></div>`;
+  }).join("");
+  const lbBonusTxt = tr.limitBonus ? `　／　師範特性「${esc(tr.limitBonusName || "限界突破")}」＋${tr.limitBonus}%` : "";
+  const limitHtml = limitList.length ? `<div class="train-limit-block"><div class="train-limit-head">${icon("spark", 13)} 限界突破訓練（追加の師範 ／ Lv.20の団員全員）</div><div class="small muted" style="margin-bottom:6px">追加で師範がいるため、遠征メンバーを含むLv.20の団員全員が限界突破訓練を受けました（基準 ${fmt(tr.limitBase != null ? tr.limitBase : tr.base)} XP${lbBonusTxt}）。</div>${limitRows}</div>` : "";
   return `<div class="report-section train-report"><h4>${icon("swords", 14)} 修練場の訓練（遠征に出なかった団員）</h4>
     ${list.length ? `<div class="small muted" style="margin-bottom:6px">遠征経験の${Math.round(SENSEI_TRAIN_BASE * 100)}%が訓練経験として入ります（基準 ${fmt(tr.base)} XP）。</div>${rows}` : `<div class="small muted">遠征に出なかった在籍団員はいませんでした。</div>`}
+    ${limitHtml}
   </div>`;
 }
 function senseiOffersReportHTML(se) {
@@ -6384,8 +6860,11 @@ function pageHome() {
   const sortedRecent = state.chronicle.slice(-4).reverse();
   const alerts = [];
   if (state.gameOver) alerts.push(`<div class="alert-strip">${icon("alert", 16)}<div><b>ギルドは倒産しました。</b> 設定から新しい世界を始めるか、セーブデータを読み込んでください。</div></div>`);
+  if (pendingContractCount() > 0) alerts.push(`<div class="alert-strip"><div><b>契約が切れる団員：</b>${pendingContractIds().map(id => { const a = getAdv(id); return a ? esc(a.name) : ""; }).filter(Boolean).join("、")}。交渉するか除名するかを決めてください。<button class="btn btn-sm btn-primary" style="margin-left:8px" data-action="open_contract_negotiation">${icon("scroll", 13)}交渉する</button></div></div>`);
+  const trainingList = trainingRecruitList();
+  if (trainingList.length) alerts.push(`<div class="alert-strip info">${icon("users", 16)}<div><b>${trainingRecruitPlaceName()}：</b>${state.year}年の入団申し込み候補生が${trainingList.length}人います。有望な新人を契約金なしでギルドに入団させられます。<button class="btn btn-sm btn-primary" style="margin-left:8px" data-action="open_training_recruits">${icon("users", 13)}候補生を見る</button></div></div>`);
   if (injured.length) alerts.push(`<div class="alert-strip">${icon("heart", 16)}<div>療養中の団員が${injured.length}名います（${injured.map(a => `${esc(a.name)}・残${a.injury.weeks}週`).join("、")}）。治療するかパーティーから外してください。</div></div>`);
-  if (expiring.length) alerts.push(`<div class="alert-strip info">${icon("scroll", 16)}<div>契約が残り1季の団員が${expiring.length}名います（${expiring.map(a => esc(a.name)).join("、")}）。シーズン終了時に残留交渉が行われます。</div></div>`);
+  if (expiring.length) alerts.push(`<div class="alert-strip info">${icon("scroll", 16)}<div>契約が残り1季の団員が${expiring.length}名います（${expiring.map(a => esc(a.name)).join("、")}）。シーズン終了時に契約交渉のウインドウが開き、交渉するか除名するかを選びます。</div></div>`);
   if (state.gold < 0) alerts.push(`<div class="alert-strip">${icon("coins", 16)}<div>資金が赤字です（${fmt(state.gold)}G）。週次収支は${signed(proj.net)}G。遠征で稼ぐか、後援者を探しましょう。</div></div>`);
   const ddNow = state.tournament;
   if (ddNow && !ddNow.done) {
@@ -6438,7 +6917,7 @@ function pageHome() {
         </section>
         <section class="card mt16">
           <div class="card-head"><h3>${icon("shield", 16)} 出撃パーティー</h3><button class="btn btn-sm btn-ghost" data-action="nav" data-tab="party" style="margin-left:auto">編成する</button></div>
-          ${party.length ? `<div class="party-mini-row">${party.map(a => `<button class="party-mini" data-action="open_adv" data-id="${a.id}">${portraitSVG(a, 36)}<div class="grow"><div class="n">${esc(a.given)}${genderMarkHTML(a)}</div><div class="c">Lv.${a.level} ${CLASSES[a.cls].name}${a.injury && a.injury.weeks > 0 ? "・療養中" : ""}</div></div></button>`).join("")}</div>` : `<div class="empty"><b>パーティーが空です</b><div class="small">冒険者を最大${partyCap()}人まで配置してください。</div></div>`}
+          ${party.length ? `<div class="party-mini-row">${party.map(a => `<button class="party-mini${a.injury && a.injury.weeks > 0 ? " injured" : ""}" data-action="open_adv" data-id="${a.id}">${portraitSVG(a, 36)}<div class="grow"><div class="n">${leaderStarHTML(a)}${esc(a.given)}${genderMarkHTML(a)}</div><div class="c">Lv.${a.level} ${CLASSES[a.cls].name}${a.injury && a.injury.weeks > 0 ? "・療養中" : ""}</div></div></button>`).join("")}</div>` : `<div class="empty"><b>パーティーが空です</b><div class="small">冒険者を最大${partyCap()}人まで配置してください。</div></div>`}
         </section>
         <section class="card mt16">
           <div class="card-head"><h3>${icon("flag", 16)} ${seasonName(state.season)}の歩み（第${state.season}季）</h3><span class="more">${state.week <= 5 ? `リーグ戦 第${state.week}節` : "王国杯ウィーク"}</span></div>
@@ -6471,12 +6950,13 @@ function pageHome() {
 /* ---------- Adventurers ---------- */
 function advCardHTML(a) {
   const s = effectiveStats(a);
-  return `<button class="adv-card" data-action="open_adv" data-id="${a.id}">
+  const injured = !!(a.injury && a.injury.weeks > 0);
+  return `<button class="adv-card${injured ? " injured" : ""}" data-action="open_adv" data-id="${a.id}">
     ${a.hero ? '<span class="hero-bar"></span>' : ""}${a.injury && a.injury.weeks > 0 ? '<span class="injury-bar"></span>' : ""}
     <div class="top">${portraitSVG(a, 54)}<div class="grow">
-      <div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div>
+      <div class="nm">${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}</div>
       <div class="sub">${RACES[a.race].name}・${CLASSES[a.cls].name}　${a.age}歳</div>
-      <div class="chip-row mt4">${roleBadge(a.role)}${gradeBadge(a.potential)}${growthBadge(a)}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div>
+      <div class="chip-row mt4">${roleBadge(a.role)}${gradeBadge(a.potential)}${growthBadge(a)}${a.hero ? '<span class="badge badge-gold">英雄</span>' : ""}${a.level >= MAX_LEVEL ? `<span class="badge ${limitBreakCount(a) >= LIMIT_BREAK_MAX ? "badge-gold" : "badge-purple"}">限界突破 ${limitBreakCount(a)}/${LIMIT_BREAK_MAX}</span>` : ""}${isGuildLeader(a) ? '<span class="badge badge-gold">団長</span>' : ""}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div>
     </div></div>
     <div class="tags chip-row">${advTagListHTML(a)}${a.gen >= 2 ? `<span class="tag" style="color:#cbbcf2">第${a.gen}代</span>` : ""}</div>
     <div class="mini-stats"><div><span>LEVEL</span><b>${a.level}</b></div><div><span>HP</span><b>${s.hp}</b></div><div><span>${a.role === "dps" && a.cls === "mage" ? "魔法" : a.role === "support" ? "魔法" : "攻撃"}</span><b>${a.role === "support" || a.cls === "mage" ? s.mag : s.atk}</b></div></div>
@@ -6490,9 +6970,17 @@ function pageAdventurers() {
   const cap = rosterCap(); const payroll = all.reduce((n, a) => n + a.salary, 0);
   const filters = [["all", "すべて"], ["healthy", "元気"], ["injured", "療養中"], ["hero", "英雄"]];
   const declining = all.filter(a => isDeclining(a));
+  const leader = guildLeaderOfYear();
+  const leaderBtn = leader
+    ? `<button class="btn" data-action="open_leader_select" disabled title="団長は1年の終わりまで交代できません">${icon("crown", 15)}団長：${esc(leader.name)}</button>`
+    : `<button class="btn btn-leader" data-action="open_leader_select">${icon("crown", 15)}団長を決める</button>`;
+  const leaderBar = leader
+    ? `<div class="alert-strip info">${icon("crown", 16)}<div><b>団長：${leaderStarHTML(leader)}${esc(leader.name)}</b>　経験値獲得+5%・1年の終わりまで交代できません。</div></div>`
+    : `<div class="alert-strip info">${icon("crown", 16)}<div><b>団長がまだ決まっていません。</b> 団長は経験値獲得+5%、名前の頭に☆が付きます。1年の終わりまで交代できません。</div></div>`;
   return `<div class="page">
     <div class="page-head"><div><h2>冒険者一覧</h2><p>在籍 ${all.length}/${cap}名・週給合計 ${payroll}G・平均Lv ${all.length ? (all.reduce((n, a) => n + a.level, 0) / all.length).toFixed(1) : "-"}。Lv.18に到達すると英雄に。種族ごとの高齢ラインを超えると「衰え」となり、毎週少しずつ能力が下がります。カードを押すと能力・装備・契約を確認できます。特性は素質Aで2つ、Sで3つ手に入り、上位互換の特性・性格は金枠で表示されます。</p></div>
-      <div class="head-actions"><button class="btn" data-action="nav" data-tab="market">${icon("store", 15)}冒険者酒場</button><button class="btn btn-primary" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
+      <div class="head-actions">${leaderBtn}<button class="btn" data-action="nav" data-tab="market">${icon("store", 15)}冒険者酒場</button><button class="btn btn-primary" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
+    ${leaderBar}
     <div class="tabs">${filters.map(([k, l]) => `<button class="tab ${filter === k ? "active" : ""}" data-action="adv_filter" data-filter="${k}">${l}（${all.filter(a => k === "all" || (k === "healthy" ? !(a.injury && a.injury.weeks > 0) : k === "injured" ? !!(a.injury && a.injury.weeks > 0) : a.hero)).length}）</button>`).join("")}</div>
     ${declining.length ? `<div class="alert-strip info">${icon("alert", 16)}<div><b>衰えの時季：</b>${declining.map(a => `${esc(a.name)}（${a.age}歳）`).join("、")}。高齢のため、週に1回50％の確率でHPが、別に50％の確率でHP以外のいずれかの能力が1ずつ低下します。</div></div>` : ""}
     ${list.length ? `<div class="adv-grid">${list.map(advCardHTML).join("")}</div>` : emptyState("該当する冒険者はいません", "フィルターを切り替えるか、冒険者酒場で新しい人材を探しましょう。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
@@ -6525,7 +7013,7 @@ function pageParty() {
     </section>
     <section class="card mt16">
       <div class="card-head"><h3>${icon("users", 16)} 控えの冒険者</h3><span class="more">療養中の団員は配置できません。治療は冒険者詳細から。</span></div>
-      ${roster.length ? `<div class="avail-grid">${roster.map(a => { const hurt = a.injury && a.injury.weeks > 0; const full = party.length >= pcap; return `<div class="avail-card ${full || hurt ? "inparty" : ""}">
+      ${roster.length ? `<div class="avail-grid">${roster.map(a => { const hurt = a.injury && a.injury.weeks > 0; const full = party.length >= pcap; return `<div class="avail-card ${hurt ? "injured" : full ? "inparty" : ""}">
         ${advCardHTML(a)}
         ${full ? `<span class="xs muted avail-state">満員</span>` : hurt ? `<span class="badge badge-red avail-state">療養中</span>` : `<button class="btn btn-sm btn-primary avail-add" data-action="party_add" data-id="${a.id}" aria-label="${esc(a.name)}をパーティーに追加">${icon("plus", 11)}配置</button>`}
       </div>`; }).join("")}</div>` : emptyState("控えの冒険者はありません", "冒険者酒場で新しい人材を探すか、誰かをパーティーから外してください。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
@@ -6579,15 +7067,21 @@ function pagePrep() {
   const retreatLabel = Number(prep.retreat) === 0 ? "撤退しない" : `HP ${prep.retreat}%以下`;
   const estGold = Math.round((70 + dungeon.tier * 46) * (1 + 0.22 * (dungeon.tier - 1)) * danger.reward * (party.length >= pcap ? 1 : 0.75));
   const cupPath = brief.kind === "cup" ? getCupPath() : null;
+  const rankInfo = playerRankInfo();
+  const leagueName = DIVISION_NAMES[playerDivisionIndex()];
   return `<div class="page">
     <div class="page-head"><div><h2>遠征準備</h2><p>方針・危険度・撤退条件を決めて出撃します。探索と戦闘は自動で進み、結果は「遠征レポート」にまとめられます。</p></div>
-      <div class="head-actions"><button class="btn" data-action="nav" data-tab="dungeons">${icon("map", 15)}迷宮を変更</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}編成</button></div></div>
+      <div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="nav" data-tab="dungeons">${icon("map", 15)}迷宮を変更</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}編成</button></div></div>
     <div class="match-strip">
       ${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 38)}
       <div><div class="eyebrow">${esc(brief.label)}　／　${brief.kind === "cup" ? "王国杯 準々決勝" : `第${state.week}節`}</div><div class="m-name">${esc(state.guild.name)}</div><div class="m-sub">${party.length}人編成・週給 ${party.reduce((n, a) => n + a.salary, 0)}G</div></div>
       <span class="vs-big">VS</span>
       <div class="m-team">${brief.opp ? crestSVG(brief.opp.colors, 38) : ""}<div><div class="m-name">${esc(brief.opp ? brief.opp.name : "未定")}</div><div class="m-sub">相手戦力 ${brief.opp ? brief.opp.power : "-"}・目標スコア <b class="gold">約 ${brief.target}</b></div></div></div>
-      <span class="badge ${brief.kind === "cup" ? "badge-gold" : "badge-blue"}" style="margin-left:auto">${brief.kind === "cup" ? "王国杯" : `${DIVISION_NAMES[playerDivisionIndex()]}`}</span>
+      <div class="match-league" aria-label="現在のリーグと順位">
+        <div class="ml-item"><span class="ml-k">現在のリーグ</span><b class="ml-v">${leagueName}</b></div>
+        <div class="ml-sep" aria-hidden="true"></div>
+        <div class="ml-item"><span class="ml-k">現在順位</span><b class="ml-v gold">${rankInfo.rank}位<span class="ml-of"> / ${rankInfo.teams.length}ギルド</span></b></div>
+      </div>
     </div>
     ${shortages.length ? `<div class="alert-strip ${shortages.length === 1 && shortages[0].includes("最大") ? "info" : ""}">${icon("alert", 16)}<div>${shortages.map(s => esc(s)).join("<br>")}</div></div>` : ""}
     <div class="prep-grid">
@@ -6604,8 +7098,8 @@ function pagePrep() {
         </section>
         <section class="card mt16">
           <div class="card-head"><h3>${icon("users", 16)} 出撃メンバー</h3><button class="btn btn-sm btn-ghost" style="margin-left:auto" data-action="nav" data-tab="party">編成</button></div>
-          ${party.length ? `<div class="party-mini-row">${party.map(a => `<button class="party-mini" data-action="open_adv" data-id="${a.id}">${portraitSVG(a, 36)}<div class="grow"><div class="n">${esc(a.given)}${genderMarkHTML(a)}</div><div class="c">Lv.${a.level} ${ROLES[a.role]}${a.injury && a.injury.weeks > 0 ? "・療養中" : ""}</div></div></button>`).join("")}</div>` : emptyState("メンバーがいません", "パーティーを編成してください。", "shield")}
-          <div class="small muted mt12">装備・能力の確認は冒険者カードから。装備は「装備庫」で購入できます。</div>
+          ${party.length ? `<div class="party-mini-row">${party.map(a => `<button class="party-mini${a.injury && a.injury.weeks > 0 ? " injured" : ""}" data-action="open_adv" data-id="${a.id}">${portraitSVG(a, 36)}<div class="grow"><div class="n">${leaderStarHTML(a)}${esc(a.given)}${genderMarkHTML(a)}</div><div class="c">Lv.${a.level} ${ROLES[a.role]}${a.injury && a.injury.weeks > 0 ? "・療養中" : ""}</div></div></button>`).join("")}</div>` : emptyState("メンバーがいません", "パーティーを編成してください。", "shield")}
+          <div class="small muted mt12">装備・能力の確認は冒険者カードから。装備は「最強装備」で所持分から自動で整えられ、「装備庫」で購入できます。</div>
         </section>
         <section class="card mt16">
           <div class="card-head"><h3>${icon("target", 16)} 探索方針</h3><span class="more">戦闘中の行動と戦果に影響</span></div>
@@ -6841,7 +7335,7 @@ function pageGuilds() {
   const champions = [];
   for (let d = 0; d < 6; d++) { const top = state.divisions[d].slice().sort((a, b) => b.power - a.power)[0]; if (top) champions.push({ d, top }); }
   return `<div class="page">
-    <div class="page-head"><div><h2>他ギルド情報</h2><p>48ギルドはあなたとは独立して毎週試合を戦い、シーズンごとに所属冒険者の成長・加齢・代替わりを迎えます。各ギルドは7〜10名で編成され、リーグ決戦には所属リーグのPT人数（1部・2部は6人、3部・4部は5人、5部・6部は4人）の主戦が出場します。あなたのパーティー上限も所属リーグで決まり、現在は${partyCap()}人（${DIVISION_SHORT[playerDivisionIndex()]}）です。団員のステータスはレベル別の能力表に個性（型）・素質・職業・種族を掛け合わせた実戦値で、そのまま戦闘の強さになります。レベル帯は6部2〜3／5部4〜7／4部8〜12／3部12〜16／2部16〜18／1部18〜20で、上位リーグほど強くなります。引き抜きや引退で6〜7名になると冒険者酒場から補充し、素質の高い有望株が酒場に出ると8〜9名でも補充します。人数に余裕がある（7〜10名）うちは、素質が他の団員より低い団員を解雇することもあります。団員の「引き抜き」は高額の移籍金が必要で、成功率は同リーグ50％／1つ上25％／2つ以上上5％（格下なら75％）。偵察は上位リーグほど高くつき（1部120G〜6部15G）、偵察すると性格・特性・素質まで判明します。</p></div><div class="head-actions"><button class="btn" data-action="nav" data-tab="league">${icon("trophy", 15)}リーグ表へ</button></div></div>
+    <div class="page-head"><div><h2>他ギルド情報</h2><p>48ギルドはあなたとは独立して毎週試合を戦い、シーズンごとに所属冒険者の成長・加齢・代替わりを迎えます。各ギルドは7〜10名で編成され、リーグ決戦には所属リーグのPT人数（1部・2部は6人、3部・4部は5人、5部・6部は4人）の主戦が出場します。あなたのパーティー上限も所属リーグで決まり、現在は${partyCap()}人（${DIVISION_SHORT[playerDivisionIndex()]}）です。団員のステータスはレベル別の能力表に個性（型）・素質・職業・種族を掛け合わせた実戦値で、そのまま戦闘の強さになります。レベル帯は6部2〜3／5部4〜7／4部8〜12／3部12〜16／2部16〜18／1部18〜20で、上位リーグほど強くなります。引き抜きや引退で6〜7名になると冒険者酒場から補充し、素質の高い有望株が酒場に出ると8〜9名でも補充します。人数に余裕がある（7〜10名）うちは、素質が他の団員より低い団員を解雇することもあります。団員の「引き抜き」は高額の移籍金が必要ですが、成功率は100％で必ず引き抜けます。偵察は上位リーグほど高くつき（1部120G〜6部15G）、偵察すると性格・特性・素質まで判明します。</p></div><div class="head-actions"><button class="btn" data-action="nav" data-tab="league">${icon("trophy", 15)}リーグ表へ</button></div></div>
     <div class="tabs">${DIVISION_SHORT.map((n, d) => `<button class="tab ${d === di ? "active" : ""}" data-action="guild_div" data-div="${d}">${n}${d === playerDivisionIndex() ? "・自ギルド" : ""}</button>`).join("")}</div>
     <div class="match-strip">${icon("crown", 24)}<div><div class="eyebrow">各大陸リーグの盟主</div><div class="m-sub" style="margin-top:4px">${champions.map(c => `${DIVISION_SHORT[c.d]}：<b style="color:var(--ink2)">${esc(c.top.name)}</b>`).join("　／　")}</div></div></div>
     ${guildLevelTrendHTML(di)}
@@ -6856,22 +7350,25 @@ function candidateRivalBoxHTML(c) {
   const rivals = Array.isArray(c.rivals) ? c.rivals : [];
   if (!rivals.length) return "";
   const price = candidatePrice(c);
+  const markupPct = marketRivalMarkupPct(c);
+  const cha = traitTier(c, "charisma");
   return `<div class="rival-box">
-    <div class="rival-head">${icon("swords", 12)}<b>敵ギルドが交渉中</b><span class="badge badge-red">${rivals.length}ギルド</span></div>
+    <div class="rival-head">${icon("swords", 12)}<b>他ギルド交渉中</b><span class="badge badge-red">${rivals.length}ギルド</span></div>
     <div class="rival-chips">${rivals.map(r => `<span class="rival-chip">${esc(r.name)}<em>${DIVISION_SHORT[r.div] || ""}</em></span>`).join("")}</div>
-    <div class="rival-fee">${icon("coins", 12)}<span>交渉で高騰した契約金 <b>${fmt(c.signingFee)}G</b>／10％上乗せの <b class="gold">${fmt(price)}G</b> で雇用できます</span></div>
+    <div class="rival-fee">${icon("coins", 12)}<span>交渉で高騰した契約金 <b>${fmt(c.signingFee)}G</b>／${markupPct}％上乗せ${cha ? `${cha === 2 ? "カリスマ" : "求心力"}補正込み` : ""}の <b class="gold">${fmt(price)}G</b> で雇用できます</span></div>
   </div>`;
 }
 function candidateCardHTML(c) {
   const price = candidatePrice(c);
   const contested = (c.rivals || []).length > 0;
+  const cha = traitTier(c, "charisma");
   return `<div class="candidate-card ${c.origin && c.origin.type !== "poach" ? "legacy" : ""} ${contested ? "contested" : ""}">
-    <div class="c-top">${portraitSVG(c, 52)}<div class="grow"><div class="nm">${esc(c.name)}${genderMarkHTML(c)}</div><div class="sub">${RACES[c.race].name}・${CLASSES[c.cls].name}・${c.age}歳・Lv.${c.level}</div><div class="chip-row mt4">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">敵ギルド交渉中</span>' : ""}${c.gen >= 2 ? `<span class="badge badge-purple">第${c.gen}代</span>` : ""}</div></div></div>
+    <div class="c-top">${portraitSVG(c, 52)}<div class="grow"><div class="nm">${esc(c.name)}${genderMarkHTML(c)}</div><div class="sub">${RACES[c.race].name}・${CLASSES[c.cls].name}・${c.age}歳・Lv.${c.level}</div><div class="chip-row mt4">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">他ギルド交渉中</span>' : ""}${c.gen >= 2 ? `<span class="badge badge-purple">第${c.gen}代</span>` : ""}</div></div></div>
     ${c.origin ? `<div class="origin">${c.origin.type === "child" ? "血脈：英雄の子" : "師弟：英雄の弟子"}　${esc(c.background)}</div>` : c.freedFrom ? `<div class="origin freed">${icon("scroll", 11)}<span>${esc(c.background)}</span></div>` : `<div class="small muted mt8" style="line-height:1.6">${esc(c.background)}</div>`}
     ${candidateStats(c)}
     <div class="tags chip-row mt8">${advTagListHTML(c)}<span class="tag">信頼 ${c.loyalty}</span></div>
     ${candidateRivalBoxHTML(c)}
-    <div class="terms">週給 <b>${c.salary}G</b>　契約 <b>${c.contract}季</b>　${contested ? `契約金 <b>${fmt(c.signingFee)}G</b>＋10％＝<b class="gold">${fmt(price)}G</b>` : `契約金 <b class="gold">${fmt(price)}G</b>`}</div>
+    <div class="terms">週給 <b>${c.salary}G</b>　契約 <b>${c.contract}季</b>　${contested ? `契約金 <b>${fmt(c.signingFee)}G</b>＋${marketRivalMarkupPct(c)}％${cha ? `−${cha === 2 ? "カリスマ" : "求心力"}` : ""}＝<b class="gold">${fmt(price)}G</b>` : `契約金 <b class="gold">${fmt(price)}G</b>`}</div>
     <div class="c-foot"><button class="btn btn-sm btn-ghost" data-action="open_candidate" data-id="${c.id}">${icon("search", 13)}人物を見る</button><button class="btn btn-sm btn-primary" style="margin-left:auto" data-action="hire_adv" data-id="${c.id}" ${state.gold < price ? "disabled" : ""}>${icon("plus", 13)}雇用する</button></div>
   </div>`;
 }
@@ -6880,7 +7377,7 @@ function pageMarket() {
   const lastFin = state.financeHistory && state.financeHistory.length ? state.financeHistory[state.financeHistory.length - 1] : null;
   const tvEv = lastFin && lastFin.tavernEvent ? lastFin.tavernEvent : null;
   return `<div class="page">
-    <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。「顔ぶれを変える」は1回目30G・2回目100G・3回目500G・4回目以降1000Gで、毎週30Gに戻ります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。敵ギルドが交渉中の人材は契約金が高騰していますが、契約金＋10％で雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。候補の特性は素質Aで2つ、Sで3つ。上位互換の特性・性格は金枠で表示されます。酒場がLv.5になると、特別な常連客が訪れて祝儀や評判、団員の経験値、回復薬などの恵みをもたらすことがあります。</p></div>
+    <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。「顔ぶれを変える」は1回目30G・2回目100G・3回目500G・4回目以降1000Gで、毎週30Gに戻ります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。他ギルドが交渉中の人材は契約金が高騰していますが、素質に応じた上乗せを払えば雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。候補の特性は素質Aで2つ、Sで3つ。上位互換の特性・性格は金枠で表示されます。酒場がLv.5になると、特別な常連客が訪れて祝儀や評判、団員の経験値、回復薬などの恵みをもたらすことがあります。</p></div>
       <div class="head-actions"><button class="btn" data-action="refresh_market" title="1回目30G・2回目100G・3回目500G・4回目以降1000G（毎週30Gにリセット）">${icon("refresh", 15)}顔ぶれを変える ${fmt(marketRefreshCost())}G</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー</button></div></div>
     <div class="alert-strip info">${icon("users", 16)}<div>在籍 <b>${count}/${cap}名</b>。${count >= cap ? "団員枠が満員です。ギルド本館の拡張か、誰かの解雇が必要です。" : `あと${cap - count}名まで雇用できます。`} 酒場の設備レベルが高いほど優秀な人材が集まります。</div></div>
     ${marketLeagueLevelHTML()}
@@ -6945,16 +7442,22 @@ function pageQuests() {
 function pageFacilities() {
   const cards = FACILITIES.map(f => {
     const lv = facilityLevel(f.id), cur = facilityDef(f.id, lv), maxLv = facilityMaxLevel(f.id), next = lv < maxLv ? facilityDef(f.id, lv + 1) : null;
-    const dojo = f.id === "guildhall" ? `<div class="kv dojo-kv"><span>修練場（師範）</span><b>${hasDojo() ? `師範 ${(state.instructors || []).length}/${senseiCap()}人` : "Lv.2で併設"}</b></div>${hasDojo() ? `<div class="row mt8" style="gap:8px"><span class="xs muted grow">遠征に出なかった団員は、遠征経験の80%×(1＋師範の指導力)の訓練経験を得ます。相性の良い師範ほど指導力が上がります。</span><button class="btn btn-sm" data-action="nav" data-tab="market">${icon("users", 13)}師範を見る</button></div>` : ""}` : "";
+    const dojo = f.id === "guildhall" ? `<div class="kv dojo-kv"><span>修練場（師範）</span><b>${hasDojo() ? `師範 ${(state.instructors || []).length}/${senseiCap()}人` : "Lv.2で併設"}</b></div>${hasDojo() ? `<div class="row mt8" style="gap:8px"><span class="xs muted grow">遠征に出なかった団員は、遠征経験の80%の訓練経験を得ます（遠征メンバーは遠征の経験だけ）。在籍師範のうち最も相性の良い1人が指導し、指導力 +${SENSEI_SKILL_MIN}〜${SENSEI_SKILL_MAX}%に、相性（一致する特性1つにつき+${Math.round(SENSEI_TRAIT_MATCH_BONUS * 100)}%）が上乗せされ、指導力が高いほど経験値が増えます。追加で師範がいると限界突破訓練ができ、ギルドメンバー全員に効果があります（Lv.20の団員は遠征メンバーを含めて限界突破経験値を獲得）。「限界突破指南」など限界突破の特性を持つ師範がいると、限界突破訓練の経験値がさらに増えます。</span><button class="btn btn-sm" data-action="nav" data-tab="market">${icon("users", 13)}師範を見る</button></div>` : ""}` : "";
     const qd = f.id === "questdesk" ? `<div class="kv dojo-kv"><span>街のクエスト掲載中</span><b>${(state.cityQuests || []).filter(q => q && !q.assigned).length} / ${questDeskSlots()}件</b></div><div class="kv"><span>受付所の売上</span><b class="green">+${fmt(questDeskIncome())}G/週</b></div><div class="row mt8" style="gap:8px;align-items:center"><span class="xs muted grow">毎週1〜2件の新しい依頼が届きます（1週間100〜150G・2週間180〜220G・3週間270〜310G）。派遣中の依頼は掲載枠を占有しません。</span><button class="btn btn-sm" data-action="nav" data-tab="quests">${icon("scroll", 13)}依頼を見る</button></div>` : "";
     const inf = f.id === "infirmary" ? `<div class="kv dojo-kv"><span>遠征に持ち込める回復薬</span><b>${potionCarryCap()}個</b></div><div class="xs muted">決戦で倒れた団員の怪我は、基本${Math.round(DOWNED_INJURY_BASE * 100)}%から生還率${Math.round(infirmarySurvival() * 100)}%を引いた確率（${Math.round(downedInjuryChance() * 100)}%）で抽選されます（どんなに生還率が高くても最低${Math.round(DOWNED_INJURY_MIN * 100)}%）。</div><div class="xs muted" style="margin-top:3px">生還率は拡張ごとに+5%ずつ上がります（Lv.1 +0% → Lv.5 +20%）。</div><div class="xs muted" style="margin-top:3px">療養週数：${MAJOR_INJURY_NAMES.map(n => `${n}${INJURY_WEEKS[n]}週`).join("／")}（罠の傷・祭壇の呪い2週）。不屈の肉体と療養所Lv.5で各1週短縮。王都の療養院への投資でもさらに1週短縮。</div>` : "";
     const chp = f.id === "chapel" ? `<div class="kv dojo-kv"><span>今週のお布施</span><b class="green">+${fmt(chapelOffering())}G</b></div>` : "";
     const tav = f.id === "tavern" ? `<div class="kv dojo-kv"><span>酒場の売上</span><b class="green">+${fmt(tavernIncome())}G/週</b></div><div class="xs muted">Lv.5まで拡張すると、特別な常連客が訪れることがあります。</div>` : "";
+    const train = f.id === "training" ? (() => {
+      const cap = trainingRecruitCap(), remain = trainingRecruitList().length, place = trainingRecruitPlaceName();
+      const note = lv >= 3 ? `王国民の冒険者を目指す子どもたちの訓練場です。年の始まりに入団申し込み候補生が${cap}人リストアップされ、契約金なしで有望な新人を入団させられます。英雄の子も現れやすい設備です。` : `王国民の冒険者を目指す子どもたちが、年の始まりに入団申し込みに訪れます。契約金なしで有望な新人を入団させられます。Lv.3に拡張すると基礎訓練場が完成し、候補生が6人に増え、英雄の子も現れやすくなります（Lv.4で8人、Lv.5で10人）。`;
+      return `<div class="kv dojo-kv"><span>${place}（${state.year}年の候補生）</span><b>${remain} / ${cap}人</b></div><div class="row mt8" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="xs muted grow">${note}</span><button class="btn btn-sm" data-action="open_training_recruits">${icon("users", 13)}候補生を見る</button></div>`;
+    })() : "";
     return `<section class="card facility-card">
       <div class="card-head" style="margin-bottom:8px"><div class="facility-icon">${icon(f.icon, 19)}</div><div class="grow" style="margin-left:4px"><h3>${esc(f.name)}</h3><div class="xs muted">Lv.${lv} / ${maxLv}　維持費 ${cur.upkeep}G/週</div></div></div>
       <div class="p-desc small muted">${esc(f.desc)}</div>
       <div class="kv mt8"><span>現在の効果</span><b>${esc(cur.effect)}</b></div>
       ${next ? `<div class="kv"><span>次レベルの効果</span><b class="green">${esc(next.effect)}</b></div>` : `<div class="kv"><span>次レベル</span><b class="gold">最大まで拡張済み</b></div>`}
+      ${train}
       ${dojo}
       ${qd}
       ${inf}
@@ -6964,7 +7467,7 @@ function pageFacilities() {
     </section>`;
   }).join("");
   return `<div class="page">
-    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が5→36G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、酒場《銀の杯》を拡張すると毎週の売上が5Gずつ（10→30G）増えて酒場に並ぶ人材の質と数も上がります。Lv.5になると特別な常連客が訪れることがあります。療養所を拡張すると生還率（拡張ごとに+5%・最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
+    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.8まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12→13→14人と増える代わりに維持費が5→55G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。訓練場はLv.1から毎年2人の新人候補生が訪れ、Lv.2で4人、Lv.3で基礎訓練場が完成して6人、Lv.4で8人、Lv.5で10人に増え、英雄の子も現れやすくなります（候補生は契約金なしで入団できます）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、酒場《銀の杯》を拡張すると毎週の売上が10→20→30→50→70Gと増え、酒場に並ぶ人材の枠も5→9人に増えて質も上がります。Lv.5になると特別な常連客が訪れることがあります。療養所を拡張すると生還率（拡張ごとに+5%・最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
     <div class="facility-grid">${cards}</div>
   </div>`;
 }
@@ -7083,14 +7586,12 @@ function pageFinance() {
   const proj = weeklyProjection();
   const activeP = state.activePatrons || [];
   const offers = state.patrons || [];
-  const tier = unlockedTier();
   const ledger = state.ledger.slice(-26).reverse();
   const rows = proj.inc.map(x => `<div class="ledger-row"><span class="lbl">${esc(x.label)}</span><span class="amt green">${signed(x.amount)}G</span></div>`).join("") + proj.exp.map(x => `<div class="ledger-row"><span class="lbl">${esc(x.label)}</span><span class="amt red">${signed(-x.amount)}G</span></div>`).join("");
   const offersHTML = offers.map(p => {
-    const needTier = 7 - p.reqTier;
-    const okRep = state.reputation >= p.reqRep, okTier = tier >= needTier;
+    const okRep = state.reputation >= p.reqRep, okTier = patronLeagueMet(p);
     const met = okRep && okTier;
-    return `<div class="patron-offer"><div class="facility-icon" style="width:36px;height:36px">${icon("scroll", 17)}</div><div class="grow"><div class="p-name">${esc(p.name)} <span class="badge badge-muted">${esc(p.title)}</span> <span class="badge badge-gold">週 ${p.weekly}G</span></div><div class="p-desc">${esc(p.desc)}</div><div class="xs muted mt4">条件：評判 ${p.reqRep}以上（${okRep ? "達成" : "未達"}）・第${needTier}リーグ以上（${okTier ? "達成" : "未達"}）</div></div><button class="btn btn-sm ${met ? "btn-primary" : ""}" data-action="sign_patron" data-id="${p.id}" ${met ? "" : "disabled"}>${icon("link", 13)}契約する</button></div>`;
+    return `<div class="patron-offer"><div class="facility-icon" style="width:36px;height:36px">${icon("scroll", 17)}</div><div class="grow"><div class="p-name">${esc(p.name)} <span class="badge badge-muted">${esc(p.title)}</span> <span class="badge badge-gold">週 ${p.weekly}G</span></div><div class="p-desc">${esc(p.desc)}</div><div class="xs muted mt4">条件：評判 ${p.reqRep}以上（${okRep ? "達成" : "未達"}）・第${p.reqTier}リーグ以上（${okTier ? "達成" : "未達"}）</div></div><button class="btn btn-sm ${met ? "btn-primary" : ""}" data-action="sign_patron" data-id="${p.id}" ${met ? "" : "disabled"}>${icon("link", 13)}契約する</button></div>`;
   }).join("");
   return `<div class="page">
     <div class="page-head"><div><h2>財務管理</h2><p>毎週の遠征・休養の終了時に、収入と支出が自動で精算されます。所持金が -500G を下回るとギルドは倒産します。</p></div><div class="head-actions"><button class="btn" data-action="save_game">${icon("save", 15)}手動セーブ</button><button class="btn" data-action="open_settings">${icon("settings", 15)}データ管理</button></div></div>
@@ -7124,12 +7625,12 @@ function pageFinance() {
           <div class="card-head"><h3>${icon("link", 16)} 後援者</h3><span class="more">${activeP.length}件 契約中</span></div>
           ${activeP.length ? activeP.map(p => `<div class="patron-offer" style="margin-bottom:8px"><div class="facility-icon" style="width:34px;height:34px">${icon("check", 16)}</div><div class="grow"><div class="p-name">${esc(p.name)}</div><div class="p-desc">${esc(p.title)}・毎週 ${p.weekly}G を永続支援</div></div><span class="badge badge-green">支援中</span></div>`).join("") : `<div class="small muted" style="margin-bottom:8px">契約中の後援者はまだいません。評判とリーグ層を満たすと、毎週の安定収入を得られます。</div>`}
           <div class="divider"></div>
-          <div class="row" style="margin-bottom:8px;gap:8px"><b class="serif" style="color:var(--gold2);font-size:14px">オファー</b><span class="badge badge-blue">評判 ${state.reputation}</span><span class="badge badge-gold">第${tier}リーグ</span></div>
+          <div class="row" style="margin-bottom:8px;gap:8px"><b class="serif" style="color:var(--gold2);font-size:14px">オファー</b><span class="badge badge-blue">評判 ${state.reputation}</span><span class="badge badge-gold">第${playerDivisionIndex() + 1}リーグ</span></div>
           <div class="grid" style="gap:8px">${offersHTML || '<div class="small muted">現在オファーはありません。</div>'}</div>
         </section>
         <section class="card mt16">
           <div class="card-head"><h3>${icon("info", 16)} 財務の使い方</h3></div>
-          <div class="small muted" style="line-height:1.9">・遠征でゴールドを稼ぎ、契約金・装備・施設拡張に投資します。<br>・週給は在籍する全冒険者に毎週発生します。使わない団員は解雇も検討しましょう。<br>・後援者は評判とリーグ層が上がるほど大物と契約できます。<br>・ギルド本館・交易路・後援者は毎週の安定収入になります。</div>
+          <div class="small muted" style="line-height:1.9">・遠征でゴールドを稼ぎ、契約金・装備・施設拡張に投資します。<br>・週給は在籍する全冒険者に毎週発生します。使わない団員は解雇も検討しましょう。<br>・後援者のオファーは最大${PATRON_OFFER_COUNT}件並び、評判とリーグ層が上がるほど大物と契約できます。<br>・ギルド本館・交易路・後援者は毎週の安定収入になります。</div>
         </section>
       </div>
     </div>
@@ -7280,8 +7781,11 @@ function refreshModal() {
   if (!m) { closeModal(); return; }
   if (m.type === "adv") showAdvModal(m.id);
   else if (m.type === "candidate") showCandidateModal(m.id);
+  else if (m.type === "trainingRecruits") showTrainingRecruitsModal();
   else if (m.type === "questAssign") showQuestAssignModal(m.questId);
   else if (m.type === "report") showReportModal();
+  else if (m.type === "leaderSelect") openModal(leaderSelectHTML(), "wide");
+  else if (m.type === "contract") showContractNegotiationModal(m.after);
   else if (m.type === "settings") showSettingsModal();
   else if (m.type === "guild") showGuildModal(m.id, m.div);
   else if (m.type === "poach") showPoachModal(m.teamId, m.memberId, m.div);
@@ -7293,6 +7797,8 @@ function refreshModal() {
 function trainCost(adv) { return 45 + adv.level * 10; }
 function treatCost(adv) { return adv.injury ? Math.max(0, 35 + adv.injury.weeks * 14 - INFIRM_TREAT[facilityIdx("infirmary")]) : 0; }
 function renewCost(adv) { return round5(adv.salary * 1.5); }
+function renewNextSalary(adv) { return Math.max(10, round5(adv.salary * 1.05)); }
+function renewNextContract(adv) { return Math.max(4, Math.max(0, adv.contract || 0) + 2); }
 
 /* ---------- Adventurer detail ---------- */
 function showAdvModal(id) {
@@ -7305,7 +7811,21 @@ function advModalHTML(a) {
   const s = effectiveStats(a);
   const active = a.status === "active";
   const inParty = state.party.includes(a.id);
-  const xpPct = Math.min(100, Math.round(a.xp / Math.max(1, a.xpNext) * 100));
+  const atMaxLevel = a.level >= MAX_LEVEL;
+  const lbCount = limitBreakCount(a);
+  const lbMaxed = atMaxLevel && lbCount >= LIMIT_BREAK_MAX;
+  const lbNeed = limitBreakNeed(a);
+  const lbXp = lbMaxed ? 0 : Math.max(0, Number(a.limitXp) || 0);
+  const xpPct = atMaxLevel
+    ? (lbMaxed ? 100 : Math.min(100, Math.round(lbXp / Math.max(1, lbNeed) * 100)))
+    : Math.min(100, Math.round(a.xp / Math.max(1, a.xpNext) * 100));
+  const lbStat = limitBreakStatName(a);
+  const xpDetail = atMaxLevel
+    ? (lbMaxed
+      ? `限界突破 ${LIMIT_BREAK_MAX}/${LIMIT_BREAK_MAX}（カンスト）　／　限界突破経験値 満タン`
+      : `限界突破 ${lbCount}/${LIMIT_BREAK_MAX}　／　限界突破経験値 ${fmt(lbXp)} / ${fmt(lbNeed)}（${xpPct}%）　／　次回：${lbStat}+1`)
+    : `経験値 ${fmt(a.xp)} / ${fmt(a.xpNext)}（${xpPct}%）`;
+  const trainNote = a.injury ? "療養中は訓練不可" : atMaxLevel ? (lbMaxed ? "限界突破は最大（カンスト）" : `Lv.20の限界突破経験値を獲得（${lbStat}+1）`) : (a.hero ? "遠征と訓練で経験値を獲得" : `Lv.${HERO_LEVEL}で英雄に`);
   const stats = STAT_KEYS.map(k => {
     const bonus = (s[k] || 0) - (a.base[k] || 0);
     return `<div class="stat-box" title="${STAT_NAMES[k]}"><div class="k">${STAT_NAMES[k]}</div><div class="v">${s[k]}${bonus > 0 ? `<small class="green" style="font-size:10px"> +${bonus}</small>` : ""}</div></div>`;
@@ -7319,9 +7839,9 @@ function advModalHTML(a) {
     </div>`;
   }).join("");
   const services = active ? `<div class="service-grid">
-      <div class="service-card"><div class="row"><b>${icon("swords", 14)} 訓練する</b><span class="badge badge-gold" style="margin-left:auto">${trainCost(a)}G</span></div><div class="xs muted mt4">修練場で鍛え、経験値を獲得（${a.injury ? "療養中は訓練不可" : `Lv.${HERO_LEVEL}で英雄に`}）。</div><button class="btn btn-sm btn-block mt8" data-action="train_adv" data-id="${a.id}" ${a.injury || state.gold < trainCost(a) || a.level >= MAX_LEVEL ? "disabled" : ""}>${a.level >= MAX_LEVEL ? "最大レベル" : "訓練する"}</button></div>
+      <div class="service-card"><div class="row"><b>${icon("swords", 14)} 訓練する</b><span class="badge badge-gold" style="margin-left:auto">${trainCost(a)}G</span></div><div class="xs muted mt4">修練場で鍛え、経験値を獲得（${trainNote}）。</div><button class="btn btn-sm btn-block mt8" data-action="train_adv" data-id="${a.id}" ${a.injury || state.gold < trainCost(a) || lbMaxed ? "disabled" : ""}>${lbMaxed ? "限界突破 カンスト" : "訓練する"}</button></div>
       <div class="service-card"><div class="row"><b>${icon("heart", 14)} 治療する</b><span class="badge ${a.injury ? "badge-red" : "badge-muted"}" style="margin-left:auto">${a.injury ? treatCost(a) + "G" : "不要"}</span></div><div class="xs muted mt4">${a.injury ? `${esc(a.injury.name)}（残${a.injury.weeks}週）を即座に完治。` : "現在、治療が必要な怪我はありません。"}</div><button class="btn btn-sm btn-block mt8" data-action="treat_adv" data-id="${a.id}" ${!a.injury || state.gold < treatCost(a) ? "disabled" : ""}>${a.injury ? "治療する" : "健康"}</button></div>
-      <div class="service-card"><div class="row"><b>${icon("scroll", 14)} 契約更新</b><span class="badge badge-gold" style="margin-left:auto">${renewCost(a)}G</span></div><div class="xs muted mt4">残${a.contract}季 → 4季に延長し、忠誠心+6（給与+5%）。季に1回まで。</div><button class="btn btn-sm btn-block mt8" data-action="renew_adv" data-id="${a.id}" ${state.gold < renewCost(a) || a.lastRenewKey === state.year + "-" + state.season ? "disabled" : ""}>${a.lastRenewKey === state.year + "-" + state.season ? "今季更新済み" : "契約を更新"}</button></div>
+      <div class="service-card"><div class="row"><b>${icon("scroll", 14)} 契約更新</b><span class="badge badge-gold" style="margin-left:auto">${renewCost(a)}G</span></div><div class="xs muted mt4">現在の週給 <b class="gold">${fmt(a.salary)}G</b>（更新後 <b style="color:var(--ink)">${fmt(renewNextSalary(a))}G</b>）</div><div class="xs muted mt4">残${a.contract}季 → ${renewNextContract(a)}季に延長し、忠誠心+6（給与+5%）。季に1回まで。</div><button class="btn btn-sm btn-block mt8" data-action="renew_adv" data-id="${a.id}" ${state.gold < renewCost(a) || a.lastRenewKey === state.year + "-" + state.season ? "disabled" : ""}>${a.lastRenewKey === state.year + "-" + state.season ? "今季更新済み" : "契約を更新"}</button></div>
       <div class="service-card"><div class="row"><b>${icon("x", 14)} 解雇する</b><span class="badge badge-red" style="margin-left:auto">違約金 ${fmt(a.salary * 2)}G</span></div><div class="xs muted mt4">ギルドから退団させます。装備は装備庫へ返却されます。</div><button class="btn btn-sm btn-block btn-danger mt8" data-action="ask_fire" data-id="${a.id}">解雇する</button></div>
     </div>` : `<div class="death-card">${a.status === "dead" ? `<div class="dc-name">${icon("skull", 14)} 永眠</div><div class="dc-text">${a.death ? `${dateStr(a.death)}、${esc(a.death.dungeonName)}の${esc(a.death.killer)}との戦いで命を落とした。享年${a.age}。` : ""}</div>` : a.status === "retired" ? `<div class="dc-name">${icon("feather", 14)} 現役引退</div><div class="dc-text">${a.retired ? `王国暦${a.retired.year}年 第${a.retired.season}季、${a.retired.age}歳で引退。${esc(a.retired.reason)}。` : ""}</div>` : `<div class="dc-name">退団</div><div class="dc-text">${a.departed ? `王国暦${a.departed.year}年 第${a.departed.season}季、${esc(a.departed.reason)}により退団。` : "この冒険者はギルドを去った。"}</div>`}</div>`;
   const rels = Object.values(state.relations || {}).filter(r => (r.a === a.id || r.b === a.id) && (r.meetings > 0 || (r.flags && Object.keys(r.flags).length)));
@@ -7330,20 +7850,22 @@ function advModalHTML(a) {
     return `<div class="row small" style="gap:8px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><span class="grow">${esc(other.name)}${genderMarkHTML(other)}</span><span class="badge badge-muted">${relationLabel(r, r.a, r.b)}</span><span class="xs muted">友${Math.round(r.friend)} 信${Math.round(r.trust)} 確${Math.round(r.rival)} 恋${Math.round(r.love)}</span></div>`;
   }).join("");
   const history = chronicleFor(a.id).slice(-4).reverse();
-  return `${modalHeader(`${esc(a.name)}${genderMarkHTML(a)}`, `${RACES[a.race].name}・${CLASSES[a.cls].name}（${ROLES[a.role]}）／ ${a.age}歳・第${a.gen || 1}代`)}
+  const partyToggleBtn = (cls) => active ? `<button class="${cls} ${inParty ? "" : "btn-primary"}" data-action="adv_toggle_party" data-id="${a.id}">${icon("shield", 14)}${inParty ? "パーティーから外す" : "パーティーに入れる"}</button>` : "";
+  return `${modalHeader(`${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}`, `${RACES[a.race].name}・${CLASSES[a.cls].name}（${ROLES[a.role]}）／ ${a.age}歳・第${a.gen || 1}代`)}
+    <div class="adv-top-actions">${partyToggleBtn("btn btn-sm")}<button class="btn btn-sm btn-ghost" data-action="close_modal">${icon("x", 13)}閉じる</button></div>
     <div class="adv-hero">
       ${portraitSVG(a, 92)}
       <div class="grow">
-        <div class="chip-row">${roleBadge(a.role)}${gradeBadge(a.potential)}${statusBadge(a)}${growthBadge(a)}${a.hero && a.status !== "active" ? '<span class="badge badge-gold">英雄</span>' : ""}${inParty ? '<span class="badge badge-green">出撃メンバー</span>' : ""}${a.injury ? `<span class="badge badge-red">${esc(a.injury.name)} 残${a.injury.weeks}週</span>` : ""}</div>
-        <div class="row wrap mt8" style="gap:6px">${advTagListHTML(a)}<span class="tag">忠誠 ${a.loyalty}</span><span class="tag">週給 ${a.salary}G</span><span class="tag">契約 残${a.contract}季</span></div>
+        <div class="chip-row">${roleBadge(a.role)}${gradeBadge(a.potential)}${statusBadge(a)}${growthBadge(a)}${a.hero ? '<span class="badge badge-gold">英雄</span>' : ""}${isGuildLeader(a) ? '<span class="badge badge-gold">団長</span>' : ""}${inParty ? '<span class="badge badge-green">出撃メンバー</span>' : ""}${a.injury ? `<span class="badge badge-red">${esc(a.injury.name)} 残${a.injury.weeks}週</span>` : ""}</div>
+        <div class="row wrap mt8" style="gap:6px">${advTagListHTML(a)}<span class="tag">特技：${esc((CLASSES[a.cls] || {}).skill || "")}</span>${isGuildLeader(a) ? '<span class="tag" style="color:#ffe3a1">団長 経験値+5%</span>' : ""}<span class="tag">忠誠 ${a.loyalty}</span><span class="tag">週給 ${a.salary}G</span><span class="tag">契約 残${a.contract}季</span></div>
         <div class="small muted mt8" style="line-height:1.65">${esc(a.background || "")}</div>
       </div>
     </div>
     ${a.status === "active" && isDeclining(a) ? `<div class="alert-strip info mt12">${icon("alert", 15)}<div><b>衰え：</b>${a.age}歳（${RACES[a.race].name}の高齢ライン ${oldAgeOf(a)}歳）。毎週50％の確率でHPが1、別に50％の確率でHP以外のいずれかの能力が1低下します。</div></div>` : ""}
     <div class="two-col mt12">${traitInfoBoxesHTML(a)}</div>
-    <div class="report-section"><h4>${icon("star", 14)} 能力値 <span class="badge badge-muted">Lv.${a.level}</span> <span class="xs muted">潜在 ${a.potential.toFixed(2)}</span></h4>
-      <div class="progress thin" style="margin-bottom:8px"><span style="width:${xpPct}%"></span></div>
-      <div class="xs muted" style="margin-top:-4px;margin-bottom:7px">経験値 ${a.xp} / ${a.xpNext}（${xpPct}%）${a.trauma ? `　／　トラウマ：${esc(a.trauma.name)}（${STAT_NAMES[a.trauma.stat]}-${a.trauma.value}）` : ""}</div>
+    <div class="report-section"><h4>${icon("star", 14)} 能力値 <span class="badge badge-muted">Lv.${a.level}</span>${atMaxLevel ? ` <span class="badge ${lbMaxed ? "badge-gold" : "badge-purple"}">限界突破 ${lbCount}/${LIMIT_BREAK_MAX}</span>` : ""} <span class="xs muted">潜在 ${a.potential.toFixed(2)}</span></h4>
+      <div class="progress thin${atMaxLevel ? " lb-progress" : ""}" style="margin-bottom:8px"><span style="width:${xpPct}%"></span></div>
+      <div class="xs muted" style="margin-top:-4px;margin-bottom:7px">${xpDetail}${a.trauma ? `　／　トラウマ：${esc(a.trauma.name)}（${STAT_NAMES[a.trauma.stat]}-${a.trauma.value}）` : ""}</div>
       <div class="stat-table">${stats}</div>
     </div>
     <div class="report-section"><h4>${icon("shield", 14)} 装備</h4><div class="equip-list">${equipHTML}</div></div>
@@ -7351,7 +7873,7 @@ function advModalHTML(a) {
     ${rels.length ? `<div class="report-section"><h4>${icon("heart", 14)} 人間関係</h4>${relHTML}</div>` : ""}
     ${history.length ? `<div class="report-section"><h4>${icon("book", 14)} この人物の記録</h4>${history.map(e => `<div class="small" style="padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><span class="gold">${e.year}年 第${e.season}季${e.week}週</span>　<b>${esc(e.title)}</b><div class="muted" style="line-height:1.65">${esc(e.text)}</div></div>`).join("")}</div>` : ""}
     <div class="modal-actions">
-      ${active ? `<button class="btn ${inParty ? "" : "btn-primary"}" data-action="adv_toggle_party" data-id="${a.id}">${icon("shield", 15)}${inParty ? "パーティーから外す" : "パーティーに入れる"}</button>` : ""}
+      ${partyToggleBtn("btn")}
       <button class="btn btn-ghost" data-action="close_modal">閉じる</button>
     </div>`;
 }
@@ -7362,14 +7884,18 @@ function candidateModalHTML(c) {
   const stats = STAT_KEYS.map(k => `<div class="stat-box"><div class="k">${STAT_NAMES[k]}</div><div class="v">${s[k]}</div></div>`).join("");
   const price = candidatePrice(c);
   const contested = (c.rivals || []).length > 0;
+  const markupPct = marketRivalMarkupPct(c);
+  const markedPrice = contested ? round5(c.signingFee * (1 + markupPct / 100)) : c.signingFee;
+  const chaTier = traitTier(c, "charisma");
   return `${modalHeader(`${esc(c.name)}${genderMarkHTML(c)}`, `${RACES[c.race].name}・${CLASSES[c.cls].name}（${ROLES[c.role]}）／ ${c.age}歳・第${c.gen || 1}代`)}
-    <div class="adv-hero">${portraitSVG(c, 88)}<div class="grow"><div class="chip-row">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">敵ギルド交渉中</span>' : ""}${c.origin ? `<span class="badge badge-purple">${c.origin.type === "child" ? "英雄の血脈" : "英雄の弟子"}</span>` : ""}</div><div class="row wrap mt8" style="gap:6px">${advTagListHTML(c)}<span class="tag">忠誠 ${c.loyalty}</span></div><div class="small muted mt8" style="line-height:1.65">${esc(c.background || "")}</div></div></div>
+    <div class="adv-hero">${portraitSVG(c, 88)}<div class="grow"><div class="chip-row">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">他ギルド交渉中</span>' : ""}${c.origin ? `<span class="badge badge-purple">${c.origin.type === "child" ? "英雄の血脈" : "英雄の弟子"}</span>` : ""}</div><div class="row wrap mt8" style="gap:6px">${advTagListHTML(c)}<span class="tag">特技：${esc((CLASSES[c.cls] || {}).skill || "")}</span><span class="tag">忠誠 ${c.loyalty}</span></div><div class="small muted mt8" style="line-height:1.65">${esc(c.background || "")}</div></div></div>
     ${c.origin ? `<div class="info-quote mt12">${c.origin.type === "child" ? "英雄の血を引き、高い素質と家名を受け継いでいる。" : "英雄に師事し、その技と心を受け継いでいる。"}雇用すると家系図に記録されます。</div>` : ""}
     ${candidateRivalBoxHTML(c)}
     <div class="two-col mt12">${traitInfoBoxesHTML(c)}</div>
     <div class="report-section"><h4>${icon("star", 14)} 能力値 <span class="badge badge-muted">Lv.${c.level}</span> <span class="xs muted">潜在 ${c.potential.toFixed(2)}</span></h4><div class="stat-table">${stats}</div></div>
     <div class="report-section"><h4>${icon("scroll", 14)} 雇用条件</h4>
-      ${contested ? `<div class="kv"><span>敵ギルドの交渉で高騰した契約金</span><b class="gold">${fmt(c.signingFee)}G</b></div><div class="kv"><span>上乗せ（＋10％）</span><b>+${fmt(price - c.signingFee)}G</b></div>` : ""}
+      ${contested ? `<div class="kv"><span>他ギルドの交渉で高騰した契約金</span><b class="gold">${fmt(c.signingFee)}G</b></div><div class="kv"><span>上乗せ（＋${markupPct}％）</span><b>+${fmt(markedPrice - c.signingFee)}G</b></div>` : ""}
+      ${contested && chaTier && markedPrice > price ? `<div class="kv"><span>${chaTier === 2 ? "カリスマ" : "求心力"}による軽減</span><b>-${fmt(markedPrice - price)}G</b></div>` : ""}
       <div class="kv"><span>契約金（支払い額）</span><b class="gold">${fmt(price)}G</b></div>
       <div class="kv"><span>週給</span><b>${c.salary}G</b></div>
       <div class="kv"><span>契約期間</span><b>${c.contract}季</b></div>
@@ -7382,6 +7908,45 @@ function showCandidateModal(id) {
   if (!c) { view.modal = null; closeModal(); return; }
   view.modal = { type: "candidate", id };
   openModal(candidateModalHTML(c), "wide");
+}
+
+/* ---------- 訓練場の入団申し込み候補生 ---------- */
+function trainingRecruitCardHTML(c) {
+  const child = !!(c.origin && c.origin.type === "child");
+  const full = activeAdvs().length >= rosterCap();
+  return `<div class="candidate-card training-recruit-card${child ? " legacy" : ""}">
+    <div class="c-top">${portraitSVG(c, 48)}<div class="grow"><div class="nm">${esc(c.name)}${genderMarkHTML(c)}</div><div class="sub">${esc((RACES[c.race] || {}).name || "")}・${esc((CLASSES[c.cls] || {}).name || "")} ／ ${c.age}歳・Lv.${c.level}</div></div></div>
+    <div class="chip-row mt8">${gradeBadge(c.potential)}${roleBadge(c.role)}${growthBadge(c)}${child ? '<span class="badge badge-purple">英雄の子</span>' : ""}</div>
+    <div class="tags chip-row mt8">${advTagListHTML(c)}</div>
+    ${child ? `<div class="origin">${esc(c.background || "")}</div>` : `<div class="xs muted mt8" style="line-height:1.6">${esc(c.background || "")}</div>`}
+    ${candidateStats(c)}
+    <div class="terms">週給 <b>${c.salary}G</b>　契約 <b>${c.contract}季</b>　契約金 <b class="gold">なし</b></div>
+    <div class="c-foot"><span class="xs muted grow">${full ? "団員枠が一杯です" : child ? "英雄の血を引く新人" : "王国の新人候補生"}</span><button class="btn btn-sm btn-primary" style="margin-left:auto" data-action="hire_training_recruit" data-id="${c.id}" ${full || state.gameOver ? "disabled" : ""}>${icon("plus", 13)}入団させる</button></div>
+  </div>`;
+}
+function trainingRecruitsHTML() {
+  const lv = facilityLevel("training");
+  const cap = trainingRecruitCap();
+  const list = trainingRecruitList().slice().sort((a, b) => ((b.potential || 0) - (a.potential || 0)) || ((a.age || 0) - (b.age || 0)));
+  const heroCount = list.filter(c => c && c.origin && c.origin.type === "child").length;
+  const full = activeAdvs().length >= rosterCap();
+  const place = trainingRecruitPlaceName();
+  const nextNote = lv < 2 ? "Lv.2で4人、Lv.3で基礎訓練場が完成して6人、Lv.4で8人、Lv.5で10人に増え、英雄の子も現れやすくなります。" : lv < 3 ? "Lv.3で基礎訓練場が完成して6人、Lv.4で8人、Lv.5で10人に増え、英雄の子も現れやすくなります。" : lv < 4 ? "Lv.4に拡張すると8人、Lv.5で10人に増え、英雄の子もさらに現れやすくなります。" : lv < 5 ? "Lv.5に拡張すると10人に増え、英雄の子もさらに現れやすくなります。" : "今年の候補生は最大の10人です。";
+  return `${modalHeader(`${icon("users", 18)} ${place} ― ${state.year}年の入団申し込み候補生`, `王国民の冒険者を目指す子どもたちの訓練所 ／ 訓練場Lv.${lv}（候補生${cap}人）`)}
+    <div class="info-quote mt10" style="line-height:1.8">${place}から、${state.year}年の入団申し込みが届いています。駆け出しの新人（${TRAINING_RECRUIT_AGES[0]}〜${TRAINING_RECRUIT_AGES[1]}歳・Lv.1）の中から、有望な新人を契約金なしでギルドに入団させられます。${heroCount ? `今年は英雄の子が${heroCount}人含まれています。` : ""}<br>${nextNote}新しい候補生は新年の始まりにリストアップされます。</div>
+    <div class="training-recruit-summary"><span class="badge badge-gold">${state.year}年の候補生 ${list.length}/${cap}人</span>${heroCount ? `<span class="badge badge-purple">英雄の子 ${heroCount}人</span>` : ""}<span class="badge ${full ? "badge-red" : "badge-muted"}">団員枠 ${activeAdvs().length}/${rosterCap()}名</span><span class="badge badge-green">契約金なし</span></div>
+    ${list.length ? `<div class="market-grid training-recruit-grid mt12">${list.map(trainingRecruitCardHTML).join("")}</div>` : `<div class="empty mt12">${icon("users", 30)}<b>今年の候補生は全員入団しました</b><div class="small">新しい候補生は新年の始まりにリストアップされます。</div></div>`}
+    <div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
+}
+function showTrainingRecruitsModal() {
+  view.modal = { type: "trainingRecruits" };
+  openModal(trainingRecruitsHTML(), "wide");
+}
+function trainingRecruitsReportHTML(se) {
+  const t = se && se.trainingRecruits;
+  if (!t || !t.count) return "";
+  const place = facilityLevel("training") >= 3 ? "基礎訓練場" : "訓練場";
+  return `<div class="alert-strip info mt8">${icon("users", 15)}<div><b>${place}：</b>${t.year}年の入団申し込み候補生が${t.count}人リストアップされました${t.heroChildren ? `（英雄の子${t.heroChildren}人）` : ""}。施設管理の訓練場から確認できます。</div></div>`;
 }
 
 /* ---------- City quest dispatch ---------- */
@@ -7449,6 +8014,94 @@ function tavernEventHTML(fin) {
   if (!ev) return "";
   return `<div class="alert-strip info mt12">${icon(ev.icon || "store", 15)}<div><b>特別な常連客：${esc(ev.name)}</b>　${esc(ev.text || "")}</div></div>`;
 }
+function leaderChoiceHTML(a, compact, disabled) {
+  return `<button class="leader-choice" data-action="choose_leader" data-id="${a.id}" ${disabled ? "disabled" : ""}>${portraitSVG(a, compact ? 32 : 40)}<div class="grow"><b>${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}</b><div class="xs muted">Lv.${a.level}・${esc(CLASSES[a.cls].name)}（${ROLES[a.role]}）${a.injury && a.injury.weeks > 0 ? "・療養中" : ""}</div></div><span class="badge badge-gold">${icon("crown", 11)}指名</span></button>`;
+}
+function leaderYearEndHTML(se) {
+  if (!se || !se.yearRolled) return "";
+  const current = guildLeaderOfYear();
+  if (current) return `<div class="alert-strip info mt12">${icon("crown", 15)}<div><b>新年の団長：${leaderStarHTML(current)}${esc(current.name)}</b>　経験値獲得+5%・次の年末まで交代できません。</div></div>`;
+  const advs = activeAdvs().slice().sort((a, b) => ((b.level || 1) - (a.level || 1)));
+  if (!advs.length) return "";
+  const prev = state.guildLeaderId ? getAdv(state.guildLeaderId) : null;
+  const prevTxt = prev && prev.status === "active" ? `昨年の団長：${esc(prev.name)}。` : "";
+  return `<div class="leader-year-box mt12">
+    <div class="row" style="gap:8px;align-items:flex-start"><div class="facility-icon" style="width:34px;height:34px;background:rgba(201,164,93,.12);border-color:rgba(201,164,93,.4);color:var(--gold2)">${icon("crown", 16)}</div><div class="grow"><b class="serif gold" style="font-size:14px">新年の団長を選ぶ</b><div class="xs muted" style="line-height:1.6;margin-top:2px">${prevTxt}団長は経験値獲得+5%、名前の頭に☆が付きます。1年の終わりまで交代できません。タップして指名してください。</div></div></div>
+    <div class="leader-choices">${advs.map(a => leaderChoiceHTML(a, true)).join("")}</div>
+  </div>`;
+}
+function leaderSelectHTML() {
+  const current = guildLeaderOfYear();
+  const advs = activeAdvs().slice().sort((a, b) => ((Number(isGuildLeader(b)) - Number(isGuildLeader(a))) || ((b.level || 1) - (a.level || 1))));
+  return `${modalHeader(`${icon("crown", 18)} ギルドの団長を決める`, "団長は経験値獲得+5%。名前の頭に☆が付き、1年の終わりまで交代できません。")}
+    ${current ? `<div class="alert-strip info mt12">${icon("check", 15)}<div><b>現在の団長：${leaderStarHTML(current)}${esc(current.name)}</b>（次の年末まで交代不可）</div></div>` : `<div class="alert-strip info mt12">${icon("crown", 15)}<div>在籍中の冒険者から1人を団長に選んでください。団長は経験値獲得が+5%になり、名前の頭に☆が付きます。</div></div>`}
+    ${advs.length ? `<div class="leader-choices mt12">${advs.map(a => leaderChoiceHTML(a, false, !!current)).join("")}</div>` : `<div class="empty"><b>選べる冒険者がいません</b><div class="small">冒険者酒場で仲間を増やしてから決めましょう。</div></div>`}
+    <div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
+}
+function showLeaderSelectModal(after) {
+  view.modal = { type: "leaderSelect", after: after || null };
+  openModal(leaderSelectHTML(), "wide");
+}
+/* ---------- Contract expiry negotiation ---------- */
+function contractModTagsHTML(a) {
+  const mods = contractNegotiationMods(a);
+  const base = `<span class="tag contract-tag-base">基本 70%</span>`;
+  const tags = mods.map(m => `<span class="tag ${m.delta >= 0 ? "tag-up" : "tag-down"}">${esc(m.label)} ${m.delta >= 0 ? "+" : ""}${Math.round(m.delta * 100)}%</span>`).join("");
+  return `<div class="row wrap contract-mods mt8" style="gap:5px">${base}${tags}</div>`;
+}
+function contractNegotiationHTML(a) {
+  const remain = pendingContractCount();
+  const opts = CONTRACT_RAISE_OPTIONS.map(opt => {
+    const info = contractNegotiationInfo(a, opt.pct);
+    const nextSalary = contractOfferSalary(a, opt.pct);
+    const rate = Math.round(info.chance * 100);
+    const rateCls = info.chance >= 0.9 ? "badge-green" : info.chance >= 0.75 ? "badge-gold" : "badge-blue";
+    const title = opt.pct ? `給与 +${opt.pct}% で交渉` : "現給与で交渉";
+    const salaryLine = opt.pct ? `週給 <b>${fmt(a.salary)}G</b> → <b class="gold">${fmt(nextSalary)}G</b>` : `週給 <b>${fmt(a.salary)}G</b> のまま`;
+    const bonusLine = opt.bonus ? `${icon("arrowUp", 11)} 給与アップで成功率 +${Math.round(opt.bonus * 100)}%` : (info.mods.length ? "特性・性格の補正を反映" : "基本成功率 70%");
+    return `<button class="contract-option" data-action="contract_negotiate" data-id="${a.id}" data-raise="${opt.pct}">
+      <div class="co-head"><b>${title}</b><span class="badge ${rateCls}">成功率 ${rate}%</span></div>
+      <div class="co-detail"><span>${salaryLine}</span><span>成功で契約 <b>2季</b></span></div>
+      <div class="co-bonus${opt.bonus ? "" : " muted"}">${bonusLine}</div>
+    </button>`;
+  }).join("");
+  return `${modalHeader(`${icon("scroll", 18)} 契約更新の交渉`, `契約が切れる団員：${esc(a.name)}${remain > 1 ? `（交渉待ち あと${remain}名）` : ""}`)}
+    <div class="contract-neg-card">
+      <div class="contract-neg-top">${portraitSVG(a, 72)}<div class="grow">
+        <div class="contract-neg-name">${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}</div>
+        <div class="small muted">${RACES[a.race].name}・${CLASSES[a.cls].name}（${ROLES[a.role]}）／ Lv.${a.level}・${a.age}歳</div>
+        <div class="chip-row mt6">${gradeBadge(a.potential)}${growthBadge(a)}${a.hero ? '<span class="badge badge-gold">英雄</span>' : ""}${isGuildLeader(a) ? '<span class="badge badge-gold">団長</span>' : ""}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div>
+      </div></div>
+      <div class="contract-terms mt10">
+        <div class="contract-term"><span>現在の週給</span><b class="gold">${fmt(a.salary)}G</b></div>
+        <div class="contract-term"><span>契約</span><b class="red">満了（残0季）</b></div>
+        <div class="contract-term"><span>忠誠心</span><b>${a.loyalty}</b></div>
+      </div>
+      ${contractModTagsHTML(a)}
+      <div class="xs muted mt8" style="line-height:1.65">基本成功率は70%。特性・性格の効果も反映されます。給与を上げるほど成功率が上がり、成功すると契約は2季に更新されます。</div>
+    </div>
+    <div class="contract-options mt12">${opts}</div>
+    <div class="contract-dismiss mt12">
+      <div class="xs muted grow" style="line-height:1.6"><b class="red">除名する</b>場合、違約金なしで退団し、装備は装備庫に返却されます。</div>
+      <button class="btn btn-sm contract-dismiss-btn" data-action="contract_dismiss" data-id="${a.id}">${icon("x", 14)}除名する</button>
+    </div>
+    <div class="xs muted mt10 contract-hint" style="text-align:center">交渉するか除名するかを選ぶと次へ進みます。</div>`;
+}
+function showContractNegotiationModal(after) {
+  const ids = pendingContractIds();
+  if (!ids.length) {
+    if (view.modal && view.modal.type === "contract") closeModal();
+    return;
+  }
+  const a = getAdv(ids[0]);
+  view.modal = { type: "contract", id: a.id, after: after || null };
+  openModal(contractNegotiationHTML(a), "wide");
+}
+function contractPendingNoteHTML(se) {
+  const list = Array.isArray(se && se.contractPending) ? se.contractPending : [];
+  if (!list.length) return "";
+  return `<div class="alert-strip info mt8">${icon("scroll", 15)}<div><b>契約が切れる団員：</b>${list.map(x => esc(x.name)).join("、")}。レポートを閉じると契約交渉のウインドウが開きます。</div></div>`;
+}
 function reportModalHTML(rep) {
   if (!rep) return `${modalHeader("遠征レポート", "まだ遠征の記録がありません")}<div class="empty">${icon("compass", 30)}<b>まだ遠征をしていません</b><div class="small">遠征準備から最初の迷宮へ挑みましょう。</div></div><div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
   if (rep.restWeek) return restReportHTML(rep);
@@ -7473,15 +8126,18 @@ function reportModalHTML(rep) {
       </div>
       <div class="table-wrap mt12"><table class="tbl"><thead><tr><th class="num">順位</th><th>ギルド</th><th class="num">勝</th><th class="num">分</th><th class="num">敗</th><th class="num">勝点</th></tr></thead><tbody>${se.standings.map((t, i) => `<tr class="${t.isPlayer ? "me" : ""}"><td class="num">${i + 1}</td><td><div class="teamcell"><b>${esc(t.name)}</b></div></td><td class="num">${t.w}</td><td class="num">${t.d}</td><td class="num">${t.l}</td><td class="num"><b class="gold">${t.points}</b></td></tr>`).join("")}</tbody></table></div>
       ${partyCapNoteHTML(se)}
+      ${trainingRecruitsReportHTML(se)}
       ${se.retirees.length ? `<div class="small mt12"><b class="gold">引退：</b>${se.retirees.map(r => `${esc(r.name)}（${r.age}歳・${r.note}）`).join("、")}</div>` : ""}
       ${se.departures.length ? `<div class="small mt8"><b class="red">契約満了で退団：</b>${se.departures.map(esc).join("、")}</div>` : ""}
       ${se.renewals.length ? `<div class="small mt8"><b class="green">契約更新：</b>${se.renewals.map(esc).join("、")}</div>` : ""}
+      ${contractPendingNoteHTML(se)}
       ${se.newDeclines && se.newDeclines.length ? `<div class="alert-strip info mt12">${icon("alert", 15)}<div><b>衰えの訪れ：</b>${se.newDeclines.map(d => esc(d.text)).join("　")}</div></div>` : ""}
       ${senseiOffersReportHTML(se)}
       ${se.news.length ? `<div class="mt12">${se.news.map(n => `<div class="news-item small muted">${icon("scroll", 12)} ${esc(n.text)}</div>`).join("")}</div>` : ""}
       ${dismissalReportHTML(se)}
       ${ddReportBannerHTML(se.ddTournament)}
-      <div class="small muted mt8">新しいシーズン ${state.year}年 ${seasonName(state.season)}（通算第${state.season}季）が始まりました。契約・加齢・引退・酒場とショップの更新が完了しています。</div>
+      ${leaderYearEndHTML(se)}
+      <div class="small muted mt8">新しいシーズン ${state.year}年 ${seasonName(state.season)}（通算第${state.season}季）が始まりました。${se.contractPending && se.contractPending.length ? "加齢・引退・酒場とショップの更新が完了し、契約が切れる団員との交渉待ちです。" : "契約・加齢・引退・酒場とショップの更新が完了しています。"}</div>
     </div>` : "";
   return `${modalHeader(`${resultTitle} ― ${esc(rep.dungeonName)}`, `${rep.year}年 ${seasonName(rep.season)} 第${rep.week}週 ／ ${esc(rep.envName)}・危険度「${esc(rep.dangerName)}」・方針「${esc(rep.policyName)}」`)}
     <div class="report-banner ${win ? "win" : (defeat || ld) ? "lose" : ""}">
@@ -7500,6 +8156,7 @@ function reportModalHTML(rep) {
       <div class="stat-tile"><div class="label">${icon("potion", 12)} 回復薬使用</div><div class="value">${rep.rewards.potionsUsed}<small>個</small></div></div>
     </div>
     ${rep.rewards.levels.length ? `<div class="alert-strip info mt12">${icon("arrowUp", 15)}<div><b>レベルアップ！</b> ${rep.rewards.levels.map(esc).join("　／　")}</div></div>` : ""}
+    ${(rep.rewards.limitBreaks || []).length ? `<div class="alert-strip info mt12">${icon("spark", 15)}<div><b>限界突破！</b> ${rep.rewards.limitBreaks.map(esc).join("　／　")}</div></div>` : ""}
     ${rep.rewards.items.length ? `<div class="alert-strip info mt12">${icon("gem", 15)}<div><b>入手した装備：</b>${rep.rewards.items.map((n, i) => { const d = Array.isArray(rep.rewards.drops) ? rep.rewards.drops[i] : null; return d && d.rare ? `${esc(n)} ${itemRankBadgeHTML(d)}` : esc(n); }).join("、")}　<span class="muted">（装備庫へ）</span></div></div>` : ""}
     ${deaths}${downed}${injuries}
     ${cityQuestReportHTML(rep)}
@@ -7532,7 +8189,7 @@ function partyCapNoteHTML(se) {
   return `<div class="alert-strip info mt8">${icon("users", 15)}<div>${head}。${body}</div></div>`;
 }
 function reportSeasonOnly(se) {
-  return `<div class="report-section"><h4>${icon("flag", 14)} シーズン終了</h4><div class="report-banner ${se.promoted || se.playerChampion ? "win" : se.demoted ? "lose" : ""}"><div class="score">${se.rank}<small>位</small> / 8</div><div class="desc">${se.playerChampion ? "リーグ優勝！" : se.promoted ? `${esc(se.newDivName)}へ昇格！` : se.demoted ? `${esc(se.newDivName)}へ降格…` : "残留"}　賞与 ${fmt(se.prize)}G</div></div>${partyCapNoteHTML(se)}${se.retirees.length ? `<div class="small mt8"><b class="gold">引退：</b>${se.retirees.map(r => esc(r.name)).join("、")}</div>` : ""}${se.newDeclines && se.newDeclines.length ? `<div class="alert-strip info mt8">${icon("alert", 15)}<div><b>衰えの訪れ：</b>${se.newDeclines.map(d => esc(d.text)).join("　")}</div></div>` : ""}${dismissalReportHTML(se)}${senseiOffersReportHTML(se)}${ddReportBannerHTML(se.ddTournament)}</div>`;
+  return `<div class="report-section"><h4>${icon("flag", 14)} シーズン終了</h4><div class="report-banner ${se.promoted || se.playerChampion ? "win" : se.demoted ? "lose" : ""}"><div class="score">${se.rank}<small>位</small> / 8</div><div class="desc">${se.playerChampion ? "リーグ優勝！" : se.promoted ? `${esc(se.newDivName)}へ昇格！` : se.demoted ? `${esc(se.newDivName)}へ降格…` : "残留"}　賞与 ${fmt(se.prize)}G</div></div>${partyCapNoteHTML(se)}${trainingRecruitsReportHTML(se)}${se.retirees.length ? `<div class="small mt8"><b class="gold">引退：</b>${se.retirees.map(r => esc(r.name)).join("、")}</div>` : ""}${contractPendingNoteHTML(se)}${se.newDeclines && se.newDeclines.length ? `<div class="alert-strip info mt8">${icon("alert", 15)}<div><b>衰えの訪れ：</b>${se.newDeclines.map(d => esc(d.text)).join("　")}</div></div>` : ""}${dismissalReportHTML(se)}${senseiOffersReportHTML(se)}${ddReportBannerHTML(se.ddTournament)}${leaderYearEndHTML(se)}</div>`;
 }
 /* シーズン終了レポート内の「他ギルドの解雇・異動」欄 */
 function dismissalReportHTML(se) {
@@ -7582,7 +8239,7 @@ function showGuildModal(id, div) {
   const rosterTitle = team.isPlayer ? "編成中の冒険者" : `所属冒険者（${ownLv.count}名）`;
   const scoutHint = team.isPlayer ? "" : team.scouted
     ? `<div class="small mt8"><span class="badge badge-green">偵察済み</span> <span class="muted">性格・特性・素質まで判明しています。団員の「引き抜き」で高額の移籍金を提示してスカウトできます。</span></div>`
-    : `<div class="small muted mt8">性格・特性・素質は未偵察です。「他ギルド」タブで偵察（${guildScoutCost(di)}G）すると判明します。「引き抜き」は未偵察でも実行できます（高額・成功率はリーグ次第）。</div>`;
+    : `<div class="small muted mt8">性格・特性・素質は未偵察です。「他ギルド」タブで偵察（${guildScoutCost(di)}G）すると判明します。「引き抜き」は未偵察でも実行できます（高額・必ず成功）。</div>`;
   openModal(`${modalHeader(`${crestSVG(team.colors, 36)} ${esc(team.name)}`, `${DIVISION_NAMES[di]} ／ ${esc(team.region)} ／ ${esc(team.style)}`)}
     <div class="stat-grid mt12" style="grid-template-columns:repeat(4,1fr)"><div class="stat-tile"><div class="label">現在順位</div><div class="value">${rank}<small>位</small></div></div><div class="stat-tile"><div class="label">戦力</div><div class="value">${team.power}</div></div><div class="stat-tile"><div class="label">威信</div><div class="value">${team.prestige}</div></div><div class="stat-tile"><div class="label">平均Lv</div><div class="value">${ownLv.count ? ownLv.avg.toFixed(1) : "-"}${ownLv.count ? `<small>/ 最高${ownLv.max}</small>` : ""}</div></div></div>
     <div class="report-section"><h4>${icon("info", 14)} ギルド概要</h4><div class="kv"><span>戦績</span><b>${team.played}試合 ${team.w}勝 ${team.d || 0}分 ${team.l}敗・勝点${team.points}</b></div><div class="kv"><span>創立</span><b>${team.founded}年</b></div><div class="kv"><span>王国杯優勝</span><b>${team.cupTitles || 0}回</b></div><div class="kv"><span>リーグ優勝歴</span><b>${(team.titles || []).length}回</b></div>${(team.titles || []).length ? `<div class="chip-row mt8">${team.titles.slice(-4).map(t => `<span class="badge badge-gold">${esc(t)}</span>`).join("")}</div>` : ""}</div>
@@ -7630,11 +8287,11 @@ function poachModalHTML(team, di, m) {
       </div>
     </div>
     <div class="report-section"><h4>${icon("coins", 14)} 引き抜き条件</h4>
-      <div class="kv"><span>移籍金（成功・失敗にかかわらず支払い）</span><b class="gold" style="font-size:16px">${fmt(fee)}G</b></div>
+      <div class="kv"><span>移籍金（実行時に支払い）</span><b class="gold" style="font-size:16px">${fmt(fee)}G</b></div>
       <div class="kv"><span>成功率</span><b class="${chance >= 0.5 ? "green" : chance >= 0.25 ? "gold" : "red"}">${Math.round(chance * 100)}%（${chanceLabel}）</b></div>
       <div class="kv"><span>リーグの位置</span><b>自ギルド ${DIVISION_SHORT[pd]} ／ 相手 ${DIVISION_SHORT[di]}</b></div>
       <div class="kv"><span>現在の団員枠</span><b>${activeAdvs().length} / ${rosterCap()}名</b></div>
-      <div class="small muted mt8" style="line-height:1.7">成功率：同リーグ50％／1つ上のリーグ25％／2つ以上上5％（格下のリーグなら75％）。成功すると${esc(m.name)}があなたのギルドに加わり、相手ギルドは6〜7名になると酒場から補充します。失敗しても移籍金は戻りません。</div>
+      <div class="small muted mt8" style="line-height:1.7">成功率：100％。${esc(m.name)}を確実に引き抜けます。成功するとあなたのギルドに加わり、相手ギルドは6〜7名になると酒場から補充します。</div>
       ${disabled ? `<div class="small red mt8" style="line-height:1.6">${why}</div>` : ""}
     </div>
     <div class="modal-actions"><button class="btn btn-primary" data-action="do_poach" data-team="${team.id}" data-member="${m.id}" data-div="${di}" ${disabled ? "disabled" : ""}>${icon("swap", 15)}引き抜きを実行（${fmt(fee)}G）</button><button class="btn btn-ghost" data-action="close_modal">やめる</button></div>`;
@@ -7966,6 +8623,7 @@ function thElementColor(ev, src) {
   if (/渦|水|沼/.test(lbl)) return "#6fd6f2";
   if (ev.type === "magic") return src && src.cls === "druid" ? "#9be6a8" : "#c3b2ff";
   if (src && src.cls === "bard") return "#ff9ec4";
+  if (src && src.cls === "lancer") return "#a9ece5";
   return "#ffe6b0";
 }
 function thFxPos(a) { const p = thActorPos(a); return { x: p.x, y: p.y - (a.top || 100) * th.s * (a.scale || 1) * 0.62 }; }
@@ -8041,6 +8699,12 @@ function thSlash(target, src, crit, color) {
   const sp = thActorPos(src);
   const dir = p.x >= sp.x ? 1 : -1;
   th.slashes.push({ x: p.x - dir * 8 * th.s, y: p.y, dir, born: th.clock + 96, dur: 300, crit, color: crit ? "#ffe08a" : color });
+}
+function thThrust(target, src, crit, color) {
+  const p = thFxPos(target);
+  const sp = thActorPos(src);
+  const dir = p.x >= sp.x ? 1 : -1;
+  th.thrusts.push({ x: p.x - dir * 6 * th.s, y: p.y, dir, born: th.clock + 96, dur: 240, crit, color: crit ? "#ffe08a" : color });
 }
 function thShake(amount) { th.shakeAmp = Math.max(th.shakeAmp || 0, amount); th.shakeAt = th.clock; }
 function thFlash(color, alpha) { th.flashFx = { color, alpha, born: th.clock, dur: 320 }; }
@@ -8151,6 +8815,22 @@ function thDrawFxFront(c) {
     c.beginPath(); c.arc(0, 0, R, a0, a1); c.stroke();
     c.strokeStyle = "#ffffff"; c.lineWidth = (sl.crit ? 3.2 : 2) * s; c.beginPath(); c.arc(0, 0, R, a0 + 0.12, a1 - 0.12); c.stroke();
     if (sl.crit) { c.globalAlpha *= 0.5; c.lineWidth = 3 * s; c.beginPath(); c.arc(0, 0, R + 12 * s, a0 + 0.25, a1 - 0.1); c.stroke(); }
+    c.restore();
+  }
+  // straight spear thrusts
+  if (th.thrusts && th.thrusts.length) for (const thx of th.thrusts) {
+    const p = (th.clock - thx.born) / thx.dur; if (p < 0 || p > 1) continue;
+    const e = thEaseOut(p), len = (thx.crit ? 88 : 72) * s;
+    c.save(); c.translate(thx.x, thx.y - 22 * s); c.scale(thx.dir, 1); c.globalAlpha = (1 - p) * (thx.crit ? 1 : 0.88);
+    c.lineCap = "round";
+    c.strokeStyle = thx.color; c.lineWidth = (thx.crit ? 8 : 5.5) * s * (1 - p * 0.5);
+    c.beginPath(); c.moveTo(-len * (1 - e) - 20 * s, 0); c.lineTo(16 * s, 0); c.stroke();
+    c.strokeStyle = "#ffffff"; c.lineWidth = (thx.crit ? 2.8 : 2) * s;
+    c.beginPath(); c.moveTo(-len * (1 - e) - 4 * s, 0); c.lineTo(22 * s, 0); c.stroke();
+    if (thx.crit) {
+      c.globalAlpha *= 0.55; c.lineWidth = 2.6 * s;
+      c.beginPath(); c.moveTo(-len * (1 - e) - 26 * s, -12 * s); c.lineTo(6 * s, -12 * s); c.moveTo(-len * (1 - e) - 26 * s, 12 * s); c.lineTo(6 * s, 12 * s); c.stroke();
+    }
     c.restore();
   }
   // floating numbers
@@ -8282,7 +8962,7 @@ function thDrawHero(c, a, x, y, s, t) {
   c.fillStyle = "#38271c"; c.fillRect(-17, -33 + bob, 34, 6);
   c.fillStyle = TH_GOLD; rr(c, -4, -34.5 + bob, 8, 8.5, 2); c.fill();
   // small collar / emblem
-  if (["knight", "paladin", "guardian"].includes(cls)) { c.fillStyle = TH_METAL; rr(c, -16, -67 + bob, 32, 10, 5); c.fill(); c.fillStyle = hexA("#000", 0.2); rr(c, -16, -60 + bob, 32, 3, 1.5); c.fill(); }
+  if (["knight", "paladin", "guardian", "lancer"].includes(cls)) { c.fillStyle = TH_METAL; rr(c, -16, -67 + bob, 32, 10, 5); c.fill(); c.fillStyle = hexA("#000", 0.2); rr(c, -16, -60 + bob, 32, 3, 1.5); c.fill(); }
   else { c.fillStyle = L.dark; c.beginPath(); c.moveTo(-10, -67 + bob); c.lineTo(0, -59 + bob); c.lineTo(10, -67 + bob); c.closePath(); c.fill(); }
   // shoulder pads
   c.fillStyle = L.dark; c.beginPath(); c.arc(-15, -61 + bob, 8.5, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(15, -61 + bob, 8.5, 0, Math.PI * 2); c.fill();
@@ -8298,6 +8978,19 @@ function thDrawHero(c, a, x, y, s, t) {
     c.fillStyle = bg; c.beginPath(); c.moveTo(-4, -7); c.lineTo(-4, -46); c.lineTo(0, -57); c.lineTo(4, -46); c.lineTo(4, -7); c.closePath(); c.fill();
     c.strokeStyle = "rgba(20,24,36,.5)"; c.lineWidth = 1.2; c.stroke();
     c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -46); c.strokeStyle = "rgba(255,255,255,.65)"; c.lineWidth = 1.4; c.stroke();
+    c.restore();
+  }
+  if (cls === "lancer") {
+    // long spear with a steel head and a small tassel
+    c.save(); c.translate(19, -46 + bob); c.rotate(-0.48 + Math.sin(t * 1.1) * 0.04 + wa);
+    c.strokeStyle = "#6f4b2c"; c.lineWidth = 3.6; c.lineCap = "round"; c.beginPath(); c.moveTo(0, 13); c.lineTo(0, -56); c.stroke();
+    c.strokeStyle = "#c9a56a"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-1.2, 10); c.lineTo(-1.2, -52); c.stroke();
+    c.fillStyle = TH_GOLD; rr(c, -4.5, -38, 9, 4.5, 1.5); c.fill();
+    c.fillStyle = "#c95a4a"; c.beginPath(); c.moveTo(2, -55); c.quadraticCurveTo(12, -49, 9, -38); c.quadraticCurveTo(5, -45, 0, -48); c.closePath(); c.fill();
+    const sg = c.createLinearGradient(0, -78, 0, -54); sg.addColorStop(0, "#ffffff"); sg.addColorStop(0.45, TH_METAL); sg.addColorStop(1, "#8d99ad");
+    c.fillStyle = sg; c.beginPath(); c.moveTo(0, -79); c.lineTo(8, -60); c.lineTo(0, -53); c.lineTo(-8, -60); c.closePath(); c.fill();
+    c.strokeStyle = "rgba(20,24,36,.5)"; c.lineWidth = 1.2; c.stroke();
+    c.beginPath(); c.moveTo(0, -62); c.lineTo(0, -75); c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 1.2; c.stroke();
     c.restore();
   }
   if (cls === "guardian") {
@@ -8387,6 +9080,12 @@ function thDrawHero(c, a, x, y, s, t) {
     c.fillStyle = "#8a4a68"; c.beginPath(); c.ellipse(1, hy - 10, 18, 8.5, -0.18, 0, Math.PI * 2); c.fill();
     c.fillStyle = "#d7a6bd"; c.beginPath(); c.ellipse(-6, hy - 12, 6, 4, -0.3, 0, Math.PI * 2); c.fill();
     thPoly(c, [[12, hy - 12], [26, hy - 30], [16, hy - 7]], "#fff0c2");
+  } else if (cls === "lancer") {
+    c.fillStyle = L.hair; c.beginPath(); c.arc(0, hy - 2, 14.6, Math.PI * 0.98, Math.PI * 2.02); c.fill();
+    c.beginPath(); c.arc(-9, hy - 1, 6, 0, Math.PI * 2); c.fill();
+    c.fillStyle = darken(col, .68); c.fillRect(-14, hy - 9.5, 28, 4.4);
+    c.fillStyle = TH_GOLD; rr(c, -4.5, hy - 10.2, 9, 5.2, 1.5); c.fill();
+    thPoly(c, [[-13, hy - 8], [-27, hy - 20], [-11, hy - 11]], "#bfeff2");
   } else {
     // warrior & generic: hair
     c.fillStyle = L.hair; c.beginPath(); c.arc(0, hy - 2, 14.6, Math.PI * 0.98, Math.PI * 2.02); c.fill();
@@ -8890,7 +9589,7 @@ function startTheater(report, onDone) {
     roomIdx: -1, phase: "idle", clock: 0, lastTs: null, raf: 0, speed: 2, speedIdx: 1, muted: false,
     W: 0, H: 0, dpr: 1, s: 1, portrait: false, groundY: 0, hudH: 64, heroAnchor: { x: 0, y: 0 }, enemyAnchor: { x: 0, y: 0 },
     actors: new Map(), heroes: [], enemies: [], boss: null, props: null, jackpot: null, rareFx: null,
-    anims: [], timers: [], floats: [], parts: [], projs: [], slashes: [], rings: [], banner: null, flashFx: null, shakeAmp: 0, shakeAt: -9999,
+    anims: [], timers: [], floats: [], parts: [], projs: [], slashes: [], thrusts: [], rings: [], banner: null, flashFx: null, shakeAmp: 0, shakeAt: -9999,
     clockMs: 0, queue: [], nextAt: 0, endAt: Infinity, fade: 0, onDone,
     el: { pips: root.querySelector(".th-pips"), card: root.querySelector(".th-card"), tag: root.querySelector(".th-tag"), msg: root.querySelector(".th-msg"), result: root.querySelector(".th-result"), speed: root.querySelector(".th-top [data-th='speed']"), gem: root.querySelector(".th-gem") }
   };
@@ -9013,7 +9712,7 @@ function thSetAria(extra) { if (!th) return; th.canvas.setAttribute("aria-label"
 function thStartRoom(i) {
   const entry = th.rooms[i];
   th.roomIdx = i;
-  th.anims = []; th.timers = []; th.floats = []; th.parts = []; th.projs = []; th.slashes = []; th.rings = []; th.banner = null; th.flashFx = null; th.shakeAmp = 0;
+  th.anims = []; th.timers = []; th.floats = []; th.parts = []; th.projs = []; th.slashes = []; th.thrusts = []; th.rings = []; th.banner = null; th.flashFx = null; th.shakeAmp = 0;
   th.boss = null; th.fade = 1; th.endAt = Infinity;
   th.jackpot = null; th.rareFx = null;
   th.el.card.classList.remove("show", "jackpot", "rare-drop");
@@ -9157,6 +9856,7 @@ function thFrame(ts) {
     th.projs = th.projs.filter(pr => th.clock - pr.born < pr.dur + 30);
   }
   if (th.slashes.length) th.slashes = th.slashes.filter(sl => th.clock - sl.born < sl.dur);
+  if (th.thrusts && th.thrusts.length) th.thrusts = th.thrusts.filter(thx => th.clock - thx.born < thx.dur);
   if (th.rings.length) th.rings = th.rings.filter(r => th.clock - r.born < r.dur);
   if (th.banner && th.clock - th.banner.born > th.banner.dur) th.banner = null;
   if (th.flashFx && th.clock - th.flashFx.born > th.flashFx.dur) th.flashFx = null;
@@ -9295,7 +9995,10 @@ function thPlayHit(ev, src, tgt) {
     thFloatAt(tgt, "-" + ev.dmg + (ev.crit ? "!" : ""), ev.crit ? "#ffd76a" : (tgt.side === "hero" ? "#ff8272" : "#ffffff"), ev.crit ? 31 : 23, 980, 0, { italic: !!ev.crit });
     if (ev.crit) thFloatAt(tgt, "会心の一撃", "#ffe6a6", 13, 920, 50, { stroke: "rgba(8,10,18,.9)" });
     thSpark(tgt, col, ev.crit ? 20 : 11, ev.element);
-    if (melee) thSlash(tgt, src, ev.crit, col);
+    if (melee) {
+      if (src.cls === "lancer") thThrust(tgt, src, ev.crit, col);
+      else thSlash(tgt, src, ev.crit, col);
+    }
     if (ev.type === "env") thFlash(ev.label === "灼熱" ? "#ff9b52" : ev.label === "毒霧" ? "#8fd06a" : "#e8e0d0", 0.08);
     thShake(tgt.side === "hero" ? (ev.crit ? 9 : 4) : (ev.crit ? 9 : (ev.dmg > tgt.maxHp * 0.24 ? 6 : 2.5)));
     if (ev.heal && src) { src.hp = Math.min(src.maxHp, src.hp + ev.heal); thFloatAt(src, "+" + ev.heal, "#8ff0a4", 17, 840, 80); thGlowRing(src, "#8fe3a8", 420); }
@@ -9931,7 +10634,7 @@ function ddChampionMembers(t, champ) {
   }
   const rng = (typeof deterministicRng === "function" ? deterministicRng(String((champ && champ.id) || "champ") + "|" + String((champ && champ.name) || "") + "|" + String((t && t.year) || 1)) : Math.random);
   const races = ["human", "elf", "dwarf", "beast", "lizard", "halfling"];
-  const clss = ["warrior", "knight", "ranger", "mage", "priest", "bard"];
+  const clss = ["warrior", "lancer", "knight", "ranger", "mage", "priest", "bard"];
   const out = [];
   const count = 5;
   for (let i = 0; i < count; i++) {
@@ -10071,13 +10774,14 @@ function spend(amount, label) {
 function trainAdv(id) {
   const a = getAdv(id); if (!a || a.status !== "active") return;
   if (a.injury) { showToast(`${a.name}は療養中のため訓練できません`, "bad"); return; }
-  if (a.level >= MAX_LEVEL) { showToast("すでに最大レベルです", "info"); return; }
+  if (a.level >= MAX_LEVEL && limitBreakCount(a) >= LIMIT_BREAK_MAX) { showToast("限界突破はすでに最大（カンスト）です", "info"); return; }
   const cost = trainCost(a);
   if (!spend(cost, `${a.name}の訓練費`)) return;
   const xp = Math.round((38 + a.level * 7) * trainingXpMult() * (hasCityProject("academy") ? 1.1 : 1) * mentorTrainingMult());
   const res = awardXp(a, xp, 1);
-  addActivity(`${a.name}を訓練した（経験値+${res.gained}${res.levels ? `・Lv.${a.level}に上昇` : ""}）`);
-  showToast(`${a.name}が訓練で経験値+${res.gained}${res.levels ? `、Lv.${a.level}に上がった！` : ""}`, "good");
+  const lbTxt = res.limitBreaks ? `・限界突破${res.limitBreaks}回（${res.limitStatName}+1）` : "";
+  addActivity(`${a.name}を訓練した（経験値+${res.gained}${res.levels ? `・Lv.${a.level}に上昇` : ""}${lbTxt}）`);
+  showToast(`${a.name}が訓練で経験値+${res.gained}${res.levels ? `、Lv.${a.level}に上がった！` : ""}${res.limitBreaks ? `、限界突破！${res.limitStatName}+1` : ""}`, res.limitBreaks ? "gold" : "good");
   saveGame(true);
 }
 function treatAdv(id) {
@@ -10095,12 +10799,122 @@ function renewAdv(id) {
   if (a.lastRenewKey === key) { showToast("この季はすでに契約更新済みです", "info"); return; }
   const cost = renewCost(a);
   if (!spend(cost, `${a.name}の契約更新料`)) return;
-  a.contract = Math.max(a.contract, 0) + 2; a.contract = Math.max(a.contract, 4);
-  a.salary = Math.max(10, round5(a.salary * 1.05));
+  a.contract = renewNextContract(a);
+  a.salary = renewNextSalary(a);
   a.loyalty = clamp(a.loyalty + 6, 0, 100); a.lastRenewKey = key;
+  state.contractQueue = (state.contractQueue || []).filter(x => x !== a.id);
   addActivity(`${a.name}と契約を更新した（残${a.contract}季・週給${a.salary}G）`);
   showToast(`${a.name}と契約を更新しました`, "good");
   saveGame(true);
+}
+function chooseGuildLeader(id) {
+  if (!state || state.gameOver) return false;
+  if (guildLeaderOfYear()) { showToast("団長は1年の終わりまで交代できません", "info"); return false; }
+  const a = getAdv(id);
+  if (!a || a.status !== "active") { showToast("在籍中の冒険者だけが団長になれます", "bad"); return false; }
+  const sameLeader = state.guildLeaderId === a.id && Number(state.guildLeaderYear) > 0;
+  state.guildLeaderId = a.id;
+  state.guildLeaderYear = state.year;
+  const title = sameLeader ? "団長再任" : "団長就任";
+  const verb = sameLeader ? "再び就任した" : "就任した";
+  addChronicle("leader", title, `${dateStr(state)}、${state.guild.name}の団長に${RACES[a.race].name}の${CLASSES[a.cls].name}${a.name}が${verb}。団長は1年のあいだギルドを率い、経験値の獲得が5%増える。`, { entityId: a.id });
+  addActivity(`${a.name}が団長に${sameLeader ? "再任" : "就任"}した（経験値+5%）`);
+  showToast(`${a.name}が団長に${sameLeader ? "再任" : "就任"}しました（経験値+5%）`, "gold");
+  saveGame(true);
+  return true;
+}
+function continueAfterReport() {
+  if (state && state.tournament && !state.tournament.done && state.lastReport && state.lastReport.seasonEnd && state.lastReport.seasonEnd.ddTournament) { openDdTournament(); return; }
+  view.tab = state.gameOver ? "home" : "prep"; if (state) syncPrep(); render({ top: true });
+}
+/* ---------- contract expiry negotiation ---------- */
+function leaveGuildOnContractEnd(a, mode) {
+  const se = state.lastReport && state.lastReport.seasonEnd;
+  const oldYear = se ? se.oldYear : state.year;
+  const oldSeason = se ? se.oldSeason : state.season;
+  const dismissed = mode === "dismiss";
+  const returned = archiveGear(a);
+  clearCityQuestForAdv(a.id);
+  state.party = state.party.filter(x => x !== a.id);
+  a.status = "departed";
+  a.contract = 0;
+  a.departed = { year: oldYear, season: oldSeason, reason: dismissed ? "契約満了による除名" : "契約満了（交渉決裂）" };
+  const date = dateStr({ year: oldYear, season: oldSeason, week: SEASON_WEEKS });
+  const deeds = `通算${a.expeditions || 0}回の遠征に参加し、${a.kills || 0}の敵を討った。`;
+  const gearTxt = returned.length ? `装備（${returned.join("、")}）は装備庫に返却された。` : "";
+  if (dismissed) {
+    addChronicle("retirement", `${a.name}、契約満了で除名`, `${date}、${state.guild.name}は契約満了に伴い、${RACES[a.race].name}の${CLASSES[a.cls].name}${a.name}（${a.age}歳）を除名した。${deeds}${gearTxt}`, { entityId: a.id });
+    addActivity(`${a.name}を契約満了で除名した`);
+  } else {
+    addChronicle("retirement", `${a.name}、契約満了で退団`, `${date}、${a.name}は契約更新の交渉に合意せず、${state.guild.name}を去った。${deeds}${gearTxt}`, { entityId: a.id });
+    addActivity(`${a.name}は契約交渉に失敗し、退団した`);
+  }
+  if (se) {
+    if (Array.isArray(se.contractPending)) se.contractPending = se.contractPending.filter(x => x && x.id !== a.id);
+    if (!Array.isArray(se.departures)) se.departures = [];
+    if (!se.departures.includes(a.name)) se.departures.push(a.name);
+  }
+}
+function negotiateContract(id, raisePct) {
+  if (!state || state.gameOver) return null;
+  const a = getAdv(id); if (!a || a.status !== "active") return null;
+  if (!pendingContractIds().includes(id)) return null;
+  const opt = contractRaiseOption(raisePct);
+  const info = contractNegotiationInfo(a, opt.pct);
+  const success = chance(info.chance);
+  const se = state.lastReport && state.lastReport.seasonEnd;
+  state.contractQueue = (state.contractQueue || []).filter(x => x !== id);
+  if (success) {
+    const oldSalary = a.salary;
+    a.contract = 2;
+    a.salary = contractOfferSalary(a, opt.pct);
+    a.loyalty = clamp((a.loyalty || 0) + 4, 0, 100);
+    a.lastRenewKey = state.year + "-" + state.season;
+    if (se) {
+      if (Array.isArray(se.contractPending)) se.contractPending = se.contractPending.filter(x => x && x.id !== id);
+      if (!Array.isArray(se.renewals)) se.renewals = [];
+      se.renewals.push(`${a.name}（週給${a.salary}G）`);
+    }
+    addActivity(`${a.name}との契約交渉に成功した（週給${oldSalary}G→${a.salary}G・契約2季）`);
+    showToast(`${a.name}との交渉に成功！ 週給${a.salary}Gで契約を更新しました`, "good");
+  } else {
+    leaveGuildOnContractEnd(a, "fail");
+    showToast(`${a.name}との交渉は決裂… ${a.name}はギルドを去りました`, "bad");
+  }
+  updatePlayerPower();
+  saveGame(true);
+  return { success, chance: info.chance, raisePct: opt.pct, salary: a.salary };
+}
+function dismissExpiredContract(id) {
+  if (!state || state.gameOver) return false;
+  const a = getAdv(id); if (!a || a.status !== "active") return false;
+  if (!pendingContractIds().includes(id)) return false;
+  state.contractQueue = (state.contractQueue || []).filter(x => x !== id);
+  leaveGuildOnContractEnd(a, "dismiss");
+  updatePlayerPower();
+  saveGame(true);
+  showToast(`${a.name}を契約満了で除名しました`, "info");
+  return true;
+}
+function afterContractQueue(after) {
+  if (pendingContractCount() > 0) {
+    render();
+    showContractNegotiationModal(after || null);
+    return;
+  }
+  closeModal();
+  if (after === "continue") {
+    if (state && state.lastReport && state.lastReport.seasonEnd && state.lastReport.seasonEnd.yearRolled && leaderNeedsSelection()) { showLeaderSelectModal("continue"); return; }
+    continueAfterReport();
+  } else afterStateChange();
+}
+function finishModalClose(m) {
+  if (m && m.type === "leaderSelect" && m.after === "continue") {
+    if (pendingContractCount() > 0) { showContractNegotiationModal("continue"); return; }
+    continueAfterReport();
+    return;
+  }
+  if (m && m.type === "report" && pendingContractCount() > 0) { showContractNegotiationModal(null); return; }
 }
 function fireAdv(id) {
   const a = getAdv(id); if (!a || a.status !== "active") return;
@@ -10125,9 +10939,10 @@ function upgradeFacility(id) {
   state.facilities[id] = lv + 1;
   if (id === "guildhall") refreshInstructorMarket(true);
   if (id === "questdesk") addCityQuests(1);
+  if (id === "training") ensureTrainingRecruits(false, true);
   addActivity(`${f.name}をLv.${lv + 1}に拡張した`);
   addChronicle("guild", `${f.name}を拡張`, `${dateStr(state)}、${state.guild.name}は${fmt(cost)}Gを投じて${f.name}をLv.${lv + 1}へ拡張した。${facilityDef(id, lv + 1).effect}。`);
-  showToast(`${f.name}がLv.${lv + 1}になりました`, "good");
+  showToast(id === "training" && lv + 1 === 3 ? "訓練場がLv.3になり、基礎訓練場が完成しました" : `${f.name}がLv.${lv + 1}になりました`, "good");
   saveGame(true);
 }
 function investCity(id) {
@@ -10204,8 +11019,7 @@ function unequipItem(advId, slot) {
 }
 function signPatron(id) {
   const p = (state.patrons || []).find(x => x.id === id); if (!p) return;
-  const needTier = 7 - p.reqTier;
-  if (state.reputation < p.reqRep || unlockedTier() < needTier) { showToast("評判またはリーグ層が条件に届いていません", "bad"); return; }
+  if (state.reputation < p.reqRep || !patronLeagueMet(p)) { showToast("評判またはリーグ層が条件に届いていません", "bad"); return; }
   state.patrons = state.patrons.filter(x => x.id !== id);
   state.activePatrons.push(p);
   addActivity(`後援者《${p.name}》と契約した（週${p.weekly}G）`);
@@ -10405,7 +11219,7 @@ function handleClick(e) {
   const el = e.target.closest("[data-action]");
   if (!el) return;
   const action = el.dataset.action;
-  if (action === "modal_backdrop") { if (e.target === el) closeModal(); return; }
+  if (action === "modal_backdrop") { if (e.target === el) { const m = view.modal; if (m && m.type === "contract") return; closeModal(); finishModalClose(m); } return; }
   if (el.disabled) return;
   const id = el.dataset.id, div = el.dataset.div != null ? Number(el.dataset.div) : null, value = el.dataset.value, key = el.dataset.key;
   switch (action) {
@@ -10418,10 +11232,23 @@ function handleClick(e) {
       break;
     }
     case "go_prep": closeModal(); view.tab = "prep"; if (state) syncPrep(); render({ top: true }); break;
-    case "close_modal": closeModal(); break;
+    case "close_modal": { const m = view.modal; closeModal(); finishModalClose(m); break; }
+    case "open_leader_select": showLeaderSelectModal(null); break;
+    case "choose_leader": {
+      const m = view.modal;
+      if (!chooseGuildLeader(id)) break;
+      if (m && m.type === "leaderSelect") {
+        const after = m.after;
+        closeModal();
+        if (after === "continue") continueAfterReport(); else afterStateChange();
+      } else afterStateChange();
+      break;
+    }
     case "open_settings": showSettingsModal(); break;
     case "open_adv": showAdvModal(id); break;
     case "open_candidate": showCandidateModal(id); break;
+    case "open_training_recruits": showTrainingRecruitsModal(); break;
+    case "hire_training_recruit": { if (hireTrainingRecruit(id)) afterStateChange(); break; }
     case "open_quest_assign": showQuestAssignModal(id); break;
     case "assign_quest": { const advId = el.dataset.adv; if (assignCityQuest(id, advId)) { closeModal(); afterStateChange(); } break; }
     case "unassign_quest": { if (unassignCityQuest(id)) afterStateChange(); break; }
@@ -10497,6 +11324,7 @@ function handleClick(e) {
       syncPrep(); saveGame(true); render(); break;
     }
     case "start_expedition": {
+      if (pendingContractCount() > 0) { showContractNegotiationModal(null); showToast("契約が切れる団員との交渉を先に終えてください", "info"); break; }
       const rep = runExpedition();
       if (rep) {
         view.tab = "prep"; syncPrep(); render({ top: true });
@@ -10511,15 +11339,34 @@ function handleClick(e) {
       break;
     }
     case "rest_week": {
+      if (pendingContractCount() > 0) { showContractNegotiationModal(null); showToast("契約が切れる団員との交渉を先に終えてください", "info"); break; }
       if (state.gameOver) { showToast("ギルドは倒産しています", "bad"); break; }
       askConfirm("今週を休養にする", "遠征を行わずに1週間を進めます。今節のリーグ戦は不戦敗（勝点-1）、王国杯ウィークなら欠場となります。療養中の怪我は1週分回復し、週次収支は精算されます。", "休養して週を進める", "rest", {}, false);
       break;
     }
     case "report_continue": {
       closeModal();
-      if (state && state.tournament && !state.tournament.done && state.lastReport && state.lastReport.seasonEnd && state.lastReport.seasonEnd.ddTournament) { openDdTournament(); break; }
-      view.tab = state.gameOver ? "home" : "prep"; if (state) syncPrep(); render({ top: true }); break;
+      if (pendingContractCount() > 0) { showContractNegotiationModal("continue"); break; }
+      if (state && state.lastReport && state.lastReport.seasonEnd && state.lastReport.seasonEnd.yearRolled && leaderNeedsSelection()) { showLeaderSelectModal("continue"); break; }
+      continueAfterReport(); break;
     }
+    case "contract_negotiate": {
+      if (state && pendingContractIds().includes(id)) {
+        const m = view.modal && view.modal.type === "contract" ? view.modal : null;
+        const after = m ? m.after : null;
+        if (negotiateContract(id, Number(el.dataset.raise) || 0)) afterContractQueue(after);
+      }
+      break;
+    }
+    case "contract_dismiss": {
+      if (state && pendingContractIds().includes(id)) {
+        const m = view.modal && view.modal.type === "contract" ? view.modal : null;
+        const after = m ? m.after : null;
+        if (dismissExpiredContract(id)) afterContractQueue(after);
+      }
+      break;
+    }
+    case "open_contract_negotiation": showContractNegotiationModal(null); break;
     case "open_tournament": openDdTournament(); break;
     case "hire_adv": {
       const before = state.market.some(c => c.id === id); if (!before) break;
@@ -10567,7 +11414,11 @@ function handleClick(e) {
 }
 function handleKeydown(e) {
   if (e.key === "Escape" && theaterActive()) { thFinish(); return; }
-  if (e.key === "Escape" && document.getElementById("modalRoot").classList.contains("open")) closeModal();
+  if (e.key === "Escape" && document.getElementById("modalRoot").classList.contains("open")) {
+    const m = view.modal;
+    if (m && m.type === "contract") return;
+    closeModal(); finishModalClose(m);
+  }
 }
 
 
@@ -10589,7 +11440,7 @@ function renderStart() {
         <div class="start-feats">
           <span class="start-feat">${icon("shield", 13)} 48ギルド・6部リーグ</span>
           <span class="start-feat">${icon("map", 13)} 12の迷宮・8環境</span>
-          <span class="start-feat">${icon("users", 13)} 6種族・9クラス</span>
+          <span class="start-feat">${icon("users", 13)} 6種族・10クラス</span>
           <span class="start-feat">${icon("tree", 13)} 血統と継承</span>
           <span class="start-feat">${icon("skull", 13)} 永久死亡と年代記</span>
         </div>
@@ -10635,8 +11486,10 @@ function boot() {
   if (saved) {
     state = saved;
     resetTransientView();
+    if (ensureTrainingRecruits(false, false)) saveGame(true);
     initGame();
     showToast("前回のセーブから再開しました", "info");
+    if (pendingContractCount() > 0) showContractNegotiationModal(null);
   } else {
     state = null;
     renderStart();
