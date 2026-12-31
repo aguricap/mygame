@@ -252,7 +252,7 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .adv-card .hero-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
 
 /* ---------- Party ---------- */
-.party-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.party-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .party-slot{position:relative;min-height:142px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,37,56,.85),rgba(13,21,34,.92));padding:12px;display:flex;align-items:center;gap:10px;text-align:left;min-width:0}
 .party-slot.empty{border-style:dashed;justify-content:center;flex-direction:column;color:var(--faint);text-align:center;gap:4px}
 .party-slot .info{flex:1;min-width:0}
@@ -475,6 +475,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .home-grid{grid-template-columns:1fr}
   .prep-grid{grid-template-columns:1fr}
   .adv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .party-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:980px){
   .sidebar{width:200px;flex-basis:200px}
@@ -524,7 +525,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .grid2,.grid3,.grid4{grid-template-columns:1fr}
   .adv-grid{grid-template-columns:1fr;gap:9px}
   .adv-card{padding:11px}
-  .party-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .party-slots{grid-template-columns:1fr;gap:9px}
   .party-slot{min-height:108px;padding:9px;gap:7px}
   .party-slot .portrait{width:44px;height:44px}
   .avail-grid{grid-template-columns:1fr}
@@ -569,11 +570,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .hero-info .guild-name{font-size:19px}
   .adv-card .mini-stats b{font-size:12px}
   .start-title{font-size:34px}
-  .party-slots{grid-template-columns:1fr 1fr}
-}
-@media (min-width:901px){
-  .party-slots.p5{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .party-slots.p6{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
@@ -1178,6 +1174,26 @@ body.modal-open{overflow:hidden}
   .fcmp-delta{font-size:16px}
 }
 
+/* ---------- Party screen: card grid & clickable bench ---------- */
+.party-card-wrap,.avail-card{position:relative;display:flex;min-width:0;gap:0;padding:0;border:0;border-radius:0;background:transparent;align-items:stretch}
+.party-card-wrap .adv-card,.avail-card .adv-card{flex:1;width:100%;height:100%}
+.party-card-wrap .adv-card .top{padding-right:26px}
+.party-x{position:absolute;top:8px;right:8px;z-index:3}
+.party-x:hover{border-color:rgba(255,140,140,.55);color:#ffb3b3}
+.party-slot.empty{min-height:170px}
+.avail-card{transition:opacity .15s}
+.avail-card:hover{border:0;background:transparent}
+.avail-card.inparty{opacity:.6}
+.avail-card .adv-card .top{padding-right:76px}
+.avail-add{position:absolute;top:8px;right:8px;z-index:3;white-space:nowrap;padding:4px 9px;height:28px}
+.avail-state{position:absolute;top:12px;right:10px;z-index:3}
+@media (max-width:760px){
+  .party-x{width:28px;height:28px;top:7px;right:7px}
+  .party-card-wrap .adv-card .top{padding-right:30px}
+  .avail-card .adv-card .top{padding-right:72px}
+  .party-slot.empty{min-height:120px}
+}
+
 </style>
 </head>
 <body>
@@ -1373,7 +1389,7 @@ const CITY_QUEST_POOL = [
 ];
 const FACILITIES = [
   { id: "training", name: "訓練場", icon: "swords", desc: "冒険者が技を磨く稽古場。訓練と遠征で得る経験値が増える。", levels: [{ cost: 0, upkeep: 4, effect: "訓練・遠征の経験値 +0%" }, { cost: 260, upkeep: 7, effect: "訓練・遠征の経験値 +15%" }, { cost: 400, upkeep: 9, effect: "訓練・遠征の経験値 +22%" }, { cost: 540, upkeep: 10, effect: "訓練・遠征の経験値 +28%" }, { cost: 720, upkeep: 11, effect: "訓練・遠征の経験値 +35%" }] },
-  { id: "infirmary", name: "療養所", icon: "heart", desc: "傷ついた冒険者を癒やす設備。治療費が下がり、戦闘不能からの生還率が上がる。拡張すると遠征に持ち込める回復薬の数も増える。", levels: [{ cost: 0, upkeep: 4, effect: "生還率 +0%／治療費 -0G／携行薬 3個" }, { cost: 280, upkeep: 8, effect: "生還率 +5%／治療費 -10G／携行薬 4個" }, { cost: 420, upkeep: 9, effect: "生還率 +10%／治療費 -13G／携行薬 5個" }, { cost: 560, upkeep: 11, effect: "生還率 +15%／治療費 -17G／携行薬 6個" }, { cost: 740, upkeep: 12, effect: "生還率 +20%／治療費 -20G・療養が早まる／携行薬 8個" }] },
+  { id: "infirmary", name: "療養所", icon: "heart", desc: "傷ついた冒険者を癒やす設備。治療費が下がり、拡張ごとに生還率が+5%ずつ上がる。拡張すると遠征に持ち込める回復薬の数も増える。", levels: [{ cost: 0, upkeep: 4, effect: "生還率 +0%／治療費 -0G／携行薬 3個" }, { cost: 280, upkeep: 8, effect: "生還率 +5%／治療費 -10G／携行薬 4個" }, { cost: 420, upkeep: 9, effect: "生還率 +10%／治療費 -13G／携行薬 5個" }, { cost: 560, upkeep: 11, effect: "生還率 +15%／治療費 -17G／携行薬 6個" }, { cost: 740, upkeep: 12, effect: "生還率 +20%／治療費 -20G・療養が早まる／携行薬 8個" }] },
   { id: "tavern", name: "酒場《銀の杯》", icon: "store", desc: "旅人や腕利きが集う酒場。酒場に並ぶ人材の質と数が上がる。", levels: [{ cost: 0, upkeep: 3, effect: "酒場枠 5人／血脈出現 +4%" }, { cost: 260, upkeep: 6, effect: "酒場枠 6人／血脈出現 +8%" }, { cost: 400, upkeep: 8, effect: "酒場枠 6人／血脈出現 +10%" }, { cost: 530, upkeep: 9, effect: "酒場枠 7人／血脈出現 +12%" }, { cost: 680, upkeep: 10, effect: "酒場枠 7人／血脈出現 +14%" }] },
   { id: "questdesk", name: "クエスト受付所", icon: "scroll", desc: "街の民から寄せられるおつかい・採集・討伐・雑用・護衛の依頼を受け付ける窓口。拡張すると街のクエストの掲載枠と受付所の売上が増えるが維持費も上がる。売上はギルドの評判が高いほど伸びる（評判100で2倍）。街の依頼は毎週1〜2件追加され、期間は1〜3週間。控えの冒険者がこなすと期間に応じた報酬（1週間100〜150G、2週間180〜220G、3週間270〜310G）を得られる。", levels: QUEST_DESK_REV.map((rev, i) => ({ cost: QUEST_DESK_COST[i], upkeep: QUEST_DESK_UPKEEP[i], effect: `街のクエスト枠 ${QUEST_DESK_SLOTS[i]}件／売上 ${rev}G（評判で最大2倍）` })) },
   { id: "chapel", name: "ギルド礼拝堂", icon: "spark", desc: "英雄たちの武勇を称える聖所。遠征成功時の評判が上がり、信者たちからのお布施が毎週の収入になる。", levels: [{ cost: 0, upkeep: 3, effect: "遠征成功時の評判 +1／お布施 +15G/週" }, { cost: 240, upkeep: 6, effect: "遠征成功時の評判 +2／お布施 +32G/週" }, { cost: 380, upkeep: 7, effect: "遠征成功時の評判 +2・引退勧告がやや和らぐ／お布施 +54G/週" }, { cost: 500, upkeep: 8, effect: "遠征成功時の評判 +3・引退勧告がやや和らぐ／お布施 +80G/週" }, { cost: 640, upkeep: 9, effect: "遠征成功時の評判 +3・引退勧告が和らぐ／お布施 +110G/週" }] },
@@ -1383,7 +1399,8 @@ const FACILITIES = [
 const HALL_ROSTER = [6, 8, 9, 10, 11, 12];
 const DOJO_SENSEI_CAP = [0, 1, 2, 3, 3, 3];
 const TRAINING_BONUS = [0, 0.15, 0.22, 0.28, 0.35];
-const INFIRM_SURV = [0, 0.05, 0.10, 0.15, 0.20];
+const INFIRM_SURV_STEP = 0.05;
+const INFIRM_SURV = [0, 1, 2, 3, 4].map(i => i * INFIRM_SURV_STEP);
 const INFIRM_TREAT = [0, 10, 13, 17, 20];
 /* 遠征に持ち込める回復薬の数（療養所Lv.1〜5） */
 const INFIRM_POTIONS = [3, 4, 5, 6, 8];
@@ -4428,7 +4445,7 @@ function runTrapHit(run, adv, dmg, source) {
 function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
   const tier = dungeon.tier, env = dungeon.env, danger = DANGERS[dangerKey], log = [], alive = runAlive(run, party);
   const period = "。";
-  let score = ROOMS[room.type].score, resultText = "", fail = false, success = true, jackpot = false, treasureGold = 0, drop = null;
+  let score = ROOMS[room.type].score, resultText = "", fail = false, success = true, jackpot = false, treasureGold = 0, drop = null, springTrap = null;
   const names = () => alive.map(a => a.name).join("、");
   const goldAdd = base => Math.round(base * danger.reward * runGoldMod(run, party) * (0.82 + rand() * 0.36));
   const pfTier = partyTraitTier(alive, "pathfinder");
@@ -4524,7 +4541,30 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
       resultText = `回復の泉で傷を癒やし、生存者のHPを約40%回復した（合計+${totalHeal}）。`;
     } else {
       rLog(log, "泉の水は冷たく澄んでいたが、傷はもう残っていなかった。", "");
-      resultText = "回復の泉を見つけた。生存者はすでに元気いっぱいだ。";
+      // HP満タンの時だけ、泉の奥の弓の罠か爆破の罠が作動する。50%で回避でき、当たると弓はランダムな1人に最大HPの20%、爆破は全員に最大HPの10%のダメージ。
+      const arrowTrap = chance(0.5);
+      const trapName = arrowTrap ? "弓の罠" : "爆破の罠";
+      const avoided = chance(0.5);
+      springTrap = { kind: arrowTrap ? "arrow" : "blast", name: trapName, avoided };
+      if (avoided) {
+        rLog(log, `すると泉の奥で${trapName}が作動！ しかし間一髪で回避した。`, "rl-good");
+        resultText = `回復の泉を見つけた。生存者はすでに元気いっぱいだ。泉の奥の${trapName}も間一髪で回避した。`;
+      } else if (arrowTrap) {
+        const v = pick(alive);
+        const dmg = Math.max(1, Math.round(effectiveStats(v).hp * 0.20));
+        runTrapHit(run, v, dmg, `泉の${trapName}`);
+        rLog(log, `すると泉の奥で${trapName}が作動！ ${v.name}に矢が突き刺さり、HPが${dmg}減った（最大HPの20%）。`, "rl-bad");
+        resultText = `回復の泉を見つけたが、奥の${trapName}が作動。${v.name}が${dmg}ダメージ（最大HPの20%）を受けた。`;
+      } else {
+        const parts = []; let total = 0;
+        for (const v of alive) {
+          const dmg = Math.max(1, Math.round(effectiveStats(v).hp * 0.10));
+          runTrapHit(run, v, dmg, `泉の${trapName}`);
+          total += dmg; parts.push(`${v.name}に${dmg}`);
+        }
+        rLog(log, `すると泉の奥で${trapName}が作動！ 爆風が一同を襲い、全員のHPが10%ずつ減った（${parts.join("、")}）。`, "rl-bad");
+        resultText = `回復の泉を見つけたが、奥の${trapName}が作動。生存者全員が最大HPの10%のダメージを受けた（合計${total}）。`;
+      }
     }
   } else if (room.type === "camp") {
     let totalHeal = 0;
@@ -4660,7 +4700,7 @@ function handleNonBattle(room, run, dungeon, dangerKey, party, policyKey) {
       resultText = healed > 0 ? `祭壇に祈りを捧げ、生存者のHPが回復した。` : "祭壇に祈りを捧げたが、変化はなかった。";
     }
   }
-  return { ok: true, score, log, text: resultText, fail, jackpot, gold: treasureGold, drop };
+  return { ok: true, score, log, text: resultText, fail, jackpot, gold: treasureGold, drop, springTrap };
 }
 
 function archiveGear(adv) {
@@ -4767,7 +4807,7 @@ function runDungeon(dungeon, prep) {
       report.roomsDone++;
       run.scoreSum = (run.scoreSum || 0) + (res.score || 0);
       for (const a of aliveNow) run.xp[a.id] += Math.round((res.fail ? 4 : 8) * (1 + 0.2 * (dungeon.tier - 1)));
-      report.rooms.push({ type: room.type, title: room.title, icon: room.icon, result: res.fail ? "fail" : "clear", log: res.log, text: res.text, score: res.score, jackpot: !!res.jackpot, gold: res.gold || 0, drop: res.drop || null });
+      report.rooms.push({ type: room.type, title: room.title, icon: room.icon, result: res.fail ? "fail" : "clear", log: res.log, text: res.text, score: res.score, jackpot: !!res.jackpot, gold: res.gold || 0, drop: res.drop || null, springTrap: res.springTrap || null });
       if (!runAlive(run, party).length) { defeated = true; break; }
     }
   }
@@ -6310,21 +6350,22 @@ function pageParty() {
   }
   const roleCounts = { tank: 0, dps: 0, support: 0 }; party.forEach(a => roleCounts[a.role]++);
   return `<div class="page">
-    <div class="page-head"><div><h2>パーティー編成</h2><p>最大${pcap}人（${DIVISION_SHORT[pdi]}は${pcap}人PT。1部・2部は6人、3部・4部は5人、5部・6部は4人）。盾役が仲間をかばい、支援役が癒やし、攻撃役が敵を討ちます。同じ顔ぶれで遠征を重ねると絆が育ち、連携が生まれます。</p></div>
+    <div class="page-head"><div><h2>パーティー編成</h2><p>最大${pcap}人（${DIVISION_SHORT[pdi]}は${pcap}人PT。1部・2部は6人、3部・4部は5人、5部・6部は4人）。盾役が仲間をかばい、支援役が癒やし、攻撃役が敵を討ちます。同じ顔ぶれで遠征を重ねると絆が育ち、連携が生まれます。キャラクターをクリックすると能力・装備・契約を確認できます。</p></div>
       <div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="party_auto">${icon("spark", 15)}おまかせ編成</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button></div></div>
     <section class="card">
       <div class="card-head"><h3>${icon("shield", 16)} 出撃メンバー</h3><span class="more">${party.length}/${pcap}人　盾役${roleCounts.tank}・攻撃役${roleCounts.dps}・支援役${roleCounts.support}</span></div>
-      <div class="party-slots p${pcap}">${slots.map((a, i) => a ? `<div class="party-slot">
-        ${portraitSVG(a, 58)}
-        <div class="info"><div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="small muted">Lv.${a.level}　${RACES[a.race].name}・${CLASSES[a.cls].name}</div><div class="chip-row mt4">${roleBadge(a.role)}${growthBadge(a)}${a.injury && a.injury.weeks > 0 ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : ""}</div><div class="chip-row mt4 party-tags">${advTagListHTML(a)}</div>
-          <button class="btn btn-sm btn-subtle mt8" data-action="open_adv" data-id="${a.id}">詳細</button></div>
-        <button class="btn btn-round btn-subtle x" data-action="party_remove" data-id="${a.id}" aria-label="${esc(a.name)}を外す" title="パーティーから外す">${icon("x", 14)}</button>
+      <div class="party-slots p${pcap}">${slots.map((a, i) => a ? `<div class="party-card-wrap">
+        ${advCardHTML(a)}
+        <button class="btn btn-round btn-subtle party-x" data-action="party_remove" data-id="${a.id}" aria-label="${esc(a.name)}を外す" title="パーティーから外す">${icon("x", 14)}</button>
       </div>` : `<button class="party-slot empty" data-action="nav" data-tab="adventurers"><div class="facility-icon" style="opacity:.6">${icon("plus", 18)}</div><div class="small">空き枠 ${i + 1}</div><div class="xs">冒険者を追加</div></button>`).join("")}</div>
       <div class="synergy-box">${bonds.length ? bonds.map(b => `<span class="badge ${b.label === "家族" || b.label === "恋人" || b.label === "親友" ? "badge-gold" : b.label === "宿敵" || b.label === "ライバル" ? "badge-red" : "badge-green"}" title="友情${Math.round(b.rel.friend)}・信頼${Math.round(b.rel.trust)}・確執${Math.round(b.rel.rival)}">${esc(b.a.given)} × ${esc(b.b.given)}：${b.label}</span>`).join("") : `<span class="small muted">まだ特別な絆はありません。同じパーティーで遠征を重ねると人間関係が育ちます。</span>`}</div>
     </section>
     <section class="card mt16">
       <div class="card-head"><h3>${icon("users", 16)} 控えの冒険者</h3><span class="more">療養中の団員は配置できません。治療は冒険者詳細から。</span></div>
-      ${roster.length ? `<div class="avail-grid">${roster.map(a => { const hurt = a.injury && a.injury.weeks > 0; const full = party.length >= pcap; return `<button class="avail-card ${full || hurt ? "inparty" : ""}" data-action="party_add" data-id="${a.id}" ${full || hurt ? "disabled" : ""}>${portraitSVG(a, 38)}<div class="grow"><div class="nm">${esc(a.name)}${genderMarkHTML(a)}</div><div class="sub">Lv.${a.level}・${CLASSES[a.cls].name}・${ROLES[a.role]}${hurt ? `・療養 残${a.injury.weeks}週` : ""}</div><div class="chip-row mt4 party-tags">${advTagListHTML(a)}</div></div>${full ? `<span class="xs muted">満員</span>` : hurt ? `<span class="badge badge-red">療養中</span>` : `<span class="badge badge-green">${icon("plus", 11)}配置</span>`}</button>`; }).join("")}</div>` : emptyState("控えの冒険者はありません", "冒険者酒場で新しい人材を探すか、誰かをパーティーから外してください。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
+      ${roster.length ? `<div class="avail-grid">${roster.map(a => { const hurt = a.injury && a.injury.weeks > 0; const full = party.length >= pcap; return `<div class="avail-card ${full || hurt ? "inparty" : ""}">
+        ${advCardHTML(a)}
+        ${full ? `<span class="xs muted avail-state">満員</span>` : hurt ? `<span class="badge badge-red avail-state">療養中</span>` : `<button class="btn btn-sm btn-primary avail-add" data-action="party_add" data-id="${a.id}" aria-label="${esc(a.name)}をパーティーに追加">${icon("plus", 11)}配置</button>`}
+      </div>`; }).join("")}</div>` : emptyState("控えの冒険者はありません", "冒険者酒場で新しい人材を探すか、誰かをパーティーから外してください。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
     </section>
   </div>`;
 }
@@ -6740,7 +6781,7 @@ function pageFacilities() {
     const lv = facilityLevel(f.id), cur = facilityDef(f.id, lv), maxLv = facilityMaxLevel(f.id), next = lv < maxLv ? facilityDef(f.id, lv + 1) : null;
     const dojo = f.id === "guildhall" ? `<div class="kv dojo-kv"><span>修練場（師範）</span><b>${hasDojo() ? `師範 ${(state.instructors || []).length}/${senseiCap()}人` : "Lv.2で併設"}</b></div>${hasDojo() ? `<div class="row mt8" style="gap:8px"><span class="xs muted grow">遠征に出なかった団員は、遠征経験の80%×(1＋師範の指導力)の訓練経験を得ます。相性の良い師範ほど指導力が上がります。</span><button class="btn btn-sm" data-action="nav" data-tab="market">${icon("users", 13)}師範を見る</button></div>` : ""}` : "";
     const qd = f.id === "questdesk" ? `<div class="kv dojo-kv"><span>街のクエスト掲載中</span><b>${(state.cityQuests || []).filter(q => q && !q.assigned).length} / ${questDeskSlots()}件</b></div><div class="kv"><span>受付所の売上</span><b class="green">+${fmt(questDeskIncome())}G/週</b></div><div class="row mt8" style="gap:8px;align-items:center"><span class="xs muted grow">毎週1〜2件の新しい依頼が届きます（1週間100〜150G・2週間180〜220G・3週間270〜310G）。派遣中の依頼は掲載枠を占有しません。</span><button class="btn btn-sm" data-action="nav" data-tab="quests">${icon("scroll", 13)}依頼を見る</button></div>` : "";
-    const inf = f.id === "infirmary" ? `<div class="kv dojo-kv"><span>遠征に持ち込める回復薬</span><b>${potionCarryCap()}個</b></div><div class="xs muted">決戦で倒れた団員の怪我は、基本${Math.round(DOWNED_INJURY_BASE * 100)}%から生還率${Math.round(infirmarySurvival() * 100)}%を引いた確率（${Math.round(downedInjuryChance() * 100)}%）で抽選されます（どんなに生還率が高くても最低${Math.round(DOWNED_INJURY_MIN * 100)}%）。</div><div class="xs muted" style="margin-top:3px">療養週数：${MAJOR_INJURY_NAMES.map(n => `${n}${INJURY_WEEKS[n]}週`).join("／")}（罠の傷・祭壇の呪い2週）。不屈の肉体と療養所Lv.5で各1週短縮。王都の療養院への投資でもさらに1週短縮。</div>` : "";
+    const inf = f.id === "infirmary" ? `<div class="kv dojo-kv"><span>遠征に持ち込める回復薬</span><b>${potionCarryCap()}個</b></div><div class="xs muted">決戦で倒れた団員の怪我は、基本${Math.round(DOWNED_INJURY_BASE * 100)}%から生還率${Math.round(infirmarySurvival() * 100)}%を引いた確率（${Math.round(downedInjuryChance() * 100)}%）で抽選されます（どんなに生還率が高くても最低${Math.round(DOWNED_INJURY_MIN * 100)}%）。</div><div class="xs muted" style="margin-top:3px">生還率は拡張ごとに+5%ずつ上がります（Lv.1 +0% → Lv.5 +20%）。</div><div class="xs muted" style="margin-top:3px">療養週数：${MAJOR_INJURY_NAMES.map(n => `${n}${INJURY_WEEKS[n]}週`).join("／")}（罠の傷・祭壇の呪い2週）。不屈の肉体と療養所Lv.5で各1週短縮。王都の療養院への投資でもさらに1週短縮。</div>` : "";
     const chp = f.id === "chapel" ? `<div class="kv dojo-kv"><span>今週のお布施</span><b class="green">+${fmt(chapelOffering())}G</b></div>` : "";
     return `<section class="card facility-card">
       <div class="card-head" style="margin-bottom:8px"><div class="facility-icon">${icon(f.icon, 19)}</div><div class="grow" style="margin-left:4px"><h3>${esc(f.name)}</h3><div class="xs muted">Lv.${lv} / ${maxLv}　維持費 ${cur.upkeep}G/週</div></div></div>
@@ -6755,7 +6796,7 @@ function pageFacilities() {
     </section>`;
   }).join("");
   return `<div class="page">
-    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が5→36G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、療養所を拡張すると生還率（最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
+    <div class="page-head"><div><h2>施設管理</h2><p>施設は最大Lv.5（ギルド本館のみLv.6まで）。拡張には一度きりの費用と、毎週の維持費がかかります。ギルド本館は収入を生まず、拡張すると団員枠が6→8→9→10→11→12人と増える代わりに維持費が5→36G/週へと増えます（Lv.2で修練場が併設され、Lv.2で師範1人・Lv.3で2人・Lv.4で最大3人）。ギルド礼拝堂を拡張すると毎週のお布施（15→110G）が増え、療養所を拡張すると生還率（拡張ごとに+5%・最大+20%）と遠征に持ち込める回復薬の数（3→8個）が増えます。クエスト受付所を拡張すると街のクエストの掲載枠（1→5件）と受付所の売上が増えます。師範は冒険者酒場に並びます。王都への投資はメニューの専用ページから行えます。</p></div><div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="city">${icon("flag", 15)}王都への投資</button><button class="btn" data-action="nav" data-tab="finance">${icon("coins", 15)}財務を見る</button></div></div>
     <div class="facility-grid">${cards}</div>
   </div>`;
 }
@@ -7218,8 +7259,9 @@ function roomLogHTML(room, idx) {
   const isBattle = ["normal", "elite", "boss"].includes(room.type);
   const isJackpot = room.type === "treasure" && !!room.jackpot;
   const isRareDrop = !!(room.drop && room.drop.rare);
-  const cls = room.result === "win" || room.result === "clear" ? "win" : room.result === "retreat" ? "draw" : "lose";
-  const resultTxt = isJackpot ? "大当たり" : isRareDrop ? "レア装備" : room.result === "win" ? "勝利" : room.result === "clear" ? (room.type === "spring" ? "回復" : room.type === "camp" ? "野営" : room.type === "rest" ? "休息" : room.text === "隠し部屋は見つからなかった。" ? "未発見" : "突破") : room.result === "retreat" ? "撤退" : room.result === "fail" ? "失敗" : "敗北";
+  const springTrap = room.type === "spring" ? room.springTrap : null;
+  const cls = springTrap ? (springTrap.avoided ? "draw" : "lose") : room.result === "win" || room.result === "clear" ? "win" : room.result === "retreat" ? "draw" : "lose";
+  const resultTxt = isJackpot ? "大当たり" : isRareDrop ? "レア装備" : springTrap ? (springTrap.avoided ? "回避" : "罠") : room.result === "win" ? "勝利" : room.result === "clear" ? (room.type === "spring" ? "回復" : room.type === "camp" ? "野営" : room.type === "rest" ? "休息" : room.text === "隠し部屋は見つからなかった。" ? "未発見" : "突破") : room.result === "retreat" ? "撤退" : room.result === "fail" ? "失敗" : "敗北";
   const open = idx === 0 ? "open" : "";
   const roomCls = [isJackpot ? "jackpot" : "", isRareDrop ? "rare-drop" : ""].filter(Boolean).join(" ");
   return `<details class="room-acc${roomCls ? " " + roomCls : ""}" ${open}>
@@ -8870,7 +8912,7 @@ function thStartRoom(i) {
     th.el.card.classList.add("show");
     if (jackpot) { thSfx("jackpot"); if (rareDrop) thAfter(650, () => { if (th && th.roomIdx === i && th.phase === "show") thSfx("rare"); }); }
     else if (rareDrop) thSfx("rare");
-    else if (entry.type === "treasure" || entry.type === "merchant") thSfx("coin"); else if (entry.type === "rest" || entry.type === "event") thSfx("heal"); else if (entry.type === "trap" || entry.type === "puzzle") thSfx("hurt"); else thSfx("page");
+    else if (entry.type === "treasure" || entry.type === "merchant") thSfx("coin"); else if (entry.type === "rest" || entry.type === "event") thSfx("heal"); else if (entry.type === "trap" || entry.type === "puzzle" || (entry.springTrap && !entry.springTrap.avoided)) thSfx("hurt"); else thSfx("page");
   }
   thSetAria(entry.result || "");
 }
