@@ -87,6 +87,13 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .brand-text{min-width:0}
 .brand-name{font-family:var(--serif);font-size:15px;letter-spacing:.07em;color:var(--gold2);line-height:1.2}
 .brand-sub{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.manual-btn{display:flex;align-items:center;gap:10px;width:calc(100% - 20px);margin:2px 10px 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(201,164,93,.42);background:linear-gradient(135deg,rgba(201,164,93,.17),rgba(201,164,93,.05));color:#f4ead6;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:background .16s,border-color .16s,transform .12s;flex:0 0 auto}
+.manual-btn:hover{background:linear-gradient(135deg,rgba(201,164,93,.27),rgba(201,164,93,.09));border-color:rgba(201,164,93,.65)}
+.manual-btn:active{transform:translateY(1px)}
+.manual-btn>svg{flex:0 0 auto;color:var(--gold2)}
+.manual-btn .mb-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.manual-btn b{font-family:var(--serif);font-size:15px;letter-spacing:.08em;line-height:1.2}
+.manual-btn small{font-size:10px;color:#b8b2a4;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav{flex:1;overflow-y:auto;padding:4px 10px 12px}
 .nav-group{margin-bottom:10px}
 .nav-group-label{font-size:9.5px;letter-spacing:.22em;color:#665f52;padding:7px 10px 4px;text-transform:uppercase}
@@ -590,7 +597,12 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   body{font-size:13.5px}
   .sidebar{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:62px;flex-basis:auto;flex-direction:row;border-right:0;border-top:1px solid var(--line);background:rgba(9,15,24,.97);backdrop-filter:blur(12px);padding-bottom:env(safe-area-inset-bottom)}
   .brand,.sidebar-foot,.nav-group-label{display:none}
-  .nav{display:flex;align-items:stretch;gap:1px;overflow-x:auto;overflow-y:hidden;padding:5px 6px;height:62px;width:100%}
+  .manual-btn{flex:0 0 64px;width:64px;height:62px;margin:0;padding:5px 2px;flex-direction:column;justify-content:center;gap:3px;border:0;border-radius:9px;background:transparent;box-shadow:none;text-align:center}
+  .manual-btn>svg{width:18px;height:18px;color:#b8b2a4}
+  .manual-btn b{font-family:inherit;font-size:10px;font-weight:400;letter-spacing:0;color:#b8b2a4;line-height:1.2}
+  .manual-btn small{display:none}
+  .manual-btn:hover{background:rgba(255,255,255,.045)}
+  .nav{display:flex;align-items:stretch;gap:1px;overflow-x:auto;overflow-y:hidden;padding:5px 6px;height:62px;width:auto;flex:1;min-width:0}
   .nav-group{display:contents}
   .nav-item{flex:0 0 62px;flex-direction:column;justify-content:center;gap:3px;padding:5px 2px;font-size:10px;text-align:center;border-radius:9px;line-height:1.2}
   .nav-item svg{width:18px;height:18px}
@@ -1778,6 +1790,37 @@ body.modal-open{overflow:hidden}
   .lcp.champion .lcp-confetti{display:none}
 }
 
+/* ---------- Manual / how to play ---------- */
+.manual-flow{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(201,164,93,.28);background:linear-gradient(135deg,rgba(201,164,93,.1),rgba(201,164,93,.03))}
+.mf-title{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:14px;color:var(--gold2);letter-spacing:.05em}
+.mf-steps{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.7;color:#d8d2c4}
+.mf-steps li::marker{color:var(--gold2);font-weight:700}
+.mf-steps b{color:var(--ink)}
+.manual-group{margin-top:14px;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 14px;background:rgba(255,255,255,.02)}
+.mg-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.mg-badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 12px;font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.14em;color:#1a1206;background:linear-gradient(135deg,#e6c67f,#c9a45d)}
+.mg-sub{font-size:11px;color:var(--muted)}
+.manual-item{padding:7px 0}
+.manual-item+.manual-item{border-top:1px dashed rgba(255,255,255,.07)}
+.mi-head{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13.5px}
+.mi-head svg{color:var(--gold2);flex:0 0 auto}
+.mi-head b{font-family:var(--serif);letter-spacing:.04em}
+.mi-desc{margin-top:3px;font-size:12.5px;line-height:1.75;color:#c9c3b5}
+.manual-tip{display:flex;gap:8px;margin-top:14px;padding:11px 13px;border-radius:11px;border:1px solid rgba(127,212,255,.25);background:rgba(90,170,230,.08);font-size:12.5px;line-height:1.75;color:#cfdbe4}
+.manual-tip svg{flex:0 0 auto;color:#9fdcff;margin-top:2px}
+.manual-tip b{color:#e6f4ff}
+@media(max-width:520px){.manual-group{padding:10px 11px}.mi-desc{font-size:12px}.mf-steps{font-size:12px}}
+
+/* ---------- Tavern candidate fee display ---------- */
+.fee-box{margin-top:10px;border-radius:10px;border:1px solid rgba(201,164,93,.26);background:rgba(201,164,93,.055);padding:8px 10px}
+.fee-grid{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:6px;align-items:start}
+.fee-cell{min-width:0}
+.fee-cell span{display:block;font-size:9.5px;line-height:1.35;color:var(--muted);white-space:nowrap}
+.fee-cell b{display:block;font-family:var(--serif);font-size:14px;line-height:1.35;color:var(--ink);white-space:nowrap}
+.fee-cell b.gold{font-size:17px;color:var(--gold2)}
+.fee-note{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.09);font-size:10px;line-height:1.65;color:#b9b3a5;overflow-wrap:anywhere}
+@media(max-width:400px){.fee-grid{grid-template-columns:1fr 1fr}.fee-cell:first-child{grid-column:1 / -1}.fee-cell span{white-space:normal}}
+
 </style>
 </head>
 <body>
@@ -1808,9 +1851,9 @@ const DEMON_CASTLE_FLOORS = [
 const MAX_LEVEL = 20;
 const HERO_LEVEL = 18;
 /* 限界突破：Lv.20で発動。Lv.20で経験値を貯めるとクラス相応の能力が+1（最大5回）。
-   必要経験値は1回目3万・2回目5万・3回目10万・4回目15万・5回目20万。 */
+   必要経験値は1回目1万・2回目5万・3回目10万・4回目15万・5回目20万。 */
 const LIMIT_BREAK_MAX = 5;
-const LIMIT_BREAK_XP = [30000, 50000, 100000, 150000, 200000];
+const LIMIT_BREAK_XP = [10000, 50000, 100000, 150000, 200000];
 /* 冒険者の限界突破特性（特性なし=0、基本=1、上位=2） */
 const LIMIT_BREAK_GAIN_BONUS = [0, 0.15, 0.25];
 const LIMIT_BREAK_NEED_REDUCTION = [0, 0.10, 0.18];
@@ -1836,16 +1879,16 @@ const RACES = {
 };
 
 const CLASSES = {
-  guardian: { name: "ガーディアン", role: "tank", roleLabel: "盾役", desc: "仲間をかばい、戦線を支える重装の守り手。", skill: "かばう・鉄壁", color: "#7f98b8", mods: { hp: 14, atk: 1, def: 5, str: 3, agi: -1, spi: 1, int: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 4.2, atk: 0.7, def: 1.5, str: 0.8, agi: 0.2, spi: 0.4, int: 0.1, dex: 0.1, luck: 0.1, mag: 0 } },
-  knight: { name: "ナイト", role: "tank", roleLabel: "盾役", desc: "攻守のバランスに優れ、仲間を守りながら斬り込む。", skill: "かばう・盾撃", color: "#d0a55a", mods: { hp: 8, atk: 2, def: 3, str: 2, agi: 0, spi: 2, int: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 3.3, atk: 1.0, def: 1.2, str: 0.8, agi: 0.4, spi: 0.4, int: 0.1, dex: 0.2, luck: 0.1, mag: 0 } },
-  paladin: { name: "パラディン", role: "tank", roleLabel: "盾役", desc: "聖なる光で仲間を癒やし、邪気を払う守護騎士。", skill: "かばう・聖癒", color: "#f0d58c", mods: { hp: 8, atk: 2, def: 3, str: 1, agi: 0, spi: 3, int: 1, dex: 0, luck: 0, mag: 2 }, growth: { hp: 3.1, atk: 0.9, def: 1.1, str: 0.5, agi: 0.3, spi: 0.8, int: 0.4, dex: 0.1, luck: 0.1, mag: 0.5 } },
-  warrior: { name: "戦士", role: "dps", roleLabel: "攻撃役", desc: "鍛え上げた腕力で敵を叩き伏せる前線の主砲。", skill: "強撃", color: "#c76b55", mods: { hp: 6, atk: 4, def: 1, str: 4, agi: 1, int: 0, spi: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 2.9, atk: 1.7, def: 0.6, str: 1.1, agi: 0.5, spi: 0.2, int: 0, dex: 0.3, luck: 0.1, mag: 0 } },
-  lancer: { name: "ランサー", role: "dps", roleLabel: "攻撃役", desc: "長槍を操り、間合いを保って敵を貫く前線の攻撃役。戦士に近い堅実な能力で、連続の突きを畳みかける。", skill: "連槍・貫き", color: "#58a6b0", mods: { hp: 5, atk: 4, def: 1, str: 3, agi: 2, int: 0, spi: 0, dex: 1, luck: 0, mag: 0 }, growth: { hp: 2.8, atk: 1.65, def: 0.6, str: 1.0, agi: 0.7, spi: 0.2, int: 0, dex: 0.5, luck: 0.1, mag: 0 } },
-  ranger: { name: "レンジャー", role: "dps", roleLabel: "攻撃役", desc: "弓と罠を操る狩人。素早く弱点を狙い撃つ。", skill: "連射・罠看破", color: "#7aaa76", mods: { hp: 2, atk: 3, def: 0, str: 0, agi: 4, int: 0, spi: 0, dex: 3, luck: 2, mag: 0 }, growth: { hp: 2.3, atk: 1.4, def: 0.5, str: 0.4, agi: 1.2, int: 0.2, spi: 0.2, dex: 0.8, luck: 0.4, mag: 0 } },
-  mage: { name: "魔術師", role: "dps", roleLabel: "攻撃役", desc: "強力な攻撃魔法で敵集団をまとめて焼き払う。", skill: "範囲魔法", color: "#8a82d6", mods: { hp: -4, atk: -1, def: 0, str: -1, agi: 0, int: 5, spi: 2, dex: 1, luck: 0, mag: 6 }, growth: { hp: 1.8, atk: 0.2, def: 0.4, str: 0.1, agi: 0.4, int: 1.4, spi: 0.8, dex: 0.4, luck: 0.2, mag: 1.9 } },
-  priest: { name: "僧侶", role: "support", roleLabel: "支援役", desc: "神の加護で傷を癒やし、仲間の命を繋ぐ。", skill: "回復・祝福", color: "#e6d6a8", mods: { hp: 1, atk: 0, def: 1, str: 0, agi: 0, int: 2, spi: 5, dex: 0, luck: 1, mag: 4 }, growth: { hp: 2.2, atk: 0.3, def: 0.6, str: 0.1, agi: 0.3, int: 0.7, spi: 1.4, dex: 0.2, luck: 0.3, mag: 1.4 } },
-  druid: { name: "ドルイド", role: "support", roleLabel: "支援役", desc: "自然の摂理を操り、敵を絡め取り仲間を癒やす。", skill: "回復・緊縛", color: "#7bbf8d", mods: { hp: 3, atk: 0, def: 1, str: 0, agi: 1, int: 3, spi: 4, dex: 1, luck: 0, mag: 3 }, growth: { hp: 2.5, atk: 0.3, def: 0.7, str: 0.2, agi: 0.5, int: 0.9, spi: 1.1, dex: 0.4, luck: 0.2, mag: 1.1 } },
-  bard: { name: "吟遊詩人", role: "support", roleLabel: "支援役", desc: "歌と機転で仲間を奮い立たせ、戦場の空気を変える。", skill: "鼓舞・妨害", color: "#d88ca8", mods: { hp: 2, atk: 1, def: 0, str: 0, agi: 2, int: 1, spi: 2, dex: 2, luck: 3, mag: 2 }, growth: { hp: 2.2, atk: 0.5, def: 0.5, str: 0.2, agi: 0.8, int: 0.6, spi: 0.9, dex: 0.7, luck: 0.6, mag: 0.7 } }
+  guardian: { name: "ガーディアン", role: "tank", roleLabel: "盾役", desc: "仲間をかばい、戦線を支える重装の守り手。", skill: "かばう・挑発・範囲挑発・鉄壁", color: "#7f98b8", mods: { hp: 14, atk: 1, def: 5, str: 3, agi: -1, spi: 1, int: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 4.2, atk: 0.7, def: 1.5, str: 0.8, agi: 0.2, spi: 0.4, int: 0.1, dex: 0.1, luck: 0.1, mag: 0 } },
+  knight: { name: "ナイト", role: "tank", roleLabel: "盾役", desc: "攻守のバランスに優れ、仲間を守りながら斬り込む。", skill: "かばう・挑発・範囲挑発・盾撃", color: "#d0a55a", mods: { hp: 8, atk: 2, def: 3, str: 2, agi: 0, spi: 2, int: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 3.3, atk: 1.0, def: 1.2, str: 0.8, agi: 0.4, spi: 0.4, int: 0.1, dex: 0.2, luck: 0.1, mag: 0 } },
+  paladin: { name: "パラディン", role: "tank", roleLabel: "盾役", desc: "聖なる光で仲間を癒やし、邪気を払う守護騎士。", skill: "かばう・挑発・範囲挑発・聖癒", color: "#f0d58c", mods: { hp: 8, atk: 2, def: 3, str: 1, agi: 0, spi: 3, int: 1, dex: 0, luck: 0, mag: 2 }, growth: { hp: 3.1, atk: 0.9, def: 1.1, str: 0.5, agi: 0.3, spi: 0.8, int: 0.4, dex: 0.1, luck: 0.1, mag: 0.5 } },
+  warrior: { name: "戦士", role: "dps", roleLabel: "攻撃役", desc: "鍛え上げた腕力で敵を叩き伏せる前線の主砲。", skill: "強撃・闘志", color: "#c76b55", mods: { hp: 6, atk: 4, def: 1, str: 4, agi: 1, int: 0, spi: 0, dex: 0, luck: 0, mag: 0 }, growth: { hp: 2.9, atk: 1.7, def: 0.6, str: 1.1, agi: 0.5, spi: 0.2, int: 0, dex: 0.3, luck: 0.1, mag: 0 } },
+  lancer: { name: "ランサー", role: "dps", roleLabel: "攻撃役", desc: "長槍を操り、間合いを保って敵を貫く前線の攻撃役。戦士に近い堅実な能力で、連続の突きを畳みかける。", skill: "連槍・貫き・槍気", color: "#58a6b0", mods: { hp: 5, atk: 4, def: 1, str: 3, agi: 2, int: 0, spi: 0, dex: 1, luck: 0, mag: 0 }, growth: { hp: 2.8, atk: 1.65, def: 0.6, str: 1.0, agi: 0.7, spi: 0.2, int: 0, dex: 0.5, luck: 0.1, mag: 0 } },
+  ranger: { name: "レンジャー", role: "dps", roleLabel: "攻撃役", desc: "弓と罠を操る狩人。素早く弱点を狙い撃つ。", skill: "連射・罠看破・毒の弓", color: "#7aaa76", mods: { hp: 2, atk: 3, def: 0, str: 0, agi: 4, int: 0, spi: 0, dex: 3, luck: 2, mag: 0 }, growth: { hp: 2.3, atk: 1.4, def: 0.5, str: 0.4, agi: 1.2, int: 0.2, spi: 0.2, dex: 0.8, luck: 0.4, mag: 0 } },
+  mage: { name: "魔術師", role: "dps", roleLabel: "攻撃役", desc: "強力な攻撃魔法で敵集団をまとめて焼き払う。", skill: "範囲魔法・魔力高揚", color: "#8a82d6", mods: { hp: -4, atk: -1, def: 0, str: -1, agi: 0, int: 5, spi: 2, dex: 1, luck: 0, mag: 6 }, growth: { hp: 1.8, atk: 0.2, def: 0.4, str: 0.1, agi: 0.4, int: 1.4, spi: 0.8, dex: 0.4, luck: 0.2, mag: 1.9 } },
+  priest: { name: "僧侶", role: "support", roleLabel: "支援役", desc: "神の加護で傷を癒やし、仲間の命を繋ぐ。", skill: "回復・祝福・守りの障壁", color: "#e6d6a8", mods: { hp: 1, atk: 0, def: 1, str: 0, agi: 0, int: 2, spi: 5, dex: 0, luck: 1, mag: 4 }, growth: { hp: 2.2, atk: 0.3, def: 0.6, str: 0.1, agi: 0.3, int: 0.7, spi: 1.4, dex: 0.2, luck: 0.3, mag: 1.4 } },
+  druid: { name: "ドルイド", role: "support", roleLabel: "支援役", desc: "自然の摂理を操り、敵を絡め取り仲間を癒やす。", skill: "回復・緊縛・守りの障壁", color: "#7bbf8d", mods: { hp: 3, atk: 0, def: 1, str: 0, agi: 1, int: 3, spi: 4, dex: 1, luck: 0, mag: 3 }, growth: { hp: 2.5, atk: 0.3, def: 0.7, str: 0.2, agi: 0.5, int: 0.9, spi: 1.1, dex: 0.4, luck: 0.2, mag: 1.1 } },
+  bard: { name: "吟遊詩人", role: "support", roleLabel: "支援役", desc: "歌と機転で仲間を奮い立たせ、戦場の空気を変える。", skill: "鼓舞・妨害・守りの障壁", color: "#d88ca8", mods: { hp: 2, atk: 1, def: 0, str: 0, agi: 2, int: 1, spi: 2, dex: 2, luck: 3, mag: 2 }, growth: { hp: 2.2, atk: 0.5, def: 0.5, str: 0.2, agi: 0.8, int: 0.6, spi: 0.9, dex: 0.7, luck: 0.6, mag: 0.7 } }
 };
 
 /* 性格：すべての性格に上位互換（ID末尾 _plus、tier 2）がある */
@@ -2541,6 +2584,14 @@ function normalizeState(s) {
   s.lossStreak = Math.max(0, Math.min(999, Math.floor(Number(s.lossStreak) || 0)));
   s.offeringCooldown = Math.max(0, Math.floor(Number(s.offeringCooldown) || 0));
   s.market = s.market || [];
+  // 冒険者の週給を約2倍に改定（旧セーブの在籍団員・酒場候補・訓練生候補も一度だけ倍にする）
+  if (!s.advSalaryPay2) {
+    for (const a of s.adventurers) if (a && a.status === "active" && typeof a.salary === "number") a.salary = Math.max(10, round5(a.salary * 2));
+    for (const c of s.market) if (c && typeof c.salary === "number") { c.salary = Math.max(10, round5(c.salary * 2)); c.baseFee = null; }
+    const trList = s.trainingRecruits && Array.isArray(s.trainingRecruits.list) ? s.trainingRecruits.list : [];
+    for (const c of trList) if (c && typeof c.salary === "number") c.salary = Math.max(10, round5(c.salary * 2));
+    s.advSalaryPay2 = true;
+  }
   for (const c of s.market) {
     if (!c) continue;
     if (c.baseFee == null) c.baseFee = round5((c.salary || 0) * 2 + ((c.potential || 1.2) - 1.1) * 60);
@@ -2549,6 +2600,7 @@ function normalizeState(s) {
     c.appearance = upgradeAppearance(c.appearance, c.race, c.gender, c.id || c.name);
     normalizeOwnerTraits(c);
     normalizeLimitBreakFields(c);
+    applyXpCurve(c);
     applyCandidateRivals(c);
   }
   // 訓練場の入団申し込み候補生（旧セーブは未生成の状態から始め、読み込み時に今年分を用意する）
@@ -2558,6 +2610,7 @@ function normalizeState(s) {
   for (const c of s.trainingRecruits.list) {
     c.isCandidate = true;
     c.status = "active";
+    applyXpCurve(c);
     c.gender = inferGender(c);
     c.appearance = upgradeAppearance(c.appearance, c.race, c.gender, c.id || c.name);
     normalizeOwnerTraits(c);
@@ -2698,6 +2751,8 @@ function normalizeState(s) {
     normalizeOwnerTraits(a);
     // 限界突破（Lv.20〜）：旧セーブは0回・0XPから始める
     normalizeLimitBreakFields(a);
+    // レベル別の必要経験値を最新の曲線に合わせる
+    applyXpCurve(a);
   }
   // 旧セーブの成長度タイトルを新しい呼び方へ移行（若手→伸び盛り、中堅/主力→熟練）
   if (!s.growthNames2) {
@@ -3172,7 +3227,20 @@ function calcGuildPower() {
   const teamPow = avg * (act.length / 4) + state.reputation * 0.25;
   return clamp(Math.round(teamPow), 5, 99);
 }
-function xpNextFor(level) { return 45 + level * 35; }
+/* レベルアップに必要な経験値（各レベルから次のレベルへ上がる分）。
+   Lv.1→2:80 / 2→3:115 / 3→4:150 / 4→5:185 / 5→6:220 / 6→7:250 / 7→8:300 /
+   8→9:350 / 9→10:400 / 10→11:500 / 11→12:700 / 12→13:750 / 13→14:800 /
+   14→15:1000 / 15→16:2000 / 16→17:3000 / 17→18:4000 / 18→19:5000 / 19→20:6000 */
+const XP_NEXT_TABLE = [0, 80, 115, 150, 185, 220, 250, 300, 350, 400, 500, 700, 750, 800, 1000, 2000, 3000, 4000, 5000, 6000, 6000];
+function xpNextFor(level) {
+  const lv = clamp(Math.round(Number(level) || 1), 1, MAX_LEVEL);
+  return XP_NEXT_TABLE[lv] || XP_NEXT_TABLE[MAX_LEVEL];
+}
+function applyXpCurve(adv) {
+  if (!adv || typeof adv !== "object") return;
+  const lv = clamp(Math.round(Number(adv.level) || 1), 1, MAX_LEVEL);
+  adv.xpNext = xpNextFor(lv);
+}
 /* ---------- 限界突破（Lv.20〜） ---------- */
 function limitBreakCount(adv) { return clamp(Math.floor(Number(adv && adv.limitBreak) || 0), 0, LIMIT_BREAK_MAX); }
 function limitBreakMaxed(adv) { return !!(adv && (adv.level || 1) >= MAX_LEVEL && limitBreakCount(adv) >= LIMIT_BREAK_MAX); }
@@ -3265,7 +3333,6 @@ function awardXp(adv, amount, mult) {
     while (adv.xp >= adv.xpNext && adv.level < MAX_LEVEL) {
       adv.xp -= adv.xpNext; adv.level++; levels++;
       adv.xpNext = xpNextFor(adv.level);
-      if (adv.level >= 8) adv.xpNext = Math.round(adv.xpNext * 1.06);
     }
     if (adv.level >= MAX_LEVEL) {
       // Lv.20に到達したときの余り経験値も限界突破経験値へ引き継ぐ
@@ -3427,7 +3494,7 @@ function generateAdventurer(opts) {
   let background = opts.background || (CLASS_BACKGROUNDS[clsKey] ? pick(CLASS_BACKGROUNDS[clsKey]) : pick(BACKGROUNDS[cls.role]));
   if (legacy && legacy.type === "child") background = `${legacy.parent.name}の血を引き、${legacy.parent.titles && legacy.parent.titles[0] ? legacy.parent.titles[0] + "の系譜" : "その武勇"}を受け継ぐ`;
   if (legacy && legacy.type === "disciple") background = `${legacy.parent.name}に師事し、その技と心を学んだ`;
-  const salary = round5(22 + level * 7 + (potential - 1) * 48 + (age < 21 ? 4 : 0) + (age > race.peak ? -4 : 0));
+  const salary = adventurerSalaryFor(level, potential, age, race);
   const s = effectiveStats({ base, equipment: gear, cls: clsKey, race: raceKey });
   const adv = {
     id: advId, name: uniqueFullName(given, familyName), familyName, given, gender, race: raceKey, cls: clsKey, role: cls.role, age, gen: legacy && legacy.type === "child" ? legacy.parent.gen + 1 : 1,
@@ -3751,6 +3818,11 @@ function addFreedEnemyFromGuild(m, team, div, reason) {
   });
   if (pool.length > FREED_ENEMY_MAX) pool.splice(0, pool.length - FREED_ENEMY_MAX);
 }
+/* 冒険者の週給（5G単位）。旧来の式のおよそ2倍になるよう改定 */
+function adventurerSalaryFor(level, potential, age, race) {
+  const r = race || RACES.human;
+  return round5(22 + level * 7 + (potential - 1) * 48 + (age < 21 ? 4 : 0) + (age > r.peak ? -4 : 0)) * 2;
+}
 /* レベル1の素の冒険者を、指定レベルまで鍛え上げた状態にする（レベルアップ分の成長を適用） */
 function setAdventurerLevelFromScratch(adv, level) {
   if (!adv) return adv;
@@ -3761,9 +3833,8 @@ function setAdventurerLevelFromScratch(adv, level) {
   adv.limitBreak = 0;
   adv.limitXp = 0;
   adv.xpNext = xpNextFor(target);
-  if (target >= 8) adv.xpNext = Math.round(adv.xpNext * 1.06);
   const race = RACES[adv.race] || RACES.human;
-  adv.salary = round5(22 + target * 7 + ((adv.potential || 1.2) - 1) * 48 + (adv.age < 21 ? 4 : 0) + (adv.age > race.peak ? -4 : 0));
+  adv.salary = adventurerSalaryFor(target, adv.potential || 1.2, adv.age, race);
   for (let lv = 1; lv <= target; lv++) { const st = growthStageByLevel(lv); if (st.min >= 5 && !adv.titles.includes(st.name)) adv.titles.push(st.name); }
   if (target >= HERO_LEVEL) adv.hero = true;
   return adv;
@@ -4165,6 +4236,19 @@ function applyCandidateRivals(c) {
 }
 /* What the player actually pays: the (raised) contract fee, plus an aptitude-based markup when rival guilds are courting. */
 function candidatePrice(c) { return c && c.buyPrice != null ? c.buyPrice : (c ? c.signingFee : 0); }
+/* 酒場の契約金表示用の内訳：基本契約金・競合による高騰・上乗せ・カリスマ割引・実際の支払い額 */
+function candidateFeeBreakdown(c) {
+  const price = candidatePrice(c) || 0;
+  const contested = !!(c && Array.isArray(c.rivals) && c.rivals.length);
+  const baseFee = Math.max(0, Math.round(Number(c && c.baseFee != null ? c.baseFee : (c && c.signingFee) || 0) || 0));
+  const signingFee = Math.max(0, Math.round(Number(c && c.signingFee != null ? c.signingFee : baseFee) || 0));
+  const markupPct = contested ? marketRivalMarkupPct(c) : 0;
+  const beforeCha = contested ? round5(signingFee * (1 + markupPct / 100)) : signingFee;
+  const chaTier = traitTier(c, "charisma");
+  const chaLabel = chaTier === 2 ? "カリスマ" : chaTier === 1 ? "求心力" : "";
+  const discount = Math.max(0, beforeCha - price);
+  return { price, contested, rivals: contested ? c.rivals.length : 0, baseFee, signingFee, markupPct, beforeCha, markupAmount: Math.max(0, beforeCha - signingFee), riseAmount: Math.max(0, signingFee - baseFee), chaTier, chaLabel, discount };
+}
 function findGuildTeamById(id) {
   if (!state || !Array.isArray(state.divisions)) return null;
   for (let d = 0; d < 6; d++) for (const t of (state.divisions[d] || [])) if (t && t.id === id) return t;
@@ -4999,7 +5083,7 @@ function createNewGame(seedInput, guildInput) {
   const seedText = (seedInput || "").trim() || ("DD-" + Date.now().toString(36).toUpperCase());
   const h = hashSeed(seedText);
   state = {
-    version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, leagueCeremonyV1: true, leagueChampionV1: true, gold: START_GOLD, reputation: 12,
+    version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, leagueCeremonyV1: true, leagueChampionV1: true, advSalaryPay2: true, gold: START_GOLD, reputation: 12,
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
     instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
     cityProjects: [], patronOffers6: true, patronOffers7: true, heraldPatronV2: true, heraldPatronV3: true, season8v1: true, contractYearV1: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
@@ -5067,7 +5151,9 @@ function makeCombatHero(adv, hp, policy, envKey) {
     uid: "H" + adv.id, kind: "hero", advId: adv.id, name: adv.name, cls: adv.cls, role: adv.role, race: adv.race,
     personality: pers, trait: traitIds[0] || "", traits: traitIds, level: adv.level, alive: hp > 0, hp: Math.max(0, Math.round(hp)), maxHp: Math.round(s.hp),
     atk, def, mag, spi: s.spi, int: s.int, agi, luck: s.luck, wardBy: null, guard: 0, stunned: 0, poison: 0, poisonDmg: 0,
-    atkBuff: 0, buffTurns: 0, buffCd: 0, spellCd: 0, turns: 0, kills: 0, protects: 0, healed: 0, damage: 0, distracted: false
+    atkBuff: 0, buffTurns: 0, buffCd: 0, spellCd: 0, turns: 0, kills: 0, protects: 0, healed: 0, damage: 0, distracted: false,
+    powerBuff: 0, powerTurns: 0, powerCd: 0, barrierTurns: 0, barrierCd: 0,
+    tauntUntil: 0, tauntReady: 0, tauntDefUntil: 0, aoeTauntUntil: 0, aoeTauntReady: 0
   };
 }
 /* ダンジョンの雑魚とボスを少し強化（強敵は据え置き） */
@@ -5099,7 +5185,8 @@ function makeEnemies(tier, envKey, kind, dangerKey) {
     list.push({
       uid: "E" + i + "_" + randInt(100, 999), kind: "enemy", ekind: kind, name: nm, alive: true, hp: Math.max(1, hp), maxHp: Math.max(1, hp),
       atk: Math.max(1, atk), def: Math.max(0, def), mag: Math.max(1, atk * 0.8), agi: Math.max(1, agi), luck: 4,
-      special: isSpecial ? theme.special : null, specialType: isSpecial ? theme.specialType : null, specialEvery: kind === "boss" ? 3 : kind === "elite" ? 4 : 0, turns: 0, wardBy: null, guard: 0, personality: "", trait: ""
+      special: isSpecial ? theme.special : null, specialType: isSpecial ? theme.specialType : null, specialEvery: kind === "boss" ? 3 : kind === "elite" ? 4 : 0, turns: 0, wardBy: null, guard: 0, personality: "", trait: "",
+      poison: 0, poisonDmg: 0
     });
   }
   return list;
@@ -5112,6 +5199,48 @@ function aliveHeroes(ctx) { return ctx.heroes.filter(h => h.alive); }
 function aliveEnemies(ctx) { return ctx.enemies.filter(e => e.alive); }
 function ratio(c) { return c.maxHp > 0 ? c.hp / c.maxHp : 0; }
 function lowestRatio(list) { return list.slice().sort((a, b) => ratio(a) - ratio(b))[0]; }
+/* 盾役の《挑発》: 効果中は敵の単体攻撃がこの者に集中する。2ラウンド（約5秒）持続、クールタイムも2ラウンド（約5秒）。
+   挑発中は防御力が上がる（1ラウンド＝約3秒）。防御アップは重複せず、再使用しても同じ倍率のまま。 */
+const TAUNT_ROUNDS = 2;
+const TAUNT_COOLDOWN_ROUNDS = 2;
+const TAUNT_DEF_ROUNDS = 1;
+const TAUNT_DEF_MULT = 1.3;
+/* 盾役の《範囲挑発》: HP80%以上のときだけ使え、すべての敵の攻撃対象を自分に集める。
+   1ラウンド（約3秒）持続、クールタイムは4ラウンド。 */
+const AOE_TAUNT_ROUNDS = 1;
+const AOE_TAUNT_COOLDOWN_ROUNDS = 4;
+const AOE_TAUNT_HP_MIN = 0.8;
+/* 新スキル: レンジャー《毒の弓》（3ラウンド継続の毒ダメージ）、魔術師・戦士・ランサーの自己強化、支援役《守りの障壁》 */
+const RANGER_POISON_TURNS = 3;
+const RANGER_POISON_CD = 2;
+const POWER_BUFF_ROUNDS = 2;
+const POWER_BUFF_CD = 3;
+const BARRIER_ROUNDS = 2;
+const BARRIER_COOLDOWN_ROUNDS = 3;
+const BARRIER_REDUCTION = 0.35;
+function castPowerBuff(h, ctx, name, amount) {
+  /* 自己強化は重複せず、同じ倍率で上書き・更新する */
+  h.powerBuff = Math.max(h.powerBuff || 0, amount);
+  h.powerTurns = Math.max(h.powerTurns || 0, POWER_BUFF_ROUNDS);
+  h.powerCd = POWER_BUFF_CD;
+  evPush(ctx, { k: "skill", src: h.uid, name, selfBuff: true });
+  roundLog(ctx, `${h.name}の《${name}》！ しばらく与えるダメージが${Math.round(amount * 100)}%上がった（約5秒）`, "rl-good");
+  h.turns++;
+}
+function pickTaunter(list) {
+  return list.length ? list.sort((a, b) => (b.def - a.def) || (a.uid < b.uid ? -1 : 1))[0] : null;
+}
+function aoeTauntHero(ctx) {
+  return pickTaunter(ctx.heroes.filter(h => h.alive && h.aoeTauntUntil && ctx.round <= h.aoeTauntUntil));
+}
+function tauntHero(ctx) {
+  return aoeTauntHero(ctx) || pickTaunter(ctx.heroes.filter(h => h.alive && h.tauntUntil && ctx.round <= h.tauntUntil));
+}
+/* 範囲挑発の効果中は、敵の全体攻撃も盾役1人に集中する。 */
+function enemySpreadTargets(heroes, ctx) {
+  const a = aoeTauntHero(ctx);
+  return a ? [a] : heroes.slice();
+}
 
 function applyTrueDamage(target, amount, sourceName, ctx) {
   if (!target || !target.alive) return 0;
@@ -5157,11 +5286,18 @@ function strike(src, tgt, power, opts, ctx) {
     if (hasPers(tgt, "calm")) cc *= persTierOf(tgt) === 2 ? 0.35 : 0.5;
     if (chance(cc)) { crit = true; power *= 1.7; }
   }
+  // 自己強化（魔術師・戦士・ランサー）中の与ダメージアップ。重複なしの単一倍率。
+  if (src.kind === "hero" && src.powerTurns > 0 && src.powerBuff > 0) power *= 1 + src.powerBuff;
   const defFactor = opts.defFactor != null ? opts.defFactor : (opts.type === "magic" ? 0.40 : 0.55);
-  let dmg = power - tgt.def * defFactor;
+  // 挑発中の防御アップ（重複なしの単一倍率）
+  const defUp = !!(tgt.kind === "hero" && tgt.tauntDefUntil && ctx.round <= tgt.tauntDefUntil);
+  const barrier = !!(tgt.kind === "hero" && tgt.barrierTurns > 0);
+  let tgtDef = defUp ? tgt.def * TAUNT_DEF_MULT : tgt.def;
+  let dmg = power - tgtDef * defFactor;
   if (ctx.env === "flooded" && opts.element === "fire") dmg *= 0.8;
   if (ctx.env === "heat" && src.kind === "enemy" && opts.element === "fire") dmg *= 1.15;
   if (tgt.guard > 0) dmg *= 0.7;
+  if (barrier) dmg *= 1 - BARRIER_REDUCTION;
   if (src.kind === "hero") {
     if (opts.type === "magic") { const ar = traitTier(src, "arcanist"); if (ar) dmg *= 1 + (ar === 2 ? 0.14 : 0.08); }
     else { const ma = traitTier(src, "martial"); if (ma) dmg *= 1 + (ma === 2 ? 0.14 : 0.08); }
@@ -5185,7 +5321,7 @@ function strike(src, tgt, power, opts, ctx) {
   if (src.kind === "hero") src.damage += dmg;
   const cls = crit ? "rl-crit" : (tgt.kind === "hero" ? "rl-bad" : "rl-good");
   roundLog(ctx, `${src.name}の${opts.label}！ ${tgt.name}に${dmg}ダメージ${crit ? " ― 会心の一撃！" : ""}`, cls);
-  evPush(ctx, { k: "hit", src: src.uid, tgt: tgt.uid, dmg, crit, label: opts.label, type: opts.type || "phys", element: opts.element || null, ranged: !!(opts.ranged || opts.type === "magic"), special: !!opts.special, guarded, hp: tgt.hp, dead: tgt.hp <= 0, heal: healed });
+  evPush(ctx, { k: "hit", src: src.uid, tgt: tgt.uid, dmg, crit, label: opts.label, type: opts.type || "phys", element: opts.element || null, ranged: !!(opts.ranged || opts.type === "magic"), special: !!opts.special, guarded, defUp, barrier, hp: tgt.hp, dead: tgt.hp <= 0, heal: healed });
   if (tgt.hp <= 0 && tgt.alive) {
     tgt.alive = false; tgt.wardBy = null;
     if (tgt.kind === "enemy") {
@@ -5261,6 +5397,8 @@ function chooseEnemyTarget(hero, ctx) {
 }
 
 function chooseEnemyAttackTarget(heroes, ctx) {
+  const taunted = tauntHero(ctx);
+  if (taunted) return taunted;
   if (ctx.bossAware && ctx.round >= 2 && chance(0.25)) return pick(heroes);
   if (chance(0.32)) return lowestRatio(heroes);
   return pick(heroes);
@@ -5275,6 +5413,8 @@ function heroTurn(h, ctx) {
   if (h.stunned > 0) { h.stunned--; roundLog(ctx, `${h.name}は体が凍りついて動けない…`, "rl-bad"); return; }
   if (h.spellCd > 0) h.spellCd--;
   if (h.buffCd > 0) h.buffCd--;
+  if (h.powerCd > 0) h.powerCd--;
+  if (h.barrierCd > 0) h.barrierCd--;
   const enemies = aliveEnemies(ctx);
   const allies = aliveHeroes(ctx);
   if (!enemies.length || !allies.length) return;
@@ -5286,8 +5426,31 @@ function heroTurn(h, ctx) {
   const lowAlly = lowestRatio(allies);
   let lowOther = lowestRatio(allies.filter(a => a !== h));
   const lowHpMult = hasPers(h, "coward") && ratio(h) < 0.5 ? (persTierOf(h) === 2 ? 0.95 : 0.9) : 1;
+  // 支援役の《守りの障壁》: HPが減っている仲間を優先し、障壁が未付与の相手に張る（重複なし）
+  const barrierTarget = (h.role === "support" && h.barrierCd <= 0)
+    ? allies.filter(a => a !== h && ratio(a) < 0.92 && !(a.barrierTurns > 0)).sort((a, b) => ratio(a) - ratio(b))[0] : null;
 
   if (h.role === "tank") {
+    // HP80%以上でクールタイムが明けていれば、《範囲挑発》を最優先で使う
+    if (h.aoeTauntReady <= ctx.round && ratio(h) >= AOE_TAUNT_HP_MIN && allies.length > 1) {
+      h.aoeTauntUntil = Math.max(h.aoeTauntUntil || 0, ctx.round + AOE_TAUNT_ROUNDS - 1);
+      h.tauntDefUntil = Math.max(h.tauntDefUntil || 0, ctx.round + TAUNT_DEF_ROUNDS - 1);
+      h.aoeTauntReady = ctx.round + AOE_TAUNT_COOLDOWN_ROUNDS;
+      evPush(ctx, { k: "skill", src: h.uid, name: "範囲挑発", taunt: true, aoeTaunt: true });
+      roundLog(ctx, `${h.name}の《範囲挑発》！ すべての敵の狙いを自分に集めた（約3秒）`, "rl-good");
+      h.turns++;
+      return;
+    }
+    // 盾役はクールタイムが明けていれば《挑発》を使い、敵の攻撃を自分に集める
+    if (h.tauntReady <= ctx.round && allies.length > 1) {
+      h.tauntUntil = Math.max(h.tauntUntil || 0, ctx.round + TAUNT_ROUNDS - 1);
+      h.tauntDefUntil = Math.max(h.tauntDefUntil || 0, ctx.round + TAUNT_DEF_ROUNDS - 1);
+      h.tauntReady = ctx.round + TAUNT_COOLDOWN_ROUNDS;
+      evPush(ctx, { k: "skill", src: h.uid, name: "挑発", taunt: true });
+      roundLog(ctx, `${h.name}の《挑発》！ 敵の攻撃を自分に引きつけ、防御力が上がった（約3秒）`, "rl-good");
+      h.turns++;
+      return;
+    }
     if (h.cls === "guardian") {
       if ((lowOther && ratio(lowOther) < 0.92 && protectAlly(h, ctx)) || false) { /* guarded */ }
       else { target = chooseEnemyTarget(h, ctx); const pw = buffedAtk * lowHpMult; actedDamage = true; strike(h, target, pw, { type: "phys", label: "戦鎚撃", defFactor: 0.55, canCrit: true, critChance: 0.05 + h.luck * 0.006 }, ctx); }
@@ -5303,12 +5466,22 @@ function heroTurn(h, ctx) {
       else if (lowOther && ratio(lowOther) < 0.84 && protectAlly(h, ctx)) { /* guarded */ }
       else { target = chooseEnemyTarget(h, ctx); actedDamage = true; strike(h, target, buffedMag * 0.95, { type: "magic", label: "聖光撃", defFactor: 0.4, canCrit: true, critChance: 0.06 + h.luck * 0.006 }, ctx); }
     }
+  } else if (barrierTarget) {
+    const t = barrierTarget;
+    t.barrierTurns = Math.max(t.barrierTurns || 0, BARRIER_ROUNDS);
+    h.barrierCd = BARRIER_COOLDOWN_ROUNDS;
+    evPush(ctx, { k: "barrier", src: h.uid, tgt: t.uid, hp: t.hp, rounds: BARRIER_ROUNDS });
+    roundLog(ctx, `${h.name}の《守りの障壁》！ ${t.name}の周りにダメージを35%軽減する障壁を張った（約5秒）`, "rl-good");
+    h.turns++;
+    return;
   } else if (h.cls === "warrior") {
+    if (h.powerCd <= 0) { castPowerBuff(h, ctx, "闘志", 0.30); return; }
     target = chooseEnemyTarget(h, ctx); actedDamage = true;
     const heavy = h.turns % 3 === 2;
     const pw = buffedAtk * (heavy ? 1.58 : 1.22) * lowHpMult;
     strike(h, target, pw, { type: "phys", label: heavy ? "強撃" : "斬撃", defFactor: 0.55, canCrit: true, critChance: 0.05 + h.luck * 0.006 + (heavy ? 0.05 : 0) }, ctx);
   } else if (h.cls === "lancer") {
+    if (h.powerCd <= 0) { castPowerBuff(h, ctx, "槍気", 0.25); return; }
     target = chooseEnemyTarget(h, ctx); actedDamage = true;
     const combo = h.turns % 3 === 2;
     if (!combo) {
@@ -5325,13 +5498,29 @@ function heroTurn(h, ctx) {
       }
     }
   } else if (h.cls === "ranger") {
-    target = chooseEnemyTarget(h, ctx); actedDamage = true;
-    const volley = h.turns % 2 === 1;
-    if (volley) {
-      roundLog(ctx, `${h.name}の連射！`, "rl-good");
-      for (let i = 0; i < 2 && target && target.alive; i++) strike(h, target, buffedAtk * 0.72, { type: "phys", label: i === 0 ? "連射" : "貫通矢", defFactor: 0.5, canCrit: true, critChance: 0.10 + h.luck * 0.006, ranged: true }, ctx);
-    } else strike(h, target, buffedAtk * 1.12, { type: "phys", label: "狙い撃ち", defFactor: 0.45, canCrit: true, critChance: 0.11 + h.luck * 0.006, ranged: true }, ctx);
+    if (h.spellCd <= 0) {
+      target = chooseEnemyTarget(h, ctx); actedDamage = true;
+      evPush(ctx, { k: "skill", src: h.uid, name: "毒の弓" });
+      roundLog(ctx, `${h.name}の《毒の弓》！`, "rl-good");
+      strike(h, target, buffedAtk * 1.05, { type: "phys", label: "毒の弓", defFactor: 0.45, canCrit: true, critChance: 0.07 + h.luck * 0.006, ranged: true }, ctx);
+      if (target && target.alive) {
+        const pd = Math.max(2, Math.round(buffedAtk * 0.35));
+        target.poison = Math.max(target.poison || 0, RANGER_POISON_TURNS);
+        target.poisonDmg = Math.max(target.poisonDmg || 0, pd);
+        evPush(ctx, { k: "poisoned", tgt: target.uid, dmg: target.poisonDmg, turns: target.poison });
+        roundLog(ctx, `${target.name}は毒に侵された！（毎ラウンド${target.poisonDmg}ダメージ）`, "rl-good");
+      }
+      h.spellCd = RANGER_POISON_CD;
+    } else {
+      target = chooseEnemyTarget(h, ctx); actedDamage = true;
+      const volley = h.turns % 2 === 1;
+      if (volley) {
+        roundLog(ctx, `${h.name}の連射！`, "rl-good");
+        for (let i = 0; i < 2 && target && target.alive; i++) strike(h, target, buffedAtk * 0.72, { type: "phys", label: i === 0 ? "連射" : "貫通矢", defFactor: 0.5, canCrit: true, critChance: 0.10 + h.luck * 0.006, ranged: true }, ctx);
+      } else strike(h, target, buffedAtk * 1.12, { type: "phys", label: "狙い撃ち", defFactor: 0.45, canCrit: true, critChance: 0.11 + h.luck * 0.006, ranged: true }, ctx);
+    }
   } else if (h.cls === "mage") {
+    if (h.powerCd <= 0) { castPowerBuff(h, ctx, "魔力高揚", 0.35); return; }
     if (h.spellCd > 0) {
       target = chooseEnemyTarget(h, ctx); actedDamage = true;
       strike(h, target, buffedAtk * 0.75, { type: "phys", label: "杖撃", defFactor: 0.5, canCrit: true, critChance: 0.04 + h.luck * 0.005 }, ctx);
@@ -5390,26 +5579,27 @@ function enemyTurn(e, ctx) {
     evPush(ctx, { k: "skill", src: e.uid, name: e.special, enemy: true, specialType: e.specialType });
     roundLog(ctx, `${e.name}の必殺技《${e.special}》！`, "rl-crit");
     const t = e.specialType;
+    const spread = enemySpreadTargets(heroes, ctx);
     if (t === "aoe") {
-      for (const h of heroes.slice()) if (h.alive) strike(e, h, e.atk * 0.74, { type: "phys", label: e.special, defFactor: 0.38, canCrit: false, element: "fire", special: true, ranged: true }, ctx);
+      for (const h of spread) if (h.alive) strike(e, h, e.atk * 0.74, { type: "phys", label: e.special, defFactor: 0.38, canCrit: false, element: "fire", special: true, ranged: true }, ctx);
     } else if (t === "poison") {
-      for (const h of heroes.slice()) if (h.alive) { strike(e, h, e.atk * 0.50, { type: "magic", label: e.special, defFactor: 0.35, canCrit: false, special: true, ranged: true }, ctx); if (h.alive) { h.poison = Math.max(h.poison, 2); h.poisonDmg = 3 + Math.round(ctx.tier * 0.8); } }
+      for (const h of spread) if (h.alive) { strike(e, h, e.atk * 0.50, { type: "magic", label: e.special, defFactor: 0.35, canCrit: false, special: true, ranged: true }, ctx); if (h.alive) { h.poison = Math.max(h.poison, 2); h.poisonDmg = 3 + Math.round(ctx.tier * 0.8); } }
       roundLog(ctx, "毒の胞子が漂い、冒険者たちを蝕む…", "rl-bad");
     } else if (t === "heavy") {
-      const h = lowestRatio(heroes); strike(e, h, e.atk * 1.58, { type: "phys", label: e.special, defFactor: 0.45, canCrit: false, special: true }, ctx);
+      const h = tauntHero(ctx) || lowestRatio(heroes); strike(e, h, e.atk * 1.58, { type: "phys", label: e.special, defFactor: 0.45, canCrit: false, special: true }, ctx);
     } else if (t === "frost") {
-      for (const h of heroes.slice()) if (h.alive) { strike(e, h, e.atk * 0.58, { type: "magic", label: e.special, defFactor: 0.35, canCrit: false, special: true, ranged: true }, ctx); if (h.alive && chance(0.32)) h.stunned = Math.max(h.stunned, 1); }
+      for (const h of spread) if (h.alive) { strike(e, h, e.atk * 0.58, { type: "magic", label: e.special, defFactor: 0.35, canCrit: false, special: true, ranged: true }, ctx); if (h.alive && chance(0.32)) h.stunned = Math.max(h.stunned, 1); }
     } else if (t === "drain") {
       let total = 0;
-      for (const h of heroes.slice()) if (h.alive) total += strike(e, h, e.atk * 0.68, { type: "magic", label: e.special, defFactor: 0.35, canCrit: false, special: true, ranged: true }, ctx);
+      for (const h of spread) if (h.alive) total += strike(e, h, e.atk * 0.68, { type: "magic", label: e.special, defFactor: 0.35, canCrit: false, special: true, ranged: true }, ctx);
       if (total > 0) { const heal = Math.round(total * 0.5); e.hp = Math.min(e.maxHp, e.hp + heal); roundLog(ctx, `${e.name}は損害の半分（${heal}）を吸収した。`, "rl-bad"); }
     } else if (t === "guild_magic" || t === "magic") {
       // 敵ギルドの術師: 魔法(mag)と知力(int)を反映した全体魔法。
       const pw = (e.mag || e.atk) * (e.magMult || 1) * 0.60;
-      for (const h of heroes.slice()) if (h.alive) strike(e, h, pw, { type: "magic", label: e.special, defFactor: 0.38, canCrit: false, special: true, ranged: true }, ctx);
+      for (const h of spread) if (h.alive) strike(e, h, pw, { type: "magic", label: e.special, defFactor: 0.38, canCrit: false, special: true, ranged: true }, ctx);
     } else if (t === "guild_heavy") {
       // 敵ギルドの主将: 攻撃(atk)と筋力(str)を反映した一撃。
-      const h = lowestRatio(heroes);
+      const h = tauntHero(ctx) || lowestRatio(heroes);
       strike(e, h, e.atk * (e.physMult || 1) * 1.55, { type: "phys", label: e.special, defFactor: 0.45, canCrit: false, special: true }, ctx);
     }
   } else {
@@ -5453,8 +5643,19 @@ function envRoundEnd(ctx) {
   for (const h of ctx.heroes.slice()) {
     if (h.alive && h.poison > 0) { h.poison--; applyTrueDamage(h, h.poisonDmg, "毒", ctx); if (h.poison === 0) h.poisonDmg = 0; }
   }
+  // レンジャー《毒の弓》の継続ダメージ（敵の毒）
+  for (const e of ctx.enemies.slice()) {
+    if (e.alive && e.poison > 0) {
+      e.poison--;
+      const d = Math.max(1, e.poisonDmg || 1);
+      applyTrueDamage(e, d, "毒", ctx);
+      if (e.poison === 0) { e.poisonDmg = 0; evPush(ctx, { k: "poisonEnd", tgt: e.uid }); }
+    }
+  }
   for (const h of ctx.heroes) {
     if (h.buffTurns > 0) { h.buffTurns--; if (h.buffTurns === 0) h.atkBuff = 0; }
+    if (h.powerTurns > 0) { h.powerTurns--; if (h.powerTurns === 0) h.powerBuff = 0; }
+    if (h.barrierTurns > 0) h.barrierTurns--;
   }
 }
 
@@ -7818,6 +8019,7 @@ function sidebarHTML() {
   const groups = [];
   for (const t of TABS) { let g = groups.find(x => x.name === t.group); if (!g) { g = { name: t.group, items: [] }; groups.push(g); } g.items.push(t); }
   return `<div class="brand">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 36)}<div class="brand-text"><div class="brand-name">${esc(state.guild.name)}${ddTrophyMarkHTML(13)}</div><div class="brand-sub">Dragon's Dream</div></div></div>
+    <button type="button" class="manual-btn" data-action="open_manual" aria-label="説明書を開く">${icon("book", 21)}<span class="mb-text"><b>説明書</b><small>メニューの説明と進め方</small></span></button>
     <nav class="nav" aria-label="メインメニュー">${groups.map(g => `<div class="nav-group"><div class="nav-group-label">${g.name}</div>${g.items.map(t => `<button class="nav-item ${view.tab === t.id ? "active" : ""}" data-action="nav" data-tab="${t.id}">${icon(t.icon, 17)}<span>${t.label}</span>${t.id === "prep" && state.week >= SEASON_WEEKS ? '<span class="nav-dot"></span>' : ""}</button>`).join("")}</div>`).join("")}</nav>
     <div class="sidebar-foot"><button class="btn btn-sm btn-subtle" data-action="save_game">${icon("save", 14)}セーブ</button><button class="btn btn-sm btn-subtle" data-action="open_settings">${icon("settings", 14)}設定</button></div>`;
 }
@@ -8370,29 +8572,42 @@ function pageGuilds() {
 
 /* ---------- Market ---------- */
 function candidateStats(c) { const s = effectiveStats(c); return `<div class="stats"><div><span>HP</span><b>${s.hp}</b></div><div><span>攻撃</span><b>${s.atk}</b></div><div><span>防御</span><b>${s.def}</b></div><div><span>魔法</span><b>${s.mag}</b></div></div>`; }
+function candidateFeeBoxHTML(c) {
+  const fb = candidateFeeBreakdown(c);
+  const note = fb.contested
+    ? `基本${fmt(fb.baseFee)}G${fb.riseAmount ? ` ＋競合${fb.rivals}ギルド +${fmt(fb.riseAmount)}G` : ""} ＋上乗せ${fb.markupPct}％ +${fmt(fb.markupAmount)}G${fb.discount ? ` − ${fb.chaLabel}割引 −${fmt(fb.discount)}G` : ""} ＝ 支払い額 ${fmt(fb.price)}G`
+    : fb.discount
+      ? `基本${fmt(fb.baseFee)}G − ${fb.chaLabel}割引 −${fmt(fb.discount)}G ＝ 支払い額 ${fmt(fb.price)}G`
+      : "契約金は雇用時の一度だけ。週給は毎週の精算で差し引かれます。";
+  return `<div class="fee-box">
+    <div class="fee-grid">
+      <div class="fee-cell"><span>契約金（支払い額・初回のみ）</span><b class="gold">${fmt(fb.price)}G</b></div>
+      <div class="fee-cell"><span>週給（毎週）</span><b>${c.salary}G</b></div>
+      <div class="fee-cell"><span>契約期間</span><b>${c.contract}年</b></div>
+    </div>
+    <div class="fee-note">${note}</div>
+  </div>`;
+}
 function candidateRivalBoxHTML(c) {
   const rivals = Array.isArray(c.rivals) ? c.rivals : [];
   if (!rivals.length) return "";
-  const price = candidatePrice(c);
-  const markupPct = marketRivalMarkupPct(c);
-  const cha = traitTier(c, "charisma");
+  const fb = candidateFeeBreakdown(c);
   return `<div class="rival-box">
     <div class="rival-head">${icon("swords", 12)}<b>他ギルド交渉中</b><span class="badge badge-red">${rivals.length}ギルド</span></div>
     <div class="rival-chips">${rivals.map(r => `<span class="rival-chip">${esc(r.name)}<em>${DIVISION_SHORT[r.div] || ""}</em></span>`).join("")}</div>
-    <div class="rival-fee">${icon("coins", 12)}<span>交渉で高騰した契約金 <b>${fmt(c.signingFee)}G</b>／${markupPct}％上乗せ${cha ? `${cha === 2 ? "カリスマ" : "求心力"}補正込み` : ""}の <b class="gold">${fmt(price)}G</b> で雇用できます</span></div>
+    <div class="rival-fee">${icon("coins", 12)}<span>他ギルドと交渉中です。競合が多いほど基本契約金が高騰し、さらに<b>${fb.markupPct}％</b>の上乗せ${fb.chaTier ? `（${fb.chaLabel}で軽減）` : ""}が必要になります。支払い額は契約金の内訳を確認してください。</span></div>
   </div>`;
 }
 function candidateCardHTML(c) {
   const price = candidatePrice(c);
   const contested = (c.rivals || []).length > 0;
-  const cha = traitTier(c, "charisma");
   return `<div class="candidate-card ${c.origin && c.origin.type !== "poach" ? "legacy" : ""} ${contested ? "contested" : ""}">
     <div class="c-top">${portraitSVG(c, 52)}<div class="grow"><div class="nm">${esc(c.name)}${genderMarkHTML(c)}</div><div class="sub">${RACES[c.race].name}・${CLASSES[c.cls].name}・${c.age}歳・Lv.${c.level}</div><div class="chip-row mt4">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">他ギルド交渉中</span>' : ""}${c.gen >= 2 ? `<span class="badge badge-purple">第${c.gen}代</span>` : ""}</div></div></div>
     ${c.origin ? `<div class="origin">${c.origin.type === "child" ? "血脈：英雄の子" : "師弟：英雄の弟子"}　${esc(c.background)}</div>` : c.freedFrom ? `<div class="origin freed">${icon("scroll", 11)}<span>${esc(c.background)}</span></div>` : `<div class="small muted mt8" style="line-height:1.6">${esc(c.background)}</div>`}
     ${candidateStats(c)}
     <div class="tags chip-row mt8">${advTagListHTML(c)}<span class="tag">信頼 ${c.loyalty}</span></div>
     ${candidateRivalBoxHTML(c)}
-    <div class="terms">週給 <b>${c.salary}G</b>　契約 <b>${c.contract}年</b>　${contested ? `契約金 <b>${fmt(c.signingFee)}G</b>＋${marketRivalMarkupPct(c)}％${cha ? `−${cha === 2 ? "カリスマ" : "求心力"}` : ""}＝<b class="gold">${fmt(price)}G</b>` : `契約金 <b class="gold">${fmt(price)}G</b>`}</div>
+    ${candidateFeeBoxHTML(c)}
     <div class="c-foot"><button class="btn btn-sm btn-ghost" data-action="open_candidate" data-id="${c.id}">${icon("search", 13)}人物を見る</button><button class="btn btn-sm btn-primary" style="margin-left:auto" data-action="hire_adv" data-id="${c.id}" ${state.gold < price ? "disabled" : ""}>${icon("plus", 13)}雇用する</button></div>
   </div>`;
 }
@@ -8822,6 +9037,7 @@ function refreshModal() {
   else if (m.type === "leaderSelect") openModal(leaderSelectHTML(), "wide");
   else if (m.type === "contract") showContractNegotiationModal(m.after);
   else if (m.type === "settings") showSettingsModal();
+  else if (m.type === "manual") showManualModal();
   else if (m.type === "guild") showGuildModal(m.id, m.div);
   else if (m.type === "poach") showPoachModal(m.teamId, m.memberId, m.div);
   else if (m.type === "poachResult") showPoachResult(m.result);
@@ -8919,11 +9135,9 @@ function advModalHTML(a) {
 function candidateModalHTML(c) {
   const s = effectiveStats(c);
   const stats = STAT_KEYS.map(k => `<div class="stat-box"><div class="k">${STAT_NAMES[k]}</div><div class="v">${s[k]}</div></div>`).join("");
-  const price = candidatePrice(c);
-  const contested = (c.rivals || []).length > 0;
-  const markupPct = marketRivalMarkupPct(c);
-  const markedPrice = contested ? round5(c.signingFee * (1 + markupPct / 100)) : c.signingFee;
-  const chaTier = traitTier(c, "charisma");
+  const fb = candidateFeeBreakdown(c);
+  const price = fb.price;
+  const contested = fb.contested;
   return `${modalHeader(`${esc(c.name)}${genderMarkHTML(c)}`, `${RACES[c.race].name}・${CLASSES[c.cls].name}（${ROLES[c.role]}）／ ${c.age}歳・第${c.gen || 1}代`)}
     <div class="adv-hero">${portraitSVG(c, 88)}<div class="grow"><div class="chip-row">${roleBadge(c.role)}${gradeBadge(c.potential)}${growthBadge(c)}${c.freedFrom ? '<span class="badge badge-teal">元敵団員</span>' : ""}${contested ? '<span class="badge badge-red">他ギルド交渉中</span>' : ""}${c.origin ? `<span class="badge badge-purple">${c.origin.type === "child" ? "英雄の血脈" : "英雄の弟子"}</span>` : ""}</div><div class="row wrap mt8" style="gap:6px">${advTagListHTML(c)}<span class="tag">特技：${esc((CLASSES[c.cls] || {}).skill || "")}</span><span class="tag">忠誠 ${c.loyalty}</span></div><div class="small muted mt8" style="line-height:1.65">${esc(c.background || "")}</div></div></div>
     ${c.origin ? `<div class="info-quote mt12">${c.origin.type === "child" ? "英雄の血を引き、高い素質と家名を受け継いでいる。" : "英雄に師事し、その技と心を受け継いでいる。"}雇用すると家系図に記録されます。</div>` : ""}
@@ -8931,10 +9145,12 @@ function candidateModalHTML(c) {
     <div class="two-col mt12">${traitInfoBoxesHTML(c)}</div>
     <div class="report-section"><h4>${icon("star", 14)} 能力値 <span class="badge badge-muted">Lv.${c.level}</span> <span class="xs muted">潜在 ${c.potential.toFixed(2)}</span></h4><div class="stat-table">${stats}</div></div>
     <div class="report-section"><h4>${icon("scroll", 14)} 雇用条件</h4>
-      ${contested ? `<div class="kv"><span>他ギルドの交渉で高騰した契約金</span><b class="gold">${fmt(c.signingFee)}G</b></div><div class="kv"><span>上乗せ（＋${markupPct}％）</span><b>+${fmt(markedPrice - c.signingFee)}G</b></div>` : ""}
-      ${contested && chaTier && markedPrice > price ? `<div class="kv"><span>${chaTier === 2 ? "カリスマ" : "求心力"}による軽減</span><b>-${fmt(markedPrice - price)}G</b></div>` : ""}
-      <div class="kv"><span>契約金（支払い額）</span><b class="gold">${fmt(price)}G</b></div>
-      <div class="kv"><span>週給</span><b>${c.salary}G</b></div>
+      <div class="kv"><span>基本契約金</span><b>${fmt(fb.baseFee)}G</b></div>
+      ${fb.riseAmount ? `<div class="kv"><span>他ギルドとの競合（${fb.rivals}ギルド）による高騰</span><b>+${fmt(fb.riseAmount)}G</b></div>` : ""}
+      ${contested ? `<div class="kv"><span>競合時の上乗せ（＋${fb.markupPct}％）</span><b>+${fmt(fb.markupAmount)}G</b></div>` : ""}
+      ${fb.discount ? `<div class="kv"><span>${fb.chaLabel}による軽減</span><b class="green">−${fmt(fb.discount)}G</b></div>` : ""}
+      <div class="kv"><span>契約金（支払い額・初回のみ）</span><b class="gold" style="font-size:16px">${fmt(price)}G</b></div>
+      <div class="kv"><span>週給（毎週の精算）</span><b>${c.salary}G</b></div>
       <div class="kv"><span>契約期間</span><b>${c.contract}年</b></div>
       <div class="kv"><span>現在の団員枠</span><b>${activeAdvs().length} / ${rosterCap()}名</b></div>
     </div>
@@ -9305,6 +9521,54 @@ function showSettingsModal() {
     <div class="report-section"><h4>${icon("upload", 14)} インポート（読み込み）</h4><textarea id="importData" class="input" rows="4" placeholder="書き出したJSONをここに貼り付けてください" aria-label="インポートデータ"></textarea><div class="row mt8"><button class="btn btn-sm" data-action="import_data">${icon("upload", 13)}このデータを読み込む</button><span class="xs muted">現在のセーブは上書きされます。</span></div></div>
     <div class="report-section"><h4>${icon("refresh", 14)} 新しい世界</h4><div class="small muted" style="line-height:1.75">現在のギルドを破棄して、名前とシードを決めて最初から始めます。同じシードと同じ名前なら、同じ大陸・同じ初期メンバーが生まれます。</div><button class="btn btn-danger btn-sm mt8" data-action="ask_reset">${icon("trash", 13)}新しい世界を始める</button></div>
     <div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`, "wide");
+}
+
+/* ---------- Manual / how to play ---------- */
+function showManualModal() {
+  view.modal = { type: "manual" };
+  const groups = [
+    { name: "ギルド", sub: "拠点の確認と、出撃する団員を整える", items: [
+      { icon: "home", title: "ホーム", desc: "今の所持金・評判・順位・団員数と、その週に必要なことをまとめて確認できます。契約切れや療養中のお知らせもここに出るので、まずはここを見ましょう。大きなボタンから遠征準備や週休暇へ進めます。" },
+      { icon: "users", title: "冒険者", desc: "団員の能力・特性・職業・装備・契約を確認できます。人物カードを押すと、訓練・療養・契約更新・装備変更・解雇ができます。団長を決めると経験値獲得が+5%になり、1年の終わりまで交代できません。Lv.18に届くと英雄になります。" },
+      { icon: "shield", title: "パーティー", desc: "迷宮とリーグ決戦に出るメンバーを決めます。人数は所属リーグで決まり、1部・2部は6人、3部・4部は5人、5部・6部は4人です。盾役・攻撃役・支援役のバランスを見て配置し、療養中の団員は外しましょう。「おまかせ編成」と「最強装備」も便利です。" }
+    ] },
+    { name: "探索", sub: "迷宮に挑み、リーグを駆け上がる", items: [
+      { icon: "map", title: "ダンジョン", desc: "挑む迷宮と環境を選びます。推奨Lvと解放条件を確認し、自分たちに合う層を選びましょう。部屋の並びは毎回変わり、罠・キャンプ広場・回復の泉などが現れます。深い層ほど強い装備が手に入ります。" },
+      { icon: "compass", title: "遠征準備", desc: "選んだ迷宮へ出撃する直前の準備画面です。出撃メンバー、探索方針、危険度（敵の強さと報酬）、撤退の目安（HPが何％を切ったら引くか）、持ち込む回復薬を確認して出撃します。探索と戦闘は自動で進み、結果は遠征レポートで確認できます。" },
+      { icon: "trophy", title: "リーグ", desc: "48ギルドが6つのリーグに分かれて戦います。1年は春夏秋冬の4節で、各節は全8週。第1〜7週は8ギルドの総当たり戦、第8週はタイゼリア魔王城（全10階層）への侵攻です。上位2ギルドは昇格、下位2ギルドは降格（6部は降格なし）。冬の終わりには1部・2部のDragon's Dreamトーナメントがあります。" },
+      { icon: "eye", title: "他ギルド", desc: "ライバルギルドの戦力・平均Lv・所属団員・戦績を見比べられます。気になる相手は偵察して性格・特性・素質を調べたり、移籍金を払って団員を引き抜いたりできます。引き抜きは高額ですが成功率は100%です。" }
+    ] },
+    { name: "運営", sub: "お金を稼ぎ、施設と装備を育てる", items: [
+      { icon: "store", title: "冒険者酒場", desc: "フリー冒険者や、修練場で教える師範を契約金を払って雇えます。候補は週が進むと入れ替わり、「顔ぶれを変える」で今すぐ更新することもできます（更新するほど値上がりし、毎週リセット）。回復薬（35G）と週替わりの装備もここで買えます。" },
+      { icon: "hammer", title: "施設", desc: "ギルド本館・酒場・礼拝堂・療養所・クエスト受付所・訓練場を拡張します。ギルド本館を広げると団員枠が増え、Lv.2から修練場（師範）が使えます。拡張には一度きりの費用と毎週の維持費がかかるので、効果と相談して選びましょう。" },
+      { icon: "flag", title: "王都への投資", desc: "王都の街道や施設を一度だけ支援すると、その効果がずっと続きます。投資先は複数あり、必要な資金もさまざま。遠征や運営に役立つ永続効果を得られるので、資金に余裕ができたら検討しましょう。" },
+      { icon: "gem", title: "装備庫", desc: "装備を購入・仕入れて在庫に保管し、冒険者に装備させます。40Gで新しい入荷を探せます。不要な装備は売却でき、装備中の人をまとめて整える「最強装備」もあります。" },
+      { icon: "scroll", title: "街のクエスト", desc: "受付所に届いた依頼に、パーティーに入っていない元気な控えの団員を派遣します。依頼は1〜3週間かけて進み、完了すると報酬が入ります。療養中や依頼で派遣中の団員は働けません。" },
+      { icon: "coins", title: "財務", desc: "所持金、毎週の収入・支出・収支、最近の家計の推移を確認できます。所持金が-500Gを下回るとギルドは倒産します。評判やリーグの条件を満たすと後援者と契約でき、毎週支援を受けられます。" }
+    ] },
+    { name: "記録", sub: "冒険者たちの歩みを振り返る", items: [
+      { icon: "heart", title: "人間関係", desc: "同じ遠征を共にした団員のあいだに、友情・信頼・確執・恋が育ちます。仲が良いと連携が生まれやすく、確執があると集中が乱れることがあります。" },
+      { icon: "tree", title: "血統", desc: "英雄の子や弟子が酒場に現れることがあり、雇用すると家系図に新しい世代が加わります。一族の功績や継承の記録をここで振り返れます。" },
+      { icon: "book", title: "年代記", desc: "リーグの勝敗、英雄の誕生と永眠、契約や継承など、実際にギルドで起きた出来事を時系列で残しています。カテゴリで絞り込んで振り返れます。" }
+    ] }
+  ];
+  const groupsHTML = groups.map(g => `<section class="manual-group">
+      <div class="mg-head"><span class="mg-badge">${esc(g.name)}</span><span class="mg-sub">${esc(g.sub)}</span></div>
+      ${g.items.map(it => `<div class="manual-item"><div class="mi-head">${icon(it.icon, 15)}<b>${esc(it.title)}</b></div><div class="mi-desc">${esc(it.desc)}</div></div>`).join("")}
+    </section>`).join("");
+  openModal(`${modalHeader(`${icon("book", 19)} 説明書`, "左メニューの使い方と、ギルドを進める流れ")}
+    <div class="manual-flow">
+      <div class="mf-title">${icon("compass", 15)} はじめての1週間</div>
+      <ol class="mf-steps">
+        <li><b>ホームで確認：</b>期限が近い契約・療養中の団員・お知らせを見ます。</li>
+        <li><b>団員とパーティーを整える：</b>冒険者や酒場で人を増やし、パーティーを組み、装備を整えます。</li>
+        <li><b>迷宮を選んで遠征準備：</b>ダンジョンで行き先を決め、遠征準備で方針・危険度・撤退条件を決めて出撃します。</li>
+        <li><b>結果を確認して次の週へ：</b>探索と戦闘は自動で進みます。遠征レポートと財務を見て、次の手を考えましょう。</li>
+      </ol>
+    </div>
+    ${groupsHTML}
+    <div class="manual-tip">${icon("info", 15)}<div><b>迷ったときのヒント：</b>お金が減ってきたら、酒場・礼拝堂・クエスト受付所など毎週収入のある施設や街のクエストを育てましょう。リーグで勝ちたいときは、相手の平均Lvと戦力を確認し、回復薬と装備を整えてから挑むのがおすすめです。遠征で倒れた団員は療養が必要になり、取り返しのつかないこともあるので、無理な層は「撤退の目安」を高めに設定しましょう。</div></div>
+    <div class="modal-actions"><button class="btn btn-primary" data-action="close_modal">${icon("check", 15)}説明書を閉じる</button></div>`, "wide manual-modal");
 }
 
 /* ---------- Guild detail ---------- */
@@ -10775,10 +11039,11 @@ function thEnsureHeroes(entry) {
     const h = entry.heroes[i];
     let a = th.actors.get(h.uid);
     if (!a) {
-      a = { uid: h.uid, side: "hero", name: h.name, advId: h.advId, cls: h.cls, role: h.role, race: h.race, hp: h.maxHp, maxHp: h.maxHp, alive: true, deadT: 0, deadStarted: false, scale: 1, top: 114, barW: 46, ox: 0, oy: 0, dx: 0, dy: 0, kx: 0, flash: 0, cast: 0, index: i, inRoom: true, seed: thHash(i + 3) * 6 };
+      a = { uid: h.uid, side: "hero", name: h.name, advId: h.advId, cls: h.cls, role: h.role, race: h.race, hp: h.maxHp, maxHp: h.maxHp, alive: true, deadT: 0, deadStarted: false, scale: 1, top: 114, barW: 46, ox: 0, oy: 0, dx: 0, dy: 0, kx: 0, flash: 0, cast: 0, index: i, inRoom: true, barrier: false, barrierRoundsLeft: 0, seed: thHash(i + 3) * 6 };
       th.actors.set(a.uid, a); th.heroes.push(a);
     }
     a.cls = h.cls; a.role = h.role; a.race = h.race; a.name = h.name; a.maxHp = h.maxHp; a.inRoom = true;
+    a.barrier = false; a.barrierRoundsLeft = 0;
     const n = entry.heroes.length;
     const form = TH_HERO_FORM[n] || TH_HERO_FORM[4];
     const idx = i % form.length; a.ox = form[idx][0]; a.oy = form[idx][1];
@@ -10805,7 +11070,7 @@ function thMakeGuildFoes(entry) {
       uid: f.uid, side: "enemy", name: f.name, advLook: true, face: -1, cls, race, role: f.role || slot.role || "dps",
       ekind: f.ekind || "normal", special: f.special || null, hp: f.hp, maxHp: Math.max(1, f.hp), alive: true,
       deadT: 0, deadStarted: false, scale: (elite ? 1.06 : 1) * compact, top: 114, barW: smallBar || (elite ? 58 : 46),
-      ox, oy, dx: 0, dy: 0, kx: 0, flash: 0, cast: 0, seed: thHash(i * 2.3 + 9) * 6
+      ox, oy, dx: 0, dy: 0, kx: 0, flash: 0, cast: 0, tauntMark: false, poisoned: false, seed: thHash(i * 2.3 + 9) * 6
     };
   });
 }
@@ -10823,7 +11088,7 @@ function thMakeFoes(entry) {
     const scale = ek === "boss" ? 1.62 : ek === "elite" ? 1.18 : 0.98 + thHash(i * 5.7 + f.name.length) * 0.1;
     const form = TH_FOE_FORM[(entry.foes || []).length] || TH_FOE_FORM[3];
     const off = (entry.foes.length === 1 || fam === "giant" || fam === "tree") ? TH_FOE_FORM[1][0] : (form[i % form.length] || [0, 0]);
-    foes.push({ uid: f.uid, side: "enemy", name: f.name, ekind: f.ekind || entry.type, fam, variant, special: f.special, hp: f.hp, maxHp: Math.max(1, f.hp), alive: true, deadT: 0, deadStarted: false, scale, top: size[0], barW: size[1], ox: off[0], oy: off[1], dx: 0, dy: 0, kx: 0, flash: 0, cast: 0, seed: thHash(i * 2.3 + 9) * 6 });
+    foes.push({ uid: f.uid, side: "enemy", name: f.name, ekind: f.ekind || entry.type, fam, variant, special: f.special, hp: f.hp, maxHp: Math.max(1, f.hp), alive: true, deadT: 0, deadStarted: false, scale, top: size[0], barW: size[1], ox: off[0], oy: off[1], dx: 0, dy: 0, kx: 0, flash: 0, cast: 0, tauntMark: false, poisoned: false, seed: thHash(i * 2.3 + 9) * 6 });
   });
   return foes;
 }
@@ -10875,7 +11140,7 @@ function thStartRoom(i) {
   } else {
     // non-battle room: heroes rest and watch the scene
     th.enemies = [];
-    th.heroes.forEach(h => { h.inRoom = true; h.flash = 0; h.cast = 0; h.dx = 0; h.dy = 0; h.kx = 0; });
+    th.heroes.forEach(h => { h.inRoom = true; h.flash = 0; h.cast = 0; h.dx = 0; h.dy = 0; h.kx = 0; h.barrier = false; h.barrierRoundsLeft = 0; });
     th.phase = "show";
     th.props = entry.type;
     th.nextAt = th.clock + (jackpot && rareDrop ? 7600 : jackpot ? 6600 : rareDrop ? 6200 : 5200);
@@ -11027,6 +11292,8 @@ function thPlay(ev, entry) {
   const src = ev.src ? thActor(ev.src) : null, tgt = ev.tgt ? thActor(ev.tgt) : null;
   switch (ev.k) {
     case "round": {
+      for (const e of th.enemies) e.tauntMark = false;
+      for (const h of th.heroes) { if (h.barrierRoundsLeft > 0) { h.barrierRoundsLeft--; h.barrier = h.barrierRoundsLeft > 0; } }
       if (ev.n <= 1) return 140;
       thBanner("ROUND " + ev.n, "", 720, "round");
       return 460;
@@ -11039,8 +11306,10 @@ function thPlay(ev, entry) {
         return 680;
       }
       if (src) { thSpawnFloat(thActorPos(src).x, thActorPos(src).y - 138 * th.s, "《" + ev.name + "》", "#ffe6a6", 17, 1000, 0, { stroke: "rgba(8,10,18,.9)" }); thSetMsg(`${src.name}の《${ev.name}》！`); }
+      if (src && ev.taunt) { thGlowRing(src, "#7fd4ff", 560); thSparkle(src, "#bfe8ff", 8); thSfx("guard"); if (ev.aoeTaunt) { thFlash("#7fd4ff", 0.14); for (const e of th.enemies) if (e.alive) e.tauntMark = true; } thSetMsg(`${src.name}の《${ev.name}》！ ${ev.aoeTaunt ? "すべての敵の狙いを自分に集めた" : "敵の攻撃を自分に引きつけた"}`); }
+      if (src && ev.selfBuff) { thGlowRing(src, "#ffcf6a", 520); thSparkle(src, "#ffe6a6", 8); }
       if (ev.buff) { for (const h of th.heroes) if (h.alive && h.inRoom) { thGlowRing(h, "#ffd76a", 460); thSparkle(h, "#ffe6a6", 6); } thAnim(500, p => { for (const h of th.heroes) h.cast = Math.max(h.cast, Math.sin(Math.PI * p) * 0.7); }, () => { for (const h of th.heroes) h.cast = 0; }); thSfx("heal"); }
-      else thSfx("cast");
+      else if (!ev.taunt) thSfx("cast");
       return 300;
     }
     case "hit": return thPlayHit(ev, src, tgt);
@@ -11055,6 +11324,17 @@ function thPlay(ev, entry) {
       thSetMsg(`${src ? src.name + "の" : ""}${ev.label}！ ${tgt ? tgt.name : ""}のHPが${ev.amt}回復`);
       thSfx("heal");
       return 380;
+    }
+    case "poisoned": {
+      if (tgt) { tgt.poisoned = true; thGlowRing(tgt, "#7fe07a", 520); thFloatAt(tgt, "毒", "#9bf08a", 17, 900, 30); thSetMsg(`${tgt.name}は毒に侵された！（毎ラウンド${ev.dmg}ダメージ）`); thSfx("magic"); }
+      return 340;
+    }
+    case "poisonEnd": { if (tgt) tgt.poisoned = false; return 30; }
+    case "barrier": {
+      if (src) thAnim(420, p => { src.cast = Math.sin(Math.PI * p); }, () => { if (src) src.cast = 0; });
+      if (tgt) { tgt.barrier = true; tgt.barrierRoundsLeft = ev.rounds || 2; thGlowRing(tgt, "#8fd4ff", 540); thSparkle(tgt, "#bfe8ff", 10); thFloatAt(tgt, "バリア", "#bfe8ff", 16, 900, 30); }
+      thSetMsg(`${src ? src.name + "の" : ""}《守りの障壁》！ ${tgt ? tgt.name + "を守る障壁を張った" : ""}`);
+      thSfx("heal"); return 420;
     }
     case "guard": {
       if (tgt) { thGlowRing(tgt, "#ffd76a", 420); thFloatAt(tgt, "かばう", "#ffe6a6", 15, 760, 40); }
@@ -11110,11 +11390,16 @@ function thPlayHit(ev, src, tgt) {
   const apply = () => {
     if (!th || !tgt) return;
     tgt.hp = Math.max(0, ev.hp);
+    if (ev.type === "env" && ev.label === "毒") tgt.poisoned = !ev.dead;
+    if (ev.dead) tgt.poisoned = false;
+    if (tgt.side === "hero" && ev.barrier) tgt.barrier = true;
     tgt.flash = 1; thAnim(280, p => { tgt.flash = 1 - p; }, () => { if (tgt) tgt.flash = 0; });
     const dir = src ? (Math.sign(thActorPos(tgt).x - thActorPos(src).x) || (tgt.side === "hero" ? -1 : 1)) : (tgt.side === "hero" ? -1 : 1);
     thKnock(tgt, dir, ev.crit ? 15 : 7, 230);
     const col = thElementColor(ev, src);
-    thFloatAt(tgt, "-" + ev.dmg + (ev.crit ? "!" : ""), ev.crit ? "#ffd76a" : (tgt.side === "hero" ? "#ff8272" : "#ffffff"), ev.crit ? 31 : 23, 980, 0, { italic: !!ev.crit });
+    const dmgColor = ev.crit ? "#ffd76a" : (tgt.side === "hero" ? (ev.defUp ? "#7fd4ff" : "#ff8272") : "#ffffff");
+    thFloatAt(tgt, "-" + ev.dmg + (ev.crit ? "!" : ""), dmgColor, ev.crit ? 31 : 23, 980, 0, { italic: !!ev.crit });
+    if (ev.defUp && !ev.crit) thFloatAt(tgt, "防御アップ", "#bfe8ff", 12, 860, 40, { stroke: "rgba(8,10,18,.9)" });
     if (ev.crit) thFloatAt(tgt, "会心の一撃", "#ffe6a6", 13, 920, 50, { stroke: "rgba(8,10,18,.9)" });
     thSpark(tgt, col, ev.crit ? 20 : 11, ev.element);
     if (melee) {
@@ -11165,12 +11450,16 @@ function thDraw() {
   for (const e of th.enemies) list.push(e);
   list.sort((a, b) => ((a.oy || 0) - (b.oy || 0)) || (a.side === b.side ? 0 : a.side === "hero" ? -1 : 1));
   for (const a of list) {
+    // 障壁中の味方を水色のオーラで包む（本人の背後に描く）
+    if (a.side === "hero" && a.barrier && a.alive && th.phase === "battle") thDrawBarrierAura(c, a);
     const p = thActorPos(a), t = th.clock / 330 + (a.seed || 0);
     if (a.side === "hero" || a.advLook) thDrawHero(c, a, p.x, p.y, s * (a.scale || 1), t);
     else thDrawFoe(c, a, p.x, p.y, s * (a.scale || 1), t);
   }
   // hp bars
   for (const a of list) thDrawBar(c, a);
+  // 範囲挑発の効果中、敵全体に挑発マークを表示
+  if (th.phase === "battle") for (const a of list) if (a.side === "enemy" && a.tauntMark && a.alive) thDrawTauntMark(c, a);
   c.restore();
   c.save(); c.translate(sx, sy);
   thDrawFxFront(c);
@@ -11181,6 +11470,54 @@ function thDraw() {
     // subtle progress hint while waiting is handled in the card CSS
   }
 }
+function thDrawBarrierAura(c, a) {
+  const s = th.s, p = thActorPos(a), sc = a.scale || 1;
+  const t = th.clock, seed = a.seed || 0;
+  const cx = p.x, cy = p.y - 52 * s * sc;
+  const pulse = 1 + Math.sin(t / 360 + seed) * 0.045;
+  const rx = 40 * s * sc * pulse, ry = 56 * s * sc * pulse;
+  c.save();
+  c.globalCompositeOperation = "lighter";
+  // やわらかな水色の光
+  const gr = c.createRadialGradient(cx, cy, 4 * s, cx, cy, ry);
+  gr.addColorStop(0, "rgba(155,228,255,.42)");
+  gr.addColorStop(0.55, "rgba(95,195,255,.25)");
+  gr.addColorStop(1, "rgba(70,160,255,0)");
+  c.fillStyle = gr;
+  c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.fill();
+  // ゆっくり揺らぐ障壁の輪郭
+  c.strokeStyle = "rgba(165,232,255,.78)";
+  c.lineWidth = Math.max(1.6, 2.2 * s);
+  c.beginPath(); c.ellipse(cx, cy, rx * 0.88, ry * 0.9, 0, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = "rgba(200,242,255,.36)";
+  c.lineWidth = Math.max(2.6, 4.2 * s);
+  c.beginPath(); c.ellipse(cx, cy, rx * 0.98, ry * 0.98, 0, 0, Math.PI * 2); c.stroke();
+  // 周囲を巡る光の粒
+  for (let i = 0; i < 4; i++) {
+    const ang = t / 950 + i * Math.PI * 2 / 4 + seed;
+    const px = cx + Math.cos(ang) * rx * 0.8;
+    const py = cy + Math.sin(ang) * ry * 0.52 + Math.sin(t / 260 + i + seed) * 3 * s;
+    c.beginPath(); c.arc(px, py, Math.max(1.8, 2.8 * s), 0, Math.PI * 2);
+    c.fillStyle = "rgba(232,251,255,.98)"; c.fill();
+  }
+  c.restore();
+}
+function thDrawTauntMark(c, a) {
+  const s = th.s, p = thActorPos(a), sc = a.scale || 1;
+  const top = (a.top || 100) * s * sc + 10 * s;
+  const elite = a.ekind === "elite" || a.ekind === "boss";
+  const bob = Math.sin(th.clock / 170 + (a.seed || 0)) * 2.2 * s;
+  const y = Math.max(24 * s, p.y - top - (elite ? 27 : 16) * s + bob);
+  const r = 9.5 * s * Math.min(sc, 1.3);
+  c.save();
+  c.beginPath(); c.arc(p.x, y, r * 1.5, 0, Math.PI * 2); c.fillStyle = "rgba(255,96,64,.24)"; c.fill();
+  c.beginPath(); c.arc(p.x, y, r, 0, Math.PI * 2); c.fillStyle = "#ff5a3c"; c.fill();
+  c.lineWidth = Math.max(1.4, 1.8 * s); c.strokeStyle = "#fff1d6"; c.stroke();
+  thText(c, "!", p.x, y + 0.5 * s, Math.max(11, 13 * s), "#fff8ec", { stroke: "rgba(90,20,10,.9)", strokeW: 2.5 });
+  const tx = clamp(p.x, 24 * s, th.W - 24 * s);
+  thText(c, "挑発", tx, y - r - 7 * s, Math.max(9.5, 10.5 * s), "#ffd9c2", { stroke: "rgba(20,8,6,.92)", strokeW: 3 });
+  c.restore();
+}
 function thDrawBar(c, a) {
   if (a.side === "enemy" && (a.deadT || 0) > 0.05) return;
   const s = th.s, p = thActorPos(a), sc = a.scale || 1;
@@ -11190,7 +11527,7 @@ function thDrawBar(c, a) {
   if (!a.alive) c.globalAlpha = 0.35;
   rr(c, x - 1.2, y - 1.2, w + 2.4, h + 2.4, h); c.fillStyle = "rgba(6,8,14,.82)"; c.fill();
   if (r > 0) {
-    const col = a.side === "hero" ? (r > 0.5 ? "#7fd08a" : r > 0.25 ? "#f0c45a" : "#ef6f5e") : "#e25a4a";
+    const col = a.side === "hero" && a.barrier ? "#7fd4ff" : a.poisoned ? "#57c96b" : (a.side === "hero" ? (r > 0.5 ? "#7fd08a" : r > 0.25 ? "#f0c45a" : "#ef6f5e") : "#e25a4a");
     rr(c, x, y, Math.max(h, w * r), h, h / 2); c.fillStyle = col; c.fill();
     c.fillStyle = "rgba(255,255,255,.28)"; rr(c, x + 1.5, y + 1, Math.max(0, w * r - 3), h * 0.38, 2); c.fill();
   }
@@ -12634,6 +12971,7 @@ function handleClick(e) {
       break;
     }
     case "open_settings": showSettingsModal(); break;
+    case "open_manual": showManualModal(); break;
     case "open_adv": showAdvModal(id); break;
     case "founding_member": { showAdvModal(id, "foundingIntro"); break; }
     case "open_candidate": showCandidateModal(id); break;
