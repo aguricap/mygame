@@ -1132,6 +1132,17 @@ body.modal-open{overflow:hidden}
 /* ---------- Dragon's Dream Tournament ---------- */
 .dd-trophy{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;border:1px solid rgba(239,216,156,.55);background:linear-gradient(180deg,rgba(239,216,156,.22),rgba(201,164,93,.08));color:var(--gold2);font-size:11px;font-weight:700;vertical-align:middle;line-height:1.5;white-space:nowrap;font-family:var(--sans);letter-spacing:0}
 .dd-trophy svg{flex:0 0 auto;color:#f3d48a;filter:drop-shadow(0 0 4px rgba(243,212,138,.45))}
+.top-crown{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:20px;height:20px;margin-left:5px;border-radius:50%;border:1px solid rgba(240,212,140,.68);background:radial-gradient(circle at 35% 25%,rgba(255,246,206,.38),rgba(201,164,93,.18) 58%,rgba(72,50,18,.5));color:#ffe7a6;box-shadow:0 0 8px rgba(240,205,120,.3),inset 0 1px 0 rgba(255,255,255,.24);vertical-align:middle;line-height:1;box-sizing:border-box}
+.top-crown svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.top-crown.has-count{width:auto;padding:0 6px 0 4px;gap:2px;border-radius:999px}
+.top-crown .tc-n{display:block;font-family:var(--sans);font-size:10.5px;font-weight:800;line-height:1;letter-spacing:0;color:#ffecb4;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.tbl .teamcell .top-crown{width:18px;height:18px;margin-left:-2px}
+.tbl .teamcell .top-crown.has-count{width:auto;padding:0 5px 0 3px}
+.guild-card .g-name .top-crown{width:20px;height:20px;margin-left:6px}
+.guild-card .g-name .top-crown.has-count{width:auto;padding:0 6px 0 4px}
+.modal-title .top-crown{width:22px;height:22px;margin-left:6px}
+.modal-title .top-crown.has-count{width:auto;padding:0 7px 0 5px}
+.modal-title .top-crown .tc-n{font-size:11.5px}
 .brand-name{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
 .hero-info .guild-name .dd-trophy{font-size:.5em;padding:.12em .55em .12em .38em;margin-left:.45em;vertical-align:middle}
 .dd-report-banner,.ddt-home-banner{align-items:center;flex-wrap:wrap;border-color:rgba(239,216,156,.42);background:linear-gradient(90deg,rgba(201,164,93,.18),rgba(201,164,93,.05));color:#f2e6c8}
@@ -1703,6 +1714,68 @@ body.modal-open{overflow:hidden}
   .rsc-particles{display:none}
   .rsc-rays{opacity:.2}
   .rsc-stage:before{display:none}
+}
+
+/* ---------- 第1リーグ優勝 団員祝福演出 ---------- */
+.lcp.champion{background:radial-gradient(820px 580px at 50% 28%,rgba(255,214,120,.44),rgba(102,62,14,.84) 43%,rgba(4,6,12,.975) 82%);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.lcp.champion .lcp-stage{background:linear-gradient(180deg,rgba(48,36,18,.94),rgba(12,16,25,.975));border:1px solid rgba(255,226,146,.82);box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 90px rgba(239,196,102,.3),inset 0 1px 0 rgba(255,255,255,.14);animation:lcpStage .65s cubic-bezier(.2,.8,.25,1) both,lcpChampStageGlow 2.8s ease-in-out .7s infinite}
+.lcp.champion .lcp-crest{position:relative;background:radial-gradient(circle,rgba(239,196,102,.36),rgba(239,196,102,0) 72%);filter:drop-shadow(0 0 18px rgba(239,196,102,.62))}
+.lcp-crown-badge{position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff2c6,#d9a343);color:#3a2405;border:1.5px solid #fff5d6;box-shadow:0 3px 10px rgba(0,0,0,.4),0 0 14px rgba(239,196,102,.65);animation:lcpBadgeBounce 1.8s ease-in-out infinite}
+.lcp.champion .lcp-rays{background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,232,170,.34) 0deg 4deg,transparent 4deg 15deg);animation:lcpSpin 22s linear infinite}
+.lcp.champion .lcp-kicker{background:linear-gradient(180deg,#fff3c9,#e0a94a);box-shadow:0 6px 22px rgba(239,196,102,.52),inset 0 1px 0 rgba(255,255,255,.65)}
+.lcp.champion .lcp-title{font-size:clamp(18px,2.8vw,28px);color:#fff2cf;text-shadow:0 2px 20px rgba(239,196,102,.38)}
+.lcp.champion .lcp-big{font-size:clamp(50px,8.6vw,90px);letter-spacing:.12em;background:linear-gradient(180deg,#fffdf2 0%,#ffeeb8 30%,#f4c35b 62%,#c58d34 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:lcpChampGlow 2.4s ease-in-out infinite}
+.lcp.champion .lcp-rankline b{color:#ffe6a6}
+.lcp.champion .lcp-member{animation:lcpPop .55s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(.22s + var(--i)*.075s)}
+.lcp.champion .lcp-pt{animation:lcpChampJump 1s cubic-bezier(.3,1.35,.45,1) infinite;animation-delay:calc(.85s + var(--i)*.1s)}
+.lcp.champion .lcp-pt > svg{border:2px solid #ffe5a4;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 0 4px rgba(239,196,102,.2),0 0 24px rgba(239,196,102,.32)}
+.lcp.champion .lcp-mood{background:linear-gradient(180deg,#fff1bf,#d9a343);color:#2a1b06;border-color:#fff5d2;box-shadow:0 3px 8px rgba(0,0,0,.4),0 0 12px rgba(239,196,102,.58)}
+.lcp.champion .lcp-bubble{background:linear-gradient(180deg,#fff9e8,#ffe099);color:#3a2405;box-shadow:0 5px 16px rgba(0,0,0,.3),0 0 14px rgba(239,196,102,.26),inset 0 1px 0 rgba(255,255,255,.82);animation:lcpCheer .5s cubic-bezier(.2,.9,.3,1.35) both, lcpChampBubble 1.35s ease-in-out infinite alternate;animation-delay:calc(.28s + var(--i)*.075s),calc(.95s + var(--i)*.1s)}
+.lcp.champion .lcp-bubble:after{border-top-color:#ffe099}
+.lcp.champion .lcp-confetti span:nth-child(3n){box-shadow:0 0 8px rgba(255,222,140,.7)}
+.lcp.champion .lcp-foot .btn-primary{box-shadow:0 8px 24px rgba(190,146,70,.4),0 0 24px rgba(239,196,102,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+@keyframes lcpChampStageGlow{0%,100%{box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 90px rgba(239,196,102,.26),inset 0 1px 0 rgba(255,255,255,.14)}50%{box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 116px rgba(255,214,120,.46),inset 0 1px 0 rgba(255,255,255,.18)}}
+@keyframes lcpChampGlow{0%,100%{filter:drop-shadow(0 5px 14px rgba(190,140,50,.45))}50%{filter:drop-shadow(0 6px 28px rgba(255,212,110,.88))}}
+@keyframes lcpChampJump{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-13px) rotate(-2deg)}55%{transform:translateY(-2px) rotate(1.5deg)}76%{transform:translateY(-8px) rotate(-1deg)}}
+@keyframes lcpChampBubble{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes lcpBadgeBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(6deg)}}
+.lcp-trophy-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(340px,100%);height:108px;margin:0 auto;pointer-events:none}
+.lcp-trophy-rays{position:absolute;left:50%;top:42%;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,228,152,.46) 0deg 6deg,transparent 6deg 20deg);-webkit-mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.68) 46%,transparent 78%);mask-image:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.68) 46%,transparent 78%);animation:lcpSpin 12s linear infinite}
+.lcp-trophy-glow{position:absolute;left:50%;top:42%;width:156px;height:156px;margin:-78px 0 0 -78px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.46),rgba(255,200,90,.12) 46%,transparent 72%);animation:lcpTrophyGlow 2.2s ease-in-out infinite}
+.lcp-trophy{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:88px;height:88px;color:#ffe8a8;filter:drop-shadow(0 0 14px rgba(255,214,120,.72)) drop-shadow(0 8px 12px rgba(0,0,0,.45));animation:lcpTrophyRaise .95s cubic-bezier(.2,1.18,.3,1) .35s both,lcpTrophyFloat 2.8s ease-in-out 1.35s infinite}
+.lcp-trophy svg{display:block;width:74px;height:74px;stroke-width:1.35;filter:drop-shadow(0 2px 2px rgba(60,30,0,.45))}
+.lcp-trophy-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-top:-8px;font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:#ffe6ac;text-shadow:0 1px 8px rgba(0,0,0,.55);animation:lcpTrophyLabelIn .55s ease .82s both}
+.lcp-trophy-sparks{position:absolute;left:50%;top:42%;width:0;height:0;z-index:2}
+.lcp-trophy-sparks i{position:absolute;width:10px;height:10px;background:linear-gradient(135deg,#fff8e2,#ffd97c 55%,#c9953f);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:lcpTrophySpark 1.8s ease-in-out infinite}
+.lcp-trophy-sparks i:nth-child(1){left:-66px;top:-32px;animation-delay:.38s}
+.lcp-trophy-sparks i:nth-child(2){left:54px;top:-40px;animation-delay:.62s}
+.lcp-trophy-sparks i:nth-child(3){left:-48px;top:18px;animation-delay:.86s;width:8px;height:8px}
+.lcp-trophy-sparks i:nth-child(4){left:58px;top:12px;animation-delay:.5s;width:8px;height:8px}
+.lcp-trophy-sparks i:nth-child(5){left:-18px;top:-52px;animation-delay:.74s;width:7px;height:7px}
+.lcp-trophy-sparks i:nth-child(6){left:24px;top:-48px;animation-delay:1s;width:7px;height:7px}
+@keyframes lcpTrophyRaise{0%{opacity:0;transform:translateY(46px) scale(.48) rotate(-10deg)}62%{opacity:1;transform:translateY(-8px) scale(1.12) rotate(3deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes lcpTrophyFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes lcpTrophyGlow{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes lcpTrophyLabelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lcpTrophySpark{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}42%{opacity:1;transform:scale(1.15) rotate(45deg)}72%{opacity:.75;transform:scale(.88) rotate(95deg)}}
+@media (max-width:760px){
+  .lcp.champion .lcp-big{font-size:clamp(36px,11vw,52px)}
+  .lcp.champion .lcp-title{font-size:14px}
+  .lcp.champion .lcp-members{gap:6px 4px;margin-top:4px}
+  .lcp.champion .lcp-pt,.lcp.champion .lcp-pt > svg{width:56px;height:56px}
+  .lcp.champion .lcp-quote{display:none}
+  .lcp.champion .lcp-foot{margin-top:8px;gap:4px}
+  .lcp.champion .lcp-trophy-stage{height:66px}
+  .lcp.champion .lcp-trophy{width:58px;height:58px}
+  .lcp.champion .lcp-trophy svg{width:50px;height:50px}
+  .lcp.champion .lcp-trophy-rays,.lcp.champion .lcp-trophy-glow{width:106px;height:106px;margin:-53px 0 0 -53px}
+  .lcp.champion .lcp-trophy-label{font-size:9.5px;margin-top:-6px;gap:4px}
+  .lcp.champion .lcp-trophy-label svg{width:9px;height:9px}
+  .lcp.champion .lcp-trophy-sparks{transform:scale(.72)}
+}
+@media (prefers-reduced-motion:reduce){
+  .lcp.champion .lcp-stage{box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 90px rgba(239,196,102,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+  .lcp.champion .lcp-confetti{display:none}
 }
 
 </style>
@@ -2450,6 +2523,12 @@ function normalizeState(s) {
     s.leagueCeremonyV1 = true;
     const prevSe = s.lastReport && s.lastReport.seasonEnd;
     if (prevSe && (prevSe.promoted || prevSe.demoted)) prevSe.leagueCeremonySeen = true;
+  }
+  // 旧セーブの既存結果には、あとから第1リーグ優勝の演出をさかのぼって出さない。
+  if (!s.leagueChampionV1) {
+    s.leagueChampionV1 = true;
+    const prevSe = s.lastReport && s.lastReport.seasonEnd;
+    if (prevSe && prevSe.playerChampion && (prevSe.oldDiv === 0 || prevSe.divName === DIVISION_NAMES[0])) prevSe.leagueCeremonySeen = true;
   }
   // 所属リーグのPT人数（1部・2部=6人、3部・4部=5人、5部・6部=4人）を超えていたら切り詰める
   if (Array.isArray(s.divisions)) {
@@ -3802,6 +3881,7 @@ function ensureGuildRoster(team, divisions, division) {
     team.rosterV3 = true;
   }
   migrateGuildRoster(team, di, list);
+  syncGuildChampionBonus(team);
   const cap = list.find(m => m.slot === "captain") || list[0];
   if (!team.star || !cap || team.star.name !== cap.name || team.star.level !== cap.level) team.star = starFromGuildCaptain(team);
   // The displayed 戦力 is always derived from the members' real stats.
@@ -3839,6 +3919,32 @@ function ensureAllGuildRosters(divisions) {
     if (t && !t.isPlayer) ensureGuildRoster(t, list, d);
   }
 }
+/* 1部優勝の経験がある敵ギルドだけに、年が明けるごとに全団員のステータスを+1する。 */
+function guildTopLeagueWinYears(team) {
+  if (!team || team.isPlayer || !Array.isArray(team.titles)) return [];
+  const years = [];
+  for (const title of team.titles) {
+    const s = String(title || "");
+    if (!s.endsWith(" 1部 優勝") || !s.startsWith("王国暦")) continue;
+    const y = parseInt(s.slice(3), 10);
+    if (Number.isFinite(y) && y > 0) years.push(y);
+  }
+  return years;
+}
+function guildTopChampionYearlyBonus(team) {
+  if (!team || team.isPlayer) return 0;
+  const years = guildTopLeagueWinYears(team);
+  if (!years.length) return 0;
+  const first = Math.min.apply(null, years);
+  const cur = state && state.year != null ? state.year : first;
+  return Math.max(0, cur - first);
+}
+function syncGuildChampionBonus(team) {
+  if (!team || team.isPlayer) return 0;
+  const bonus = guildTopChampionYearlyBonus(team);
+  for (const m of (team.members || [])) if (m) m.championBonus = bonus;
+  return bonus;
+}
 /* 素質（potential 1.05〜1.95）→ ステータス倍率。S ランクの逸材は C ランクより約4割強い。 */
 function guildAptitudeFactor(potential) {
   return clamp(0.86 + ((potential == null ? 1.32 : potential) - 1) * 0.42, 0.80, 1.28);
@@ -3859,10 +3965,11 @@ function guildMemberBattleStats(member) {
     const mul = (prof[k] != null ? prof[k] : 1) * (persona.mods[k] != null ? persona.mods[k] : 1) * (cls[k] != null ? cls[k] : 1) * (race[k] != null ? race[k] : 1) * apt * (v[k] != null ? v[k] : 1);
     out[k] = (T[k] || 1) * mul;
   }
-  const hp = Math.max(1, Math.round(out.hp));
+  const bonus = Math.max(0, Math.floor(Number(member && member.championBonus) || 0));
+  const hp = Math.max(1, Math.round(out.hp)) + bonus;
   return {
-    hp, maxHp: hp, atk: Math.max(1, out.atk), def: Math.max(0, out.def), mag: Math.max(1, out.mag), agi: Math.max(1, out.agi),
-    str: Math.max(1, out.str), int: Math.max(1, out.int), spi: Math.max(1, out.spi), dex: Math.max(1, out.dex), luck: clamp(out.luck, 1, 60)
+    hp, maxHp: hp, atk: Math.max(1, out.atk) + bonus, def: Math.max(0, out.def) + bonus, mag: Math.max(1, out.mag) + bonus, agi: Math.max(1, out.agi) + bonus,
+    str: Math.max(1, out.str) + bonus, int: Math.max(1, out.int) + bonus, spi: Math.max(1, out.spi) + bonus, dex: Math.max(1, out.dex) + bonus, luck: clamp(out.luck, 1, 60) + bonus
   };
 }
 function guildMemberDisplayStats(member) {
@@ -4892,7 +4999,7 @@ function createNewGame(seedInput, guildInput) {
   const seedText = (seedInput || "").trim() || ("DD-" + Date.now().toString(36).toUpperCase());
   const h = hashSeed(seedText);
   state = {
-    version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, leagueCeremonyV1: true, gold: START_GOLD, reputation: 12,
+    version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, leagueCeremonyV1: true, leagueChampionV1: true, gold: START_GOLD, reputation: 12,
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
     instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
     cityProjects: [], patronOffers6: true, patronOffers7: true, heraldPatronV2: true, heraldPatronV3: true, season8v1: true, contractYearV1: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
@@ -6507,6 +6614,7 @@ function finishSeason(report) {
           fitNews++;
         }
       }
+      syncGuildChampionBonus(t);
       t.power = guildPowerFromMembers(members);
       t.star = starFromGuildCaptain(t);
     }
@@ -7404,6 +7512,15 @@ function statusBadge(adv) {
 }
 function growthBar(p) { return `<div class="progress thin"><span style="width:${clamp(Math.round((p - 1.0) / 0.95 * 100), 0, 100)}%"></span></div>`; }
 function rankLabel(idx) { return DIVISION_SHORT[idx] || `${idx + 1}部`; }
+/* 1部優勝の経験がある敵ギルドだけに添える王冠マーク。 */
+function topLeagueCrownHTML(team, size) {
+  if (!team || team.isPlayer) return "";
+  const years = guildTopLeagueWinYears(team);
+  if (!years.length) return "";
+  const n = years.length;
+  const label = `1部優勝 ${n}回`;
+  return `<span class="top-crown${n >= 2 ? " has-count" : ""}" title="${label}" aria-label="${label}">${icon("crown", size || 12)}${n >= 2 ? `<span class="tc-n">${n}</span>` : ""}</span>`;
+}
 
 /* ---------- guild rosters (shared by 他ギルド情報 cards and the guild modal) ---------- */
 function guildRosterEntries(team, di) {
@@ -7803,7 +7920,7 @@ function pageHome() {
       </div>
     </section>
     <div class="hero-fixture mt16">
-      ${brief.kind === "demon" ? `${icon("skull", 30)}<div class="grow"><div class="eyebrow">第${state.week}節 タイゼリア魔王城の侵攻</div><div class="serif" style="font-size:15px">全10階層・各階にボス＋部下3体</div></div><div class="right"><div class="xs muted">挑戦</div><div class="serif gold" style="font-size:17px">今季1回</div></div><div class="badge badge-red">全滅で戦利品ロスト</div>` : `${brief.opp ? crestSVG(brief.opp.colors, 34) : ""}<div class="grow"><div class="eyebrow">第${state.week}節 対戦相手</div><div class="serif" style="font-size:15px">${esc(brief.opp ? brief.opp.name : "対戦相手未定")}</div></div><div class="right"><div class="xs muted">目標スコア</div><div class="serif gold" style="font-size:19px">約 ${brief.target}</div></div><div class="badge badge-blue">相手戦力 ${brief.opp ? brief.opp.power : "-"}</div>`}
+      ${brief.kind === "demon" ? `${icon("skull", 30)}<div class="grow"><div class="eyebrow">第${state.week}節 タイゼリア魔王城の侵攻</div><div class="serif" style="font-size:15px">全10階層・各階にボス＋部下3体</div></div><div class="right"><div class="xs muted">挑戦</div><div class="serif gold" style="font-size:17px">今季1回</div></div><div class="badge badge-red">全滅で戦利品ロスト</div>` : `${brief.opp ? crestSVG(brief.opp.colors, 34) : ""}<div class="grow"><div class="eyebrow">第${state.week}節 対戦相手</div><div class="serif" style="font-size:15px">${esc(brief.opp ? brief.opp.name : "対戦相手未定")}${brief.opp ? topLeagueCrownHTML(brief.opp, 12) : ""}</div></div><div class="right"><div class="xs muted">目標スコア</div><div class="serif gold" style="font-size:19px">約 ${brief.target}</div></div><div class="badge badge-blue">相手戦力 ${brief.opp ? brief.opp.power : "-"}</div>`}
     </div>
     <div class="stat-grid mt16">
       <div class="stat-tile"><div class="label">${icon("coins", 13)} 所持金</div><div class="value">${fmt(state.gold)}<small>G</small></div><div class="sub ${proj.net >= 0 ? "green" : "red"}">週次収支 ${signed(proj.net)}G</div></div>
@@ -7984,7 +8101,7 @@ function pagePrep() {
       ${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 38)}
       <div><div class="eyebrow">${esc(brief.label)}　／　${brief.kind === "cup" ? "王国杯 準々決勝" : `第${state.week}節`}</div><div class="m-name">${esc(state.guild.name)}</div><div class="m-sub">${party.length}人編成・週給 ${party.reduce((n, a) => n + a.salary, 0)}G</div></div>
       <span class="vs-big">VS</span>
-      <div class="m-team">${brief.opp ? crestSVG(brief.opp.colors, 38) : ""}<div><div class="m-name">${esc(brief.opp ? brief.opp.name : "未定")}</div><div class="m-sub">相手戦力 ${brief.opp ? brief.opp.power : "-"}・相手の平均Lv.<b>${brief.opp ? oppAvgLevel.toFixed(1) : "-"}</b>・目標スコア <b class="gold">約 ${brief.target}</b></div></div></div>
+      <div class="m-team">${brief.opp ? crestSVG(brief.opp.colors, 38) : ""}<div><div class="m-name">${esc(brief.opp ? brief.opp.name : "未定")}${brief.opp ? topLeagueCrownHTML(brief.opp, 12) : ""}</div><div class="m-sub">相手戦力 ${brief.opp ? brief.opp.power : "-"}・相手の平均Lv.<b>${brief.opp ? oppAvgLevel.toFixed(1) : "-"}</b>・目標スコア <b class="gold">約 ${brief.target}</b></div></div></div>
       <div class="match-league" aria-label="現在のリーグと順位">
         <div class="ml-item"><span class="ml-k">現在のリーグ</span><div class="ml-league-row"><b class="ml-v">${leagueName}</b>${roundSquare}</div></div>
         <div class="ml-sep" aria-hidden="true"></div>
@@ -8061,7 +8178,7 @@ function pageLeague() {
     const zone = i < 2 ? (di > 0 ? `<span class="zone-up" title="昇格圏">▲</span>` : `<span class="gold" title="優勝圏">♛</span>`) : i >= 6 ? (di < 5 ? `<span class="zone-down" title="降格圏">▼</span>` : `<span class="muted">–</span>`) : `<span class="muted">–</span>`;
     return `<tr class="${t.isPlayer ? "me" : ""}">
       <td class="num"><span class="rank-num">${i + 1}</span> ${zone}</td>
-      <td><div class="teamcell">${crestSVG(t.colors, 24)}<b>${esc(t.name)}</b>${t.isPlayer ? '<span class="badge badge-gold">自ギルド</span>' : ""}</div></td>
+      <td><div class="teamcell">${crestSVG(t.colors, 24)}<b>${esc(t.name)}</b>${t.isPlayer ? '<span class="badge badge-gold">自ギルド</span>' : topLeagueCrownHTML(t, 11)}</div></td>
       <td class="num hide-m">${t.power}</td><td class="num">${t.played}</td><td class="num">${t.w}</td><td class="num hide-m">${t.d}</td><td class="num">${t.l}</td><td class="num"><b class="gold">${t.points}</b></td>
     </tr>`;
   }).join("");
@@ -8224,7 +8341,7 @@ function pageGuilds() {
   const cards = teams.map(t => {
     const ownLv = guildLevelSummary(t, di);
     return `<div class="guild-card">
-      <div class="g-top">${crestSVG(t.colors, 34)}<div class="grow"><div class="g-name">${esc(t.name)}${t.isPlayer ? ddTrophyMarkHTML(14) : ""}</div><div class="g-region">${esc(t.region)}・${esc(t.style)}・${DIVISION_SHORT[di]}</div></div>${t.isPlayer ? '<span class="badge badge-gold">自ギルド</span>' : ""}</div>
+      <div class="g-top">${crestSVG(t.colors, 34)}<div class="grow"><div class="g-name">${esc(t.name)}${t.isPlayer ? ddTrophyMarkHTML(14) : topLeagueCrownHTML(t, 12)}</div><div class="g-region">${esc(t.region)}・${esc(t.style)}・${DIVISION_SHORT[di]}</div></div>${t.isPlayer ? '<span class="badge badge-gold">自ギルド</span>' : ""}</div>
       <div class="g-body">
         <div class="stat-box"><div class="k">平均Lv</div><div class="v g-avglv">${ownLv.count ? ownLv.avg.toFixed(1) : "-"}</div></div>
         <div class="stat-box"><div class="k">最高Lv</div><div class="v g-avglv">${ownLv.count ? ownLv.max : "-"}</div></div>
@@ -9171,8 +9288,8 @@ function showReportModal() {
   const rep = state.lastReport, se = rep.seasonEnd;
   view.modal = { type: "report" };
   openModal(reportModalHTML(rep), "report");
-  // 昇格・降格が決まったシーズン終了なら、レポートの上に団員の反応演出を重ねる（1回だけ）。
-  if (se && (se.promoted || se.demoted) && !se.leagueCeremonySeen) showLeagueCeremony(se, null);
+  // 昇格・降格や第1リーグ優勝が決まったシーズン終了なら、レポートの上に団員の反応演出を重ねる（1回だけ）。
+  if (se && (se.promoted || se.demoted || isTopLeagueChampion(se)) && !se.leagueCeremonySeen) showLeagueCeremony(se, null);
 }
 
 /* ---------- Settings / save data ---------- */
@@ -9205,7 +9322,7 @@ function showGuildModal(id, div) {
   const scoutHint = team.isPlayer ? "" : team.scouted
     ? `<div class="small mt8"><span class="badge badge-green">偵察済み</span> <span class="muted">性格・特性・素質まで判明しています。団員の「引き抜き」で高額の移籍金を提示してスカウトできます。</span></div>`
     : `<div class="small muted mt8">性格・特性・素質は未偵察です。「他ギルド」タブで偵察（${guildScoutCost(di)}G）すると判明します。「引き抜き」は未偵察でも実行できます（高額・必ず成功）。</div>`;
-  openModal(`${modalHeader(`${crestSVG(team.colors, 36)} ${esc(team.name)}`, `${DIVISION_NAMES[di]} ／ ${esc(team.region)} ／ ${esc(team.style)}`)}
+  openModal(`${modalHeader(`${crestSVG(team.colors, 36)} ${esc(team.name)}${topLeagueCrownHTML(team, 13)}`, `${DIVISION_NAMES[di]} ／ ${esc(team.region)} ／ ${esc(team.style)}`)}
     <div class="stat-grid mt12" style="grid-template-columns:repeat(4,1fr)"><div class="stat-tile"><div class="label">現在順位</div><div class="value">${rank}<small>位</small></div></div><div class="stat-tile"><div class="label">戦力</div><div class="value">${team.power}</div></div><div class="stat-tile"><div class="label">威信</div><div class="value">${team.prestige}</div></div><div class="stat-tile"><div class="label">平均Lv</div><div class="value">${ownLv.count ? ownLv.avg.toFixed(1) : "-"}${ownLv.count ? `<small>/ 最高${ownLv.max}</small>` : ""}</div></div></div>
     <div class="report-section"><h4>${icon("info", 14)} ギルド概要</h4><div class="kv"><span>戦績</span><b>${team.played}試合 ${team.w}勝 ${team.d || 0}分 ${team.l}敗・勝点${team.points}</b></div><div class="kv"><span>創立</span><b>${team.founded}年</b></div><div class="kv"><span>リーグ優勝歴</span><b>${(team.titles || []).length}回</b></div>${(team.titles || []).length ? `<div class="chip-row mt8">${team.titles.slice(-4).map(t => `<span class="badge badge-gold">${esc(t)}</span>`).join("")}</div>` : ""}</div>
     ${team.isPlayer ? `<div class="info-quote mt12">あなたが率いるギルドです。戦力は在籍冒険者の平均戦闘力と人数、評判から計算されます。</div>` : `<div class="info-quote mt12">所属冒険者のステータスは、レベル別の能力表に個性（型）・素質・職業・種族を掛け合わせた実戦値です。戦力もこのステータスから算出しています。</div>`}
@@ -11767,6 +11884,7 @@ function ddStopConfetti() {
    ============================================================ */
 let lcUI = null;
 const LC_CHEER_LINES = ["やったー！", "昇格だー！", "最高だ！", "みんなのおかげ！", "次も勝つぞ！", "乾杯！"];
+const LC_CHAMPION_LINES = ["優勝だー！", "大陸一だ！", "最高の仲間だ！", "歴史に残る勝利！", "乾杯！", "ありがとう！", "夢みたいだ！", "次も頂点へ！"];
 const LC_SIGH_LINES = ["……悔しい", "次は勝とう…", "力が足りなかった", "顔向けできないよ…", "また這い上がろう", "ぐすっ…"];
 
 function lcReducedMotion() {
@@ -11781,12 +11899,16 @@ function lcMembers() {
   return list.length ? list : activeAdvs().slice(0, 6);
 }
 function lcParticlesHTML(mode) {
-  if (mode === "promotion") {
-    const colors = ["#f3d48a", "#e8b84b", "#fff4d6", "#e8896d", "#7ec8e3", "#b58cff", "#8fe3a8"];
+  if (mode === "promotion" || mode === "champion") {
+    const champion = mode === "champion";
+    const colors = champion
+      ? ["#ffe7a8", "#f3d48a", "#e8b84b", "#fff8e4", "#e8896d", "#7ec8e3", "#b58cff"]
+      : ["#f3d48a", "#e8b84b", "#fff4d6", "#e8896d", "#7ec8e3", "#b58cff", "#8fe3a8"];
     let out = "";
-    for (let i = 0; i < 30; i++) {
+    const count = champion ? 52 : 30;
+    for (let i = 0; i < count; i++) {
       const round = i % 4 === 0;
-      out += `<span style="left:${(i * 37 + 11) % 100}%;background:${colors[i % colors.length]};--delay:${(((i * 7) % 24) / 10).toFixed(1)}s;--dur:${(2.3 + ((i * 11) % 15) / 10).toFixed(1)}s;--drift:${(i % 2 ? 1 : -1) * (((i * 13) % 60) + 10)}px;--rot:${360 + ((i * 47) % 720)}deg;${round ? "border-radius:50%;width:6px;height:6px;" : ""}"></span>`;
+      out += `<span style="left:${(i * 37 + 11) % 100}%;background:${colors[i % colors.length]};--delay:${(((i * 7) % 24) / 10).toFixed(1)}s;--dur:${(2.1 + ((i * 11) % 15) / 10).toFixed(1)}s;--drift:${(i % 2 ? 1 : -1) * (((i * 13) % 60) + 10)}px;--rot:${360 + ((i * 47) % 720)}deg;${round ? "border-radius:50%;width:6px;height:6px;" : ""}"></span>`;
     }
     return `<div class="lcp-bg" aria-hidden="true"><div class="lcp-rays"></div><div class="lcp-confetti">${out}</div></div>`;
   }
@@ -11797,32 +11919,49 @@ function lcParticlesHTML(mode) {
   return `<div class="lcp-bg" aria-hidden="true"><div class="lcp-rain">${rain}</div></div>`;
 }
 function leagueCeremonyHTML(se, mode, members) {
-  const up = mode === "promotion";
-  const lines = up ? LC_CHEER_LINES : LC_SIGH_LINES;
-  const moodIcon = up ? "spark" : "droplet";
+  const champ = mode === "champion";
+  const up = mode === "promotion" || champ;
+  const lines = champ ? LC_CHAMPION_LINES : up ? LC_CHEER_LINES : LC_SIGH_LINES;
+  const moodIcon = champ ? "crown" : up ? "spark" : "droplet";
   const memberHTML = members.map((a, i) => `<div class="lcp-member" style="--i:${i};--tilt:${i % 2 ? "2.5deg" : "-3deg"}">
       <div class="lcp-bubble">${esc(lines[i % lines.length])}</div>
       <div class="lcp-pt">${portraitSVG(a, 78)}<span class="lcp-mood" aria-hidden="true">${icon(moodIcon, 13)}</span></div>
       <div class="lcp-name">${esc(a.given || a.name)}${genderMarkHTML(a)}</div>
       <div class="lcp-role">Lv.${a.level}・${esc((CLASSES[a.cls] || {}).name || "")}</div>
     </div>`).join("");
-  const kicker = up ? `${icon("spark", 13)} 祝・昇格 ${icon("spark", 13)}` : `${icon("droplet", 13)} 無念の降格`;
-  const headline = up
-    ? `${esc(se.newDivName)}へ<span class="lcp-big">昇格！</span>`
-    : `${esc(se.newDivName)}へ<span class="lcp-big">降格…</span>`;
-  const quote = up
-    ? "団員たちの歓声が、次のリーグへと響いていく。"
-    : "沈んだ顔を上げ、来季はこの悔しさを力に変えよう。";
+  const kicker = champ
+    ? `${icon("trophy", 13)} 大陸王者 ${icon("trophy", 13)}`
+    : up ? `${icon("spark", 13)} 祝・昇格 ${icon("spark", 13)}` : `${icon("droplet", 13)} 無念の降格`;
+  const headline = champ
+    ? `${esc(se.divName)}<span class="lcp-big">優勝！</span>`
+    : up
+      ? `${esc(se.newDivName)}へ<span class="lcp-big">昇格！</span>`
+      : `${esc(se.newDivName)}へ<span class="lcp-big">降格…</span>`;
+  const rankline = champ
+    ? `${esc(se.divName)} 最終順位 <b>${se.rank}位</b><span class="lcp-dot">／</span><b>大陸王者</b>`
+    : `${esc(se.divName)} 最終順位 <b>${se.rank}位</b><span class="lcp-dot">／</span>来季は <b>${esc(se.newDivName)}</b>`;
+  const quote = champ
+    ? "優勝トロフィーが高く掲げられ、団員たちの歓声が王都に響き渡る。"
+    : up
+      ? "団員たちの歓声が、次のリーグへと響いていく。"
+      : "沈んだ顔を上げ、来季はこの悔しさを力に変えよう。";
   return `${lcParticlesHTML(mode)}
     <div class="lcp-stage">
       <div class="lcp-head">
-        <div class="lcp-crest">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 50)}</div>
+        <div class="lcp-crest">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 50)}${champ ? `<span class="lcp-crown-badge" aria-hidden="true">${icon("crown", 16)}</span>` : ""}</div>
         <div class="lcp-guild">${esc(state.guild.name)}</div>
         <div class="lcp-eyebrow">${se.oldYear}年 ${esc(seasonName(se.oldSeason))} ／ ${esc(se.divName)} リーグ戦 最終節</div>
       </div>
       <div class="lcp-kicker">${kicker}</div>
       <h2 class="lcp-title">${headline}</h2>
-      <div class="lcp-rankline">${esc(se.divName)} 最終順位 <b>${se.rank}位</b><span class="lcp-dot">／</span>来季は <b>${esc(se.newDivName)}</b></div>
+      <div class="lcp-rankline">${rankline}</div>
+      ${champ ? `<div class="lcp-trophy-stage" aria-label="優勝トロフィー">
+        <div class="lcp-trophy-rays" aria-hidden="true"></div>
+        <div class="lcp-trophy-glow" aria-hidden="true"></div>
+        <div class="lcp-trophy-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lcp-trophy" aria-hidden="true">${icon("trophy", 74)}</div>
+        <div class="lcp-trophy-label">${icon("spark", 11)} 優勝トロフィー ${icon("spark", 11)}</div>
+      </div>` : ""}
       <div class="lcp-members">${memberHTML}</div>
       <div class="lcp-foot">
         <div class="lcp-quote">${quote}</div>
@@ -11830,18 +11969,21 @@ function leagueCeremonyHTML(se, mode, members) {
       </div>
     </div>`;
 }
+function isTopLeagueChampion(se) {
+  return !!(se && se.playerChampion && (se.oldDiv === 0 || se.divName === DIVISION_NAMES[0]));
+}
 function showLeagueCeremony(se, onClose) {
   if (!se || lcUI) return false;
-  const mode = se.promoted ? "promotion" : (se.demoted ? "demotion" : "");
+  const mode = isTopLeagueChampion(se) ? "champion" : se.promoted ? "promotion" : (se.demoted ? "demotion" : "");
   if (!mode || !state) return false;
   se.leagueCeremonySeen = true;
   const members = lcMembers();
   const root = document.createElement("div");
   root.id = "leagueCeremony";
-  root.className = `lcp ${mode}`;
+  root.className = mode === "champion" ? "lcp promotion champion" : `lcp ${mode}`;
   root.setAttribute("role", "dialog");
   root.setAttribute("aria-modal", "true");
-  root.setAttribute("aria-label", mode === "promotion" ? "リーグ昇格の祝福" : "リーグ降格の報告");
+  root.setAttribute("aria-label", mode === "champion" ? "第1リーグ優勝の祝福" : mode === "promotion" ? "リーグ昇格の祝福" : "リーグ降格の報告");
   root.innerHTML = leagueCeremonyHTML(se, mode, members);
   // シーズン終了時に重なった通知が演出の見出しを隠さないようにする。
   try { const tr = document.getElementById("toastRoot"); if (tr) tr.innerHTML = ""; } catch (err) { /* ignore */ }
@@ -11855,7 +11997,10 @@ function showLeagueCeremony(se, onClose) {
   try { if (typeof thSfxInit === "function") thSfxInit(); } catch (err) { /* audio optional */ }
   const reduced = lcReducedMotion();
   const play = (kind, ms) => { try { if (ms) setTimeout(() => { if (lcUI) thSfx(kind); }, ms); else thSfx(kind); } catch (err) { /* ignore */ } };
-  if (mode === "promotion") {
+  if (mode === "champion") {
+    play("fanfare");
+    if (!reduced) { play("coin", 430); play("win", 1500); }
+  } else if (mode === "promotion") {
     play("win");
     if (!reduced) { play("win", 560); play("special", 1080); }
   } else {
