@@ -356,6 +356,35 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .match-strip .mlr-cup{font-family:var(--serif);font-size:10.5px;letter-spacing:.02em;color:#dcecff}
 .start-cta{width:100%;padding:15px 20px;font-size:16px;letter-spacing:.06em;margin-top:14px}
 .potion-row{display:flex;align-items:center;gap:12px}
+.tavern-gear-head{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.08)}
+.tavern-gear-head b{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink)}
+.tavern-gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.tg-item{position:relative;padding:10px 11px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.03);min-width:0;display:flex;flex-direction:column;gap:7px}
+.tg-item.rare{border-color:rgba(232,200,120,.55);background:linear-gradient(160deg,rgba(201,164,93,.14),rgba(255,255,255,.025))}
+.tg-item.cant{opacity:.72}
+.tg-top{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.tg-top .facility-icon{width:32px;height:32px;border-radius:9px}
+.tg-top .grow{min-width:0}
+.tg-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.35}
+.tg-name b{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.tg-tags{gap:4px;flex-wrap:wrap;margin-top:3px}
+.tg-item .badge,.tg-item .rank-badge{font-size:9px;padding:1px 5px}
+.tg-item .istars{font-size:9.5px}
+.tg-desc{line-height:1.55;min-height:2.9em;overflow-wrap:anywhere}
+.tg-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.tg-price{font-family:var(--serif);font-size:13px;white-space:nowrap}
+.tg-foot .btn{white-space:nowrap}
+.tg-empty{grid-column:1/-1;padding:8px 2px}
+@media (max-width:480px){
+  .tavern-gear-grid{gap:6px}
+  .tg-item{padding:8px;gap:6px}
+  .tg-top{gap:6px}
+  .tg-top .facility-icon{width:26px;height:26px;border-radius:8px}
+  .tg-name b{font-size:12px}
+  .tg-desc{font-size:10px;min-height:3.1em}
+  .tg-foot{gap:4px;flex-wrap:wrap}
+  .tg-foot .btn{padding:4px 7px;font-size:10px}
+}
 
 /* ---------- Tables / league ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--line2);border-radius:11px;background:rgba(8,14,23,.35)}
@@ -2384,6 +2413,7 @@ function normalizeState(s) {
   }
   s.inventory = s.inventory || [];
   s.shop = s.shop || [];
+  s.tavernGear = Array.isArray(s.tavernGear) ? s.tavernGear.filter(it => it && typeof it === "object" && it.uid && it.name).slice(0, 2) : [];
   s.patrons = s.patrons || [];
   s.activePatrons = s.activePatrons || [];
   s.guildLeaderId = s.guildLeaderId || null;
@@ -4284,6 +4314,28 @@ function poachGuildMember(teamId, memberId, div) {
 }
 
 /* ---------- market ---------- */
+/* 酒場の買い出しに並ぶ装備2点。通常は低ランク帯から選び、ごく稀に☆3装備が顔を出す。 */
+const TAVERN_GEAR_RARE_CHANCE = 0.01;
+function tavernGearNormalPool(excludeKey) {
+  const maxTier = Math.min(2, Math.max(1, unlockedTier()));
+  const pool = ITEM_TEMPLATES.filter(t => t.tier >= 1 && t.tier <= maxTier && t.key !== excludeKey);
+  return pool.length ? pool : ITEM_TEMPLATES.filter(t => t.tier >= 1 && t.tier <= maxTier);
+}
+function rollTavernGearItem(excludeKey) {
+  if (chance(TAVERN_GEAR_RARE_CHANCE)) {
+    const rarePool = ITEM_TEMPLATES.filter(t => t.tier === 3 && t.key !== excludeKey);
+    const pool = rarePool.length ? rarePool : ITEM_TEMPLATES.filter(t => t.tier === 3);
+    return pool.length ? itemFromTemplate(pick(pool)) : null;
+  }
+  const chosen = weightedPickItemTemplates(tavernGearNormalPool(excludeKey), 1)[0];
+  return chosen ? itemFromTemplate(chosen) : null;
+}
+function refreshTavernGear() {
+  const first = rollTavernGearItem(null);
+  const second = rollTavernGearItem(first && first.key);
+  state.tavernGear = [first, second].filter(Boolean);
+  return state.tavernGear;
+}
 function marketRefreshCost() {
   const n = Math.max(0, Math.floor(Number(state && state.marketRefreshCount) || 0));
   return MARKET_REFRESH_COSTS[Math.min(n, MARKET_REFRESH_COSTS.length - 1)];
@@ -4351,6 +4403,7 @@ function refreshMarket(free) {
   // guilds that are not full court candidates: 6-7 member guilds refill to 8, 8-9 member guilds chase promising talent
   simulateGuildMarketInterest();
   refreshInstructorMarket(free);
+  refreshTavernGear();
   return true;
 }
 /* ---------- 訓練場の入団申し込み候補生（毎年の始まりにリストアップ） ---------- */
@@ -4730,7 +4783,7 @@ function createNewGame(seedInput, guildInput) {
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
     instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
     cityProjects: [], patronOffers6: true, patronOffers7: true, heraldPatronV2: true, heraldPatronV3: true, season8v1: true, contractYearV1: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
-    cityQuests: [], lastQuestReport: null, contractQueue: [], trainingRecruits: { year: 0, list: [] },
+    cityQuests: [], lastQuestReport: null, contractQueue: [], trainingRecruits: { year: 0, list: [] }, tavernGear: [], tavernGearV1: true,
     chronicle: [], worldNews: [], guildLevelHistory: [], ledger: [], financeHistory: [], activity: [], lastReport: null, gameOver: null, potions: 4, selectedDungeon: "d1",
     prep: { policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, stats: { expeditions: 0, clears: 0, deaths: 0, hires: 0, bestRank: 6, seasons: 1 }, savedAt: 0
   };
@@ -8117,19 +8170,30 @@ function pageMarket() {
   const cap = rosterCap(), count = activeAdvs().length;
   const lastFin = state.financeHistory && state.financeHistory.length ? state.financeHistory[state.financeHistory.length - 1] : null;
   const tvEv = lastFin && lastFin.tavernEvent ? lastFin.tavernEvent : null;
+  const gearItems = state.tavernGear || [];
+  const gearHTML = gearItems.length ? gearItems.map(it => {
+    const r = itemRankOf(it);
+    const cant = state.gold < it.price;
+    return `<div class="tg-item${r.rare ? " rare" : ""}${cant ? " cant" : ""}">
+      <div class="tg-top"><div class="facility-icon">${icon(it.slot === "weapon" ? "swords" : it.slot === "armor" ? "shield" : "gem", 15)}</div><div class="grow"><div class="tg-name"><b class="${r.rare ? "rare-name" : ""}">${esc(it.name)}</b>${itemStarsHTML(it)}</div><div class="row tg-tags">${itemRankBadgeHTML(it)}<span class="badge badge-blue">${SLOT_NAMES[it.slot]}</span></div></div></div>
+      <div class="xs muted tg-desc">${esc(itemDesc(it))}</div>
+      <div class="tg-foot"><span class="gold tg-price">${fmt(it.price)}G</span><button class="btn btn-sm btn-primary" data-action="buy_item" data-uid="${it.uid}" ${cant ? "disabled" : ""}>${icon("plus", 12)}購入</button></div>
+    </div>`;
+  }).join("") : `<div class="tg-empty small muted">今日の装備は売り切れました。週が進むか「顔ぶれを変える」で新しい品が入ります。</div>`;
   return `<div class="page">
     <div class="page-head"><div><h2>冒険者酒場</h2><p>酒場《銀の杯》に集まったフリー冒険者と、修練場で後進を導く師範の候補です。契約金を支払うと即戦力として着任し、空きがあればパーティーにも入ります。週が進むと顔ぶれが入れ替わります。「顔ぶれを変える」は1回目30G・2回目100G・3回目500G・4回目以降1000Gで、毎週30Gに戻ります。候補のレベルは現在のリーグに合わせて上下します（6部Lv.1〜3 → 1部Lv.15〜18）。敵ギルドを解雇された元団員が、腕を買われて酒場に現れることもあります。他ギルドが交渉中の人材は契約金が高騰していますが、素質に応じた上乗せを払えば雇用できます。交渉しているギルドが多いほど契約金は跳ね上がります。候補の特性は素質Aで2つ、Sで3つ。上位互換の特性・性格は金枠で表示されます。酒場がLv.5になると、特別な常連客が訪れて祝儀や評判、団員の経験値、回復薬などの恵みをもたらすことがあります。</p></div>
       <div class="head-actions"><button class="btn" data-action="refresh_market" title="1回目30G・2回目100G・3回目500G・4回目以降1000G（毎週30Gにリセット）">${icon("refresh", 15)}顔ぶれを変える ${fmt(marketRefreshCost())}G</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー</button></div></div>
     <div class="alert-strip info">${icon("users", 16)}<div>在籍 <b>${count}/${cap}名</b>。${count >= cap ? "団員枠が満員です。ギルド本館の拡張か、誰かの解雇が必要です。" : `あと${cap - count}名まで雇用できます。`} 酒場の設備レベルが高いほど優秀な人材が集まります。</div></div>
-    ${marketLeagueLevelHTML()}
     ${tvEv ? `<div class="alert-strip info">${icon(tvEv.icon || "store", 16)}<div><b>最近の常連客：${esc(tvEv.name)}</b>　${esc(tvEv.text || "")}</div></div>` : ""}
+    <section class="card mt20">
+      <div class="card-head"><h3>${icon("potion", 16)} 消耗品と装備の買い出し</h3><span class="more">回復薬と装備2点</span></div>
+      <div class="potion-row"><div class="facility-icon">${icon("potion", 18)}</div><div class="grow"><b>回復薬</b><div class="small muted">1個 35G。遠征準備で最大${potionCarryCap()}個持ち込め（療養所を拡張すると増える）、HPが40%を切った団員が自動で使います（在庫 ${state.potions || 0}個／上限12）。</div></div><button class="btn btn-sm" data-action="buy_potion" ${state.gold < 35 || (state.potions || 0) >= 12 ? "disabled" : ""}>${icon("plus", 13)}購入 35G</button></div>
+      <div class="tavern-gear-head"><b>${icon("gem", 13)} 今日の装備</b><span class="xs muted">週替わり・「顔ぶれを変える」で入れ替わります</span></div>
+      <div class="tavern-gear-grid">${gearHTML}</div>
+    </section>
     <div class="market-head"><h3>${icon("users", 16)} フリー冒険者</h3><span class="more">今週の候補 ${state.market.length}名${hasDojo() ? "　／　師範は下の欄" : ""}</span></div>
     <div class="market-grid">${state.market.map(candidateCardHTML).join("") || `<div class="empty">${icon("store", 30)}<b>今日は誰も訪れていない</b><div class="small">「顔ぶれを変える」で酒場に人を集めましょう。</div></div>`}</div>
     ${senseiMarketHTML()}
-    <section class="card mt20">
-      <div class="card-head"><h3>${icon("potion", 16)} 消耗品と装備の買い出し</h3><span class="more">装備は「装備庫」メニューで購入・確認できます</span></div>
-      <div class="potion-row"><div class="facility-icon">${icon("potion", 18)}</div><div class="grow"><b>回復薬</b><div class="small muted">1個 35G。遠征準備で最大${potionCarryCap()}個持ち込め（療養所を拡張すると増える）、HPが40%を切った団員が自動で使います（在庫 ${state.potions || 0}個／上限12）。</div></div><button class="btn btn-sm" data-action="buy_potion" ${state.gold < 35 || (state.potions || 0) >= 12 ? "disabled" : ""}>${icon("plus", 13)}購入 35G</button></div>
-    </section>
   </div>`;
 }
 
@@ -11904,10 +11968,12 @@ function investCity(id) {
   saveGame(true);
 }
 function buyItem(uid) {
-  const idx = state.shop.findIndex(x => x.uid === uid); if (idx < 0) return;
-  const it = state.shop[idx];
+  let list = state.shop, idx = list.findIndex(x => x.uid === uid);
+  if (idx < 0) { list = state.tavernGear || []; idx = list.findIndex(x => x.uid === uid); }
+  if (idx < 0) return;
+  const it = list[idx];
   if (!spend(it.price, `装備購入：${it.name}`)) return;
-  state.shop.splice(idx, 1);
+  list.splice(idx, 1);
   state.inventory.push(it);
   addActivity(`装備《${it.name}》を購入した`);
   showToast(`《${it.name}》を購入しました。冒険者詳細から装備できます`, "good");
@@ -12132,6 +12198,7 @@ function importSaveData() {
       showToast("このデータはこのゲームのセーブデータではありません", "bad"); return;
     }
     state = normalizeState(parsed);
+    if (!state.tavernGearV1) { state.tavernGearV1 = true; refreshTavernGear(); }
     saveGame(true);
     resetTransientView();
     closeModal(); render({ top: true });
@@ -12452,8 +12519,10 @@ function boot() {
   const saved = loadGame();
   if (saved) {
     state = saved;
+    const gearMigrated = !state.tavernGearV1;
+    if (gearMigrated) { state.tavernGearV1 = true; refreshTavernGear(); }
     resetTransientView();
-    if (ensureTrainingRecruits(false, false)) saveGame(true);
+    if (ensureTrainingRecruits(false, false) || gearMigrated) saveGame(true);
     initGame();
     showToast("前回のセーブから再開しました", "info");
     if (pendingContractCount() > 0) showContractNegotiationModal(null);
