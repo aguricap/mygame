@@ -1388,6 +1388,37 @@ body.modal-open{overflow:hidden}
   .party-slot.empty{min-height:120px}
 }
 
+/* ---------- New game: founding members intro ---------- */
+.founding-intro{padding-top:18px}
+.fi-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fi-head .modal-title{padding-right:0}
+.fi-head .modal-sub{line-height:1.65;margin-top:3px}
+.fi-stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fi-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,43,64,.75),rgba(12,20,32,.86));min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.fi-card.starter{border-color:rgba(201,164,93,.42);background:linear-gradient(180deg,rgba(34,50,72,.82),rgba(13,22,35,.9))}
+.fi-top{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.fi-name{font-family:var(--serif);font-size:13.5px;color:var(--ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-sub{font-size:10.5px;color:var(--muted);line-height:1.5}
+.fi-sub.gold{color:var(--gold2)}
+.fi-tags{gap:4px}
+.fi-tags .tag{font-size:10px;padding:2px 6px}
+.fi-bg{font-size:11px;line-height:1.6;color:#b9c4d4;border-top:1px dashed var(--line);padding-top:7px;margin-top:auto}
+.fi-note{display:flex;align-items:flex-start;gap:6px;margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.fi-note svg{flex-shrink:0;margin-top:2px}
+.founding-intro .modal-actions{margin-top:12px}
+@media (max-width:760px){
+  .fi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .fi-grid{grid-template-columns:1fr;gap:8px}
+  .fi-name{white-space:normal}
+  .founding-intro{padding-top:16px}
+  .founding-intro .fi-card{padding:10px 11px}
+  .founding-intro .fi-bg{font-size:10.5px}
+  .founding-intro .modal-actions .btn{font-size:14px;padding:12px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -3070,9 +3101,12 @@ const GUILD_SLOTS = [
   { key: "captain", label: "主将", role: "dps", ekind: "elite", cls: ["warrior", "knight", "paladin", "guardian", "lancer"], age: [28, 40] }
 ];
 /* リーグごとの所属冒険者のレベル帯（0 = 第1リーグ … 5 = 第6リーグ）。
-   6部 2〜3 / 5部 4〜7 / 4部 8〜12 / 3部 12〜16 / 2部 16〜18 / 1部 18〜20。 */
-const GUILD_DIV_LEVELS = [[18, 20], [16, 18], [12, 16], [8, 12], [4, 7], [2, 3]];
+   6部 1〜3 / 5部 4〜7 / 4部 8〜12 / 3部 12〜16 / 2部 16〜18 / 1部 18〜20。
+   6部だけは開始メンバーも含めて少し易しめ（Lv.1〜3）にし、旧セーブの6部ロスターも一度だけ再抽選する。 */
+const GUILD_DIV_LEVELS = [[18, 20], [16, 18], [12, 16], [8, 12], [4, 7], [1, 3]];
 const GUILD_LEVEL_SCHEME = 2;
+const GUILD_DIV_LEVEL_SCHEMES = [2, 2, 2, 2, 2, 3];
+function guildLevelSchemeFor(div) { return GUILD_DIV_LEVEL_SCHEMES[clamp(div == null ? 5 : div, 0, 5)]; }
 /* 敵ギルドの人数は7〜10名。引き抜きや引退で6〜7名になると市場から8名まで補充し、
    素質の高い（有望な）冒険者が市場に出れば8〜9名でも補充する。 */
 const GUILD_ROSTER_MIN = 7;
@@ -3214,7 +3248,7 @@ function makeGuildMember(slotKey, opts, used, teamId, divisions) {
   const cls = CLASSES[opts.cls] ? opts.cls : rosterPick(r, T.cls);
   const race = RACES[opts.race] ? opts.race : rosterPick(r, GUILD_RACE_POOL);
   const R = RACES[race];
-  // Level follows the division band (1部 18-20 ... 6部 5-7); captains tend to sit at the top of the band.
+  // Level follows the division band (1部 18-20 ... 6部 1-3); captains tend to sit at the top of the band.
   const band = guildLevelBand(div);
   let level = opts.level != null ? opts.level : rosterInt(r, band[0], band[1]);
   if (opts.level == null && T.key === "captain" && level < band[1]) level++;
@@ -3226,7 +3260,7 @@ function makeGuildMember(slotKey, opts, used, teamId, divisions) {
   const traits = rollTraitIds(potential, opts, r);
   const member = {
     id: "gm" + (teamId || opts.teamId || "g") + "_" + T.key + "_" + Math.floor(r() * 1679616).toString(36),
-    slot: T.key, slotLabel: T.label, role: T.role, ekind: T.ekind, cls, race, age, level, levelScheme: GUILD_LEVEL_SCHEME, persona,
+    slot: T.key, slotLabel: T.label, role: T.role, ekind: T.ekind, cls, race, age, level, levelScheme: guildLevelSchemeFor(div), persona,
     potential,
     personality,
     traits,
@@ -3370,19 +3404,20 @@ function guildGrowLegacyRoster(team, di, list, used) {
    Uses its own deterministic RNG per member, so names/classes stay and the story RNG is untouched. */
 function migrateGuildRoster(team, di, list) {
   const band = guildLevelBand(di);
+  const scheme = guildLevelSchemeFor(di);
   for (const m of list) {
     if (!m) continue;
     if (!m.variance) m.variance = {};
-    if (!GUILD_PERSONAS[m.persona] || m.levelScheme !== GUILD_LEVEL_SCHEME) {
+    if (!GUILD_PERSONAS[m.persona] || m.levelScheme !== scheme) {
       const r = rosterRng("member-style-v2|" + (m.id || ((team && team.id) + "|" + m.slot)));
       if (!GUILD_PERSONAS[m.persona]) m.persona = rosterPick(r, GUILD_PERSONA_POOL[m.slot] || GUILD_PERSONA_POOL.front);
       for (const k of ["hp", "atk", "def", "agi", "mag"]) if (m.variance[k] == null) m.variance[k] = 0.93 + r() * 0.14;
-      if (m.levelScheme !== GUILD_LEVEL_SCHEME) {
-        // Old formula (Lv.1-14): move the member into the level band of the division they belong to now.
+      if (m.levelScheme !== scheme) {
+        // Old formula (Lv.1-14) or the former 6部 band (2-3): move the member into their division's current band.
         let lv = rosterInt(r, band[0], band[1]);
         if (m.slot === "captain" && lv < band[1]) lv++;
         m.level = clamp(lv, 1, MAX_LEVEL);
-        m.levelScheme = GUILD_LEVEL_SCHEME;
+        m.levelScheme = scheme;
       }
     }
     m.potential = clamp(m.potential || 1.2, 1.05, 1.95);
@@ -3417,6 +3452,16 @@ function ensureGuildRoster(team, divisions, division) {
   // The displayed 戦力 is always derived from the members' real stats.
   team.power = guildPowerFromMembers(list);
   return list;
+}
+/* 相手ギルドの団員全体の平均レベル（他ギルドの強さ推移と同じ基準）。小数第1位まで。 */
+function guildRosterAvgLevel(team, division) {
+  if (!team) return 0;
+  const list = team.isPlayer ? (team.members || []) : ensureGuildRoster(team, (typeof state !== "undefined" && state && state.divisions) || [], division);
+  const members = (list || []).filter(Boolean);
+  if (!members.length) return 0;
+  let total = 0;
+  for (const m of members) total += m.level || 1;
+  return Math.round((total / members.length) * 10) / 10;
 }
 /* The members who fight the league decider: the best of each battle position (front / skirmish / caster / captain),
    with the strongest remaining members filling out the lineup up to the league's party size (4-6). */
@@ -3602,13 +3647,16 @@ function initFounders() {
   child.parentId = parent.id; child.gen = 2; parent.childrenIds.push(child.id);
   const mage = generateAdventurer({ given: "セレス", familyName: "アッシュフォード", race: "human", cls: "mage", age: 23, level: 1, potential: 1.46, personality: "greedy", trait: "fortune", background: "王立学院を飛び出し、失われた財宝を追う魔術師", contract: 3 });
   const priest = generateAdventurer({ given: "ミラ", familyName: "ホロット", race: "halfling", cls: "priest", age: 28, level: 2, potential: 1.4, personality: "kind", trait: "healer_hand", background: "小さな礼拝堂を守り、旅する冒険者たちを癒やしてきた", contract: 3 });
-  state.adventurers = [parent, child, mage, priest];
+  // 開始時は6人。前衛寄りの控え2人（戦士と吟遊詩人）が加わり、6部の出撃枠4人を支える。
+  const warrior = generateAdventurer({ given: "ガルム", familyName: "鉄槌", gender: "male", race: "dwarf", cls: "warrior", age: 30, level: 2, potential: 1.44, personality: "brave", trait: "martial", background: "炭鉱の町の用心棒を務めたドワーフの戦士。一振りの大斧で道を切り開く", contract: 3 });
+  const bard = generateAdventurer({ given: "リネット", familyName: "ウィスパー", gender: "female", race: "human", cls: "bard", age: 20, level: 1, potential: 1.4, personality: "kind", trait: "inspiring", background: "旅の酒場を歌で沸かせてきた吟遊詩人。仲間の背中を押す調べが得意", contract: 3 });
+  state.adventurers = [parent, child, mage, priest, warrior, bard];
   state.party = [parent.id, child.id, mage.id, priest.id];
   ensureRelation(parent.id, child.id).trust = 65;
   ensureRelation(parent.id, child.id).friend = 28;
   state.relations[relKey(parent.id, child.id)].flags.family = true;
-  // the other two have just met in the guild hall
-  const others = [parent, child, mage, priest];
+  // the others have just met in the guild hall
+  const others = [parent, child, mage, priest, warrior, bard];
   for (let i = 0; i < others.length; i++) for (let j = i + 1; j < others.length; j++) {
     const r = ensureRelation(others[i].id, others[j].id);
     if (i === 0 && j === 1) continue;
@@ -4449,7 +4497,7 @@ function createNewGame(seedInput, guildInput) {
   ensureTrainingRecruits(true);
   refreshCityQuests();
   recordGuildLevelHistory();
-  addChronicle("founding", "ギルド設立", `王国暦1年、${state.world.continent}の${state.guild.region}に、冒険者ギルド《${state.guild.name}》が設立された。ギルド長は${state.world.kingdom}の下、最下位リーグからの躍進を誓った。古き騎士エルダンと息子リオン、魔術師セレス、僧侶ミラの四人が最初の旗を掲げる。`);
+  addChronicle("founding", "ギルド設立", `王国暦1年、${state.world.continent}の${state.guild.region}に、冒険者ギルド《${state.guild.name}》が設立された。ギルド長は${state.world.kingdom}の下、最下位リーグからの躍進を誓った。古き騎士エルダンと息子リオン、魔術師セレス、僧侶ミラ、戦士ガルム、吟遊詩人リネットの六人が最初の旗を掲げる。`);
   addActivity("ギルドを設立した");
   view.tab = "home"; view.leagueDiv = null; view.guildDiv = null; view.family = null; view.modal = null; view.booted = true;
   saveGame(true);
@@ -7067,6 +7115,7 @@ function pagePrep() {
   const retreatLabel = Number(prep.retreat) === 0 ? "撤退しない" : `HP ${prep.retreat}%以下`;
   const estGold = Math.round((70 + dungeon.tier * 46) * (1 + 0.22 * (dungeon.tier - 1)) * danger.reward * (party.length >= pcap ? 1 : 0.75));
   const cupPath = brief.kind === "cup" ? getCupPath() : null;
+  const oppAvgLevel = brief.opp ? guildRosterAvgLevel(brief.opp) : 0;
   const rankInfo = playerRankInfo();
   const leagueName = DIVISION_NAMES[playerDivisionIndex()];
   return `<div class="page">
@@ -7076,7 +7125,7 @@ function pagePrep() {
       ${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 38)}
       <div><div class="eyebrow">${esc(brief.label)}　／　${brief.kind === "cup" ? "王国杯 準々決勝" : `第${state.week}節`}</div><div class="m-name">${esc(state.guild.name)}</div><div class="m-sub">${party.length}人編成・週給 ${party.reduce((n, a) => n + a.salary, 0)}G</div></div>
       <span class="vs-big">VS</span>
-      <div class="m-team">${brief.opp ? crestSVG(brief.opp.colors, 38) : ""}<div><div class="m-name">${esc(brief.opp ? brief.opp.name : "未定")}</div><div class="m-sub">相手戦力 ${brief.opp ? brief.opp.power : "-"}・目標スコア <b class="gold">約 ${brief.target}</b></div></div></div>
+      <div class="m-team">${brief.opp ? crestSVG(brief.opp.colors, 38) : ""}<div><div class="m-name">${esc(brief.opp ? brief.opp.name : "未定")}</div><div class="m-sub">相手戦力 ${brief.opp ? brief.opp.power : "-"}・相手の平均Lv.<b>${brief.opp ? oppAvgLevel.toFixed(1) : "-"}</b>・目標スコア <b class="gold">約 ${brief.target}</b></div></div></div>
       <div class="match-league" aria-label="現在のリーグと順位">
         <div class="ml-item"><span class="ml-k">現在のリーグ</span><b class="ml-v">${leagueName}</b></div>
         <div class="ml-sep" aria-hidden="true"></div>
@@ -7791,6 +7840,7 @@ function refreshModal() {
   else if (m.type === "poach") showPoachModal(m.teamId, m.memberId, m.div);
   else if (m.type === "poachResult") showPoachResult(m.result);
   else if (m.type === "dismissals") showDismissalModal();
+  else if (m.type === "foundingIntro") openModal(foundingIntroHTML(), "wide founding-intro");
 }
 
 /* ---------- shared costs ---------- */
@@ -8204,6 +8254,32 @@ function dismissalReportHTML(se) {
     <div class="row mt8" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="xs muted">全${list.length}件のうち抜粋を表示しています。</span><button class="btn btn-sm" style="margin-left:auto" data-action="open_dismissals" data-div="all" data-reason="all" data-season="${se.oldSeason}">${icon("eye", 13)}すべての解雇ニュースを見る</button></div>
   </div>`;
 }
+/* ---------- 新規開始時の団員紹介 ---------- */
+function foundingIntroHTML() {
+  const list = (state.adventurers || []).filter(a => a && a.status === "active");
+  const avgLv = list.length ? (list.reduce((n, a) => n + (a.level || 1), 0) / list.length).toFixed(1) : "-";
+  const payroll = list.reduce((n, a) => n + (a.salary || 0), 0);
+  const cards = list.map(a => {
+    const cls = CLASSES[a.cls] || {}, race = RACES[a.race] || {};
+    const starter = state.party.includes(a.id);
+    return `<div class="fi-card${starter ? " starter" : ""}">
+      <div class="fi-top">${portraitSVG(a, 50)}<div class="grow" style="min-width:0"><div class="fi-name">${esc(a.name)}${genderMarkHTML(a)}</div><div class="fi-sub">${esc(race.name || "")}・${esc(cls.name || "")}・${a.age}歳</div><div class="fi-sub gold">Lv.${a.level}　${esc(cls.roleLabel || "")}</div></div></div>
+      <div class="chip-row fi-tags"><span class="badge ${starter ? "badge-green" : "badge-muted"}">${starter ? "先発" : "控え"}</span>${gradeBadge(a.potential)}${advTagListHTML(a)}</div>
+      <div class="fi-bg">${esc(a.background || "")}</div>
+    </div>`;
+  }).join("");
+  return `<div class="fi-head">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 44)}<div><div class="modal-title">ギルドの顔ぶれ</div><div class="modal-sub">《${esc(state.guild.name)}》に集った${list.length}人。先発4人と控え2人で、王国暦1年の春を歩き出します。</div></div></div>
+    <div class="fi-stats"><span class="reward-pill">団員 <b>${list.length}名</b></span><span class="reward-pill">平均 <b>Lv.${avgLv}</b></span><span class="reward-pill">週給 <b>${fmt(payroll)}G</b></span><span class="reward-pill">所持金 <b>${fmt(state.gold)}G</b></span></div>
+    <div class="fi-grid">${cards}</div>
+    <div class="fi-note">${icon("info", 13)}<span>迷宮へ出るのは先発の4人。控えは「パーティー」からいつでも交代でき、遠征に出ない団員も訓練で成長します。</span></div>
+    <div class="modal-actions"><button class="btn btn-primary btn-lg" data-action="founding_intro_done">${icon("flag", 18)}この6人で歩き出す</button></div>`;
+}
+function showFoundingIntroModal() {
+  if (!state) return;
+  view.modal = { type: "foundingIntro" };
+  openModal(foundingIntroHTML(), "wide founding-intro");
+}
+
 function showReportModal() {
   if (!state.lastReport) { showToast("まだ遠征レポートがありません", "info"); return; }
   view.modal = { type: "report" };
@@ -11211,7 +11287,7 @@ function startNewGameFromForm() {
   createNewGame(seed, guild);
   resetTransientView();
   render({ top: true });
-  showToast(`${state.guild.name}を設立しました。まずは遠征準備へ`, "gold");
+  showFoundingIntroModal();
 }
 
 /* ---------- central click handler ---------- */
@@ -11233,6 +11309,7 @@ function handleClick(e) {
     }
     case "go_prep": closeModal(); view.tab = "prep"; if (state) syncPrep(); render({ top: true }); break;
     case "close_modal": { const m = view.modal; closeModal(); finishModalClose(m); break; }
+    case "founding_intro_done": { closeModal(); showToast(`${state.guild.name}を設立しました。まずは遠征準備へ`, "gold"); break; }
     case "open_leader_select": showLeaderSelectModal(null); break;
     case "choose_leader": {
       const m = view.modal;
@@ -11449,7 +11526,7 @@ function renderStart() {
       <div class="start-card">
         <div class="start-crest">${crestSVG(["#213b5c", "#e6c67f"], 62)}</div>
         <h2>ギルドを設立する</h2>
-        <div class="small muted">王国暦1年、第6リーグ《黎明》から物語が始まります。初期メンバー4名と資金1,200Gが用意されています。</div>
+        <div class="small muted">王国暦1年、第6リーグ《黎明》から物語が始まります。初期メンバー6名と資金1,200Gが用意されています。</div>
         <div class="field"><label for="startGuild">ギルド名</label><input id="startGuild" class="input" type="text" maxlength="18" placeholder="例：灰鉄の灯火" autocomplete="off" spellcheck="false"></div>
         <div class="field"><label for="startSeed">世界のシード（任意）</label><input id="startSeed" class="input" type="text" maxlength="24" placeholder="空欄なら自動生成。同じ名前とシードで同じ世界に" autocomplete="off" spellcheck="false"></div>
         <button class="btn btn-primary" data-action="start_game">${icon("flag", 18)}ギルドを設立して始める</button>
