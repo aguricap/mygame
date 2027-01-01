@@ -348,6 +348,12 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .match-strip .ml-v.gold{color:var(--gold2)}
 .match-strip .ml-of{font-family:inherit;font-size:10px;font-weight:400;color:var(--muted)}
 .match-strip .ml-sep{width:1px;align-self:stretch;background:rgba(201,164,93,.22)}
+.match-strip .ml-league-row{display:flex;align-items:center;gap:8px;min-width:0}
+.match-strip .ml-round{flex-shrink:0;width:40px;height:40px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:1px;border:1px solid rgba(226,190,112,.72);background:linear-gradient(155deg,rgba(66,53,28,.95),rgba(22,20,14,.95));box-shadow:inset 0 1px 0 rgba(255,235,190,.28),0 3px 8px rgba(0,0,0,.32);color:var(--gold2);line-height:1;white-space:nowrap}
+.match-strip .mlr-k{font-family:var(--serif);font-size:9.5px;color:rgba(239,216,156,.82);margin-top:1px}
+.match-strip .mlr-n{font-family:var(--serif);font-size:19px;font-weight:700;color:#f7e5b7;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.match-strip .ml-round.is-cup{border-color:rgba(160,200,238,.68);background:linear-gradient(155deg,rgba(30,54,82,.95),rgba(13,22,34,.95));color:#cfe4fa}
+.match-strip .mlr-cup{font-family:var(--serif);font-size:10.5px;letter-spacing:.02em;color:#dcecff}
 .start-cta{width:100%;padding:15px 20px;font-size:16px;letter-spacing:.06em;margin-top:14px}
 .potion-row{display:flex;align-items:center;gap:12px}
 
@@ -601,6 +607,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
   .match-strip .vs-big{font-size:16px}
   .match-strip .match-league{margin-left:0;width:100%;box-sizing:border-box;justify-content:space-between;padding:6px 9px}
   .match-strip .ml-v{font-size:12px}
+  .match-strip .ml-round{width:36px;height:36px;border-radius:8px}
+  .match-strip .mlr-n{font-size:17px}
+  .match-strip .mlr-cup{font-size:9.5px}
   .card{padding:13px 14px;border-radius:12px}
   .modal-backdrop{padding:0;align-items:flex-end}
   .modal{width:100%;max-height:92vh;border-radius:18px 18px 0 0;padding:16px 15px 22px;border-left:0;border-right:0;border-bottom:0}
@@ -1393,10 +1402,29 @@ body.modal-open{overflow:hidden}
 .fi-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .fi-head .modal-title{padding-right:0}
 .fi-head .modal-sub{line-height:1.65;margin-top:3px}
-.fi-stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fi-stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fi-leader-box{margin:0 0 10px;padding:8px 10px 9px;border-radius:11px;border:1px solid rgba(201,164,93,.28);background:rgba(8,14,23,.42)}
+.fi-leader-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:12px;color:var(--gold2)}
+.fi-leader-head b{font-family:var(--serif);font-size:13px;letter-spacing:.04em;color:var(--gold2);font-weight:600}
+.fi-leader-head .xs{color:var(--muted);line-height:1.5}
+.fi-leader-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.fi-leader-pick{display:flex;align-items:center;gap:7px;padding:4px 8px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink);font-family:inherit;text-align:left;min-width:0;cursor:pointer;transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}
+.fi-leader-pick:hover{border-color:rgba(201,164,93,.55);background:rgba(201,164,93,.08)}
+.fi-leader-pick:focus-visible{outline:2px solid rgba(239,216,156,.65);outline-offset:2px}
+.fi-leader-pick:active{transform:translateY(1px)}
+.fi-leader-pick .grow{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.fi-leader-pick b{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-leader-pick small{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-leader-pick.selected{border-color:rgba(239,216,156,.8);background:linear-gradient(180deg,rgba(201,164,93,.24),rgba(201,164,93,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.fi-leader-pick.selected b{color:#ffe7ae}
+.fi-leader-pick .crown{color:var(--gold2);margin-left:auto;flex-shrink:0;display:inline-flex}
 .fi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.fi-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,43,64,.75),rgba(12,20,32,.86));min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.fi-card{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,43,64,.75),rgba(12,20,32,.86));min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);text-align:left;font-family:inherit;color:inherit;cursor:pointer;transition:transform .14s,border-color .16s,box-shadow .16s,background .16s}
 .fi-card.starter{border-color:rgba(201,164,93,.42);background:linear-gradient(180deg,rgba(34,50,72,.82),rgba(13,22,35,.9))}
+.fi-card:hover,.fi-card:focus-visible{border-color:rgba(239,216,156,.7);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+.fi-card:focus-visible{outline:2px solid rgba(239,216,156,.65);outline-offset:2px}
+.fi-card:active{transform:translateY(0)}
+.fi-more{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--gold2);line-height:1.4}
 .fi-top{display:flex;align-items:flex-start;gap:9px;min-width:0}
 .fi-name{font-family:var(--serif);font-size:13.5px;color:var(--ink);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fi-sub{font-size:10.5px;color:var(--muted);line-height:1.5}
@@ -1409,14 +1437,115 @@ body.modal-open{overflow:hidden}
 .founding-intro .modal-actions{margin-top:12px}
 @media (max-width:760px){
   .fi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fi-leader-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
   .fi-grid{grid-template-columns:1fr;gap:8px}
+  .fi-leader-pick{padding:5px 8px}
   .fi-name{white-space:normal}
   .founding-intro{padding-top:16px}
   .founding-intro .fi-card{padding:10px 11px}
   .founding-intro .fi-bg{font-size:10.5px}
   .founding-intro .modal-actions .btn{font-size:14px;padding:12px 16px}
+}
+
+/* ---------- League promotion / relegation ceremony ---------- */
+.lcp{position:fixed;inset:0;z-index:330;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;overflow-x:hidden;font-family:var(--sans);color:var(--ink);animation:lcpFade .28s ease both;user-select:none;-webkit-user-select:none}
+.lcp-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lcp.promotion{background:radial-gradient(760px 520px at 50% 30%,rgba(239,196,102,.3),rgba(58,38,10,.72) 46%,rgba(7,8,12,.965) 80%);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lcp.demotion{background:radial-gradient(760px 520px at 50% 28%,rgba(78,108,150,.3),rgba(12,22,38,.92) 48%,rgba(4,7,12,.975) 82%);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.lcp-rays{position:absolute;inset:-25%;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 34%,rgba(255,222,140,.2) 0deg 5deg,transparent 5deg 18deg);-webkit-mask-image:radial-gradient(closest-side at 50% 34%,#000 0%,rgba(0,0,0,.55) 46%,transparent 80%);mask-image:radial-gradient(closest-side at 50% 34%,#000 0%,rgba(0,0,0,.55) 46%,transparent 80%);animation:lcpSpin 36s linear infinite}
+.lcp-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lcp-confetti span{position:absolute;top:-10vh;width:7px;height:11px;border-radius:2px;opacity:0;animation:lcpFall var(--dur,3s) linear var(--delay,0s) infinite}
+.lcp-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lcp-rain i{position:absolute;top:-20vh;width:1.5px;border-radius:99px;background:linear-gradient(180deg,rgba(180,205,235,0),rgba(180,205,235,.75));animation:lcpRain var(--dur,2.6s) linear var(--delay,0s) infinite}
+.lcp-stage{position:relative;z-index:1;width:min(960px,100%);margin:auto;padding:24px 26px 22px;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(26,39,58,.9),rgba(10,17,28,.95));box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);animation:lcpStage .55s cubic-bezier(.2,.8,.25,1) both}
+.lcp.promotion .lcp-stage{border:1px solid rgba(239,216,156,.58);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(239,196,102,.16),inset 0 1px 0 rgba(255,255,255,.1)}
+.lcp.demotion .lcp-stage{border:1px solid rgba(140,168,204,.42);background:linear-gradient(180deg,rgba(22,34,52,.93),rgba(9,15,25,.96));box-shadow:0 30px 90px rgba(0,0,0,.7),inset 0 1px 0 rgba(200,220,245,.08)}
+.lcp-head{display:flex;flex-direction:column;align-items:center;gap:3px}
+.lcp-crest{width:62px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:50%;margin-bottom:2px}
+.lcp.promotion .lcp-crest{background:radial-gradient(circle,rgba(239,196,102,.28),rgba(239,196,102,0) 70%);filter:drop-shadow(0 0 14px rgba(239,196,102,.5))}
+.lcp.demotion .lcp-crest{filter:grayscale(.35) brightness(.85);opacity:.9}
+.lcp-guild{font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:var(--gold2)}
+.lcp.demotion .lcp-guild{color:#a9bfd9}
+.lcp-eyebrow{font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.lcp-kicker{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 13px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.12em}
+.lcp.promotion .lcp-kicker{color:#2a1c06;background:linear-gradient(180deg,#f6d991,#c99a48);box-shadow:0 6px 18px rgba(190,146,70,.35)}
+.lcp.demotion .lcp-kicker{color:#c6d6ea;background:rgba(120,150,190,.16);border:1px solid rgba(150,180,215,.35)}
+.lcp-title{margin:8px auto 0;max-width:860px;font-family:var(--serif);font-weight:600;line-height:1.28;letter-spacing:.04em}
+.lcp.promotion .lcp-title{color:#f8e7bd;font-size:clamp(17px,2.6vw,26px);text-shadow:0 2px 18px rgba(239,196,102,.25)}
+.lcp.promotion .lcp-big{display:block;font-size:clamp(40px,7vw,72px);line-height:1.12;letter-spacing:.08em;margin-top:2px;background:linear-gradient(180deg,#fff7dc 0%,#ffe19a 38%,#e8b552 68%,#b37f30 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 5px 16px rgba(190,140,50,.4))}
+.lcp.demotion .lcp-title{color:#b6c8de;font-size:clamp(16px,2.4vw,24px)}
+.lcp.demotion .lcp-big{display:block;font-size:clamp(36px,6vw,60px);line-height:1.15;letter-spacing:.1em;margin-top:2px;color:#8ea7c4;text-shadow:0 2px 18px rgba(50,80,120,.45)}
+.lcp-rankline{margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.lcp-rankline b{color:var(--gold2);font-family:var(--serif);font-size:13.5px}
+.lcp.demotion .lcp-rankline b{color:#c6d6ea}
+.lcp-dot{margin:0 7px;opacity:.5}
+.lcp-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px 8px;align-items:end;margin:16px auto 0;max-width:880px}
+.lcp-member{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.lcp-bubble{position:relative;max-width:124px;padding:5px 9px;border-radius:12px 12px 12px 4px;font-size:11px;font-weight:700;line-height:1.4;text-align:center;letter-spacing:.02em}
+.lcp.promotion .lcp-bubble{background:linear-gradient(180deg,#fff6df,#ffe9b9);color:#3a2708;box-shadow:0 5px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+.lcp.promotion .lcp-bubble:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#ffe9b9;border-bottom:0}
+.lcp.demotion .lcp-bubble{background:linear-gradient(180deg,#22344d,#182739);color:#b9cbe2;border:1px solid rgba(140,168,204,.35);border-radius:12px 12px 4px 12px;box-shadow:0 5px 14px rgba(0,0,0,.3)}
+.lcp.demotion .lcp-bubble:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#182739;border-bottom:0}
+.lcp-pt{position:relative;width:78px;height:78px;flex-shrink:0}
+.lcp-pt > svg{display:block;width:78px;height:78px;border-radius:17px;background:#0c1626}
+.lcp.promotion .lcp-pt > svg{border:2px solid rgba(239,216,156,.8);box-shadow:0 8px 20px rgba(0,0,0,.38),0 0 0 4px rgba(239,196,102,.13)}
+.lcp.demotion .lcp-pt > svg{border:2px solid rgba(140,168,204,.5);box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 0 4px rgba(90,120,160,.1);filter:saturate(.55) brightness(.82)}
+.lcp-mood{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.lcp.promotion .lcp-mood{background:linear-gradient(180deg,#f6d991,#c79845);color:#2a1b06}
+.lcp.demotion .lcp-mood{background:linear-gradient(180deg,#7f9bbd,#4c6584);color:#e8f0fb;border-color:rgba(200,220,245,.4)}
+.lcp-name{font-family:var(--serif);font-size:12.5px;color:#f4ead6;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcp.demotion .lcp-name{color:#c7d4e4}
+.lcp-role{font-size:10px;color:var(--muted);line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcp-foot{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lcp-quote{font-size:12px;color:var(--ink2);line-height:1.6}
+.lcp.demotion .lcp-quote{color:#9fb2c8}
+.lcp .lcp-foot .btn{min-width:220px}
+.lcp.demotion .lcp-foot .btn-primary{border-color:rgba(200,220,245,.5);background:linear-gradient(180deg,#b7cbe3,#7c94b2);color:#0d1724;text-shadow:none;box-shadow:0 8px 22px rgba(60,90,130,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.lcp.demotion .lcp-foot .btn-primary:hover{border-color:#e1edfb;background:linear-gradient(180deg,#c7d8ec,#8aa2bf)}
+.lcp.promotion .lcp-member{animation:lcpPop .55s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(.28s + var(--i)*.085s)}
+.lcp.promotion .lcp-pt{animation:lcpJoy 1.15s ease-in-out infinite;animation-delay:calc(.9s + var(--i)*.11s)}
+.lcp.promotion .lcp-bubble{animation:lcpCheer .5s cubic-bezier(.2,.9,.3,1.35) both;animation-delay:calc(.34s + var(--i)*.085s)}
+.lcp.demotion .lcp-member{animation:lcpDroop .7s ease both;animation-delay:calc(.2s + var(--i)*.09s)}
+.lcp.demotion .lcp-pt{transform:rotate(var(--tilt,-2deg)) translateY(3px);animation:lcpSlump 3.4s ease-in-out infinite alternate;animation-delay:calc(1s + var(--i)*.25s)}
+.lcp.demotion .lcp-bubble{animation:lcpBubbleIn .5s ease both calc(.26s + var(--i)*.09s),lcpSigh 2.9s ease-in-out infinite alternate calc(1s + var(--i)*.22s)}
+@keyframes lcpFade{from{opacity:0}to{opacity:1}}
+@keyframes lcpStage{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes lcpSpin{to{transform:rotate(360deg)}}
+@keyframes lcpFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:0}8%{opacity:1}88%{opacity:.95}100%{transform:translate3d(var(--drift,0px),124vh,0) rotate(var(--rot,540deg));opacity:0}}
+@keyframes lcpRain{0%{transform:translateY(-22vh);opacity:0}12%{opacity:.8}100%{transform:translateY(132vh);opacity:.15}}
+@keyframes lcpPop{from{opacity:0;transform:translateY(22px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes lcpJoy{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-9px) rotate(-2.5deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(-5px) rotate(2.5deg)}}
+@keyframes lcpCheer{0%{opacity:0;transform:translateY(10px) scale(.8)}60%{opacity:1;transform:translateY(-3px) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes lcpDroop{from{opacity:0;transform:translateY(-14px) scale(1.04)}to{opacity:1;transform:none}}
+@keyframes lcpBubbleIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes lcpSigh{from{transform:translateY(0)}to{transform:translateY(3px)}}
+@keyframes lcpSlump{from{transform:rotate(var(--tilt,-2deg)) translateY(3px)}to{transform:rotate(var(--tilt,-2deg)) translateY(7px) scale(.985)}}
+@media (max-width:760px){
+  .lcp{padding:10px}
+  .lcp-stage{padding:18px 14px 16px;border-radius:18px}
+  .lcp-members{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px;margin-top:12px;max-width:none}
+  .lcp-pt,.lcp-pt > svg{width:62px;height:62px}
+  .lcp-name{font-size:11.5px}
+  .lcp-bubble{font-size:10px;padding:4px 6px;max-width:100%}
+  .lcp-title{font-size:14px}
+  .lcp.promotion .lcp-big{font-size:clamp(30px,9vw,44px)}
+  .lcp.demotion .lcp-big{font-size:clamp(28px,8vw,40px)}
+  .lcp-rankline{font-size:11px}
+  .lcp-foot{margin-top:12px;gap:8px}
+  .lcp .lcp-foot .btn{width:100%;min-width:0}
+  .lcp-quote{font-size:11px}
+}
+@media (max-width:360px){
+  .lcp-members{gap:8px 2px}
+  .lcp-pt,.lcp-pt > svg{width:54px;height:54px}
+  .lcp-role{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .lcp,.lcp *{animation:none !important;transition:none !important}
+  .lcp-confetti,.lcp-rain{display:none}
+  .lcp-rays{opacity:.2}
 }
 
 </style>
@@ -1712,13 +1841,14 @@ const CITY_PROJECTS = [
 const PATRON_TEMPLATES = [
   { id: "silver_merchant", name: "白銀商会", title: "交易の後援者", weekly: 48, reqRep: 10, reqTier: 6, desc: "大陸中に店を持つ商会。冒険者たちの武勇を商品の宣伝に使いたい。" },
   { id: "dawn_order", name: "暁の修道会", title: "信仰の後援者", weekly: 76, reqRep: 18, reqTier: 5, desc: "迷宮の闇を払う者たちを支援する。名声あるギルドとだけ手を組む。" },
+  { id: "herald_office", name: "王立伝令院", title: "名声の後援者", weekly: 30, reqRep: 20, reqTier: 5, repShield: true, desc: "王国の公示を担う伝令院。ギルドの名声が傷つくのを公式の後ろ盾でやわらげてくれる。契約中は敗北や降格による評判の低下を防ぐ。" },
   { id: "royal_cartographers", name: "王立地理院", title: "王国の後援者", weekly: 110, reqRep: 28, reqTier: 4, desc: "未知の迷宮の地図を求める学者たち。実績あるギルドに惜しみなく払う。" },
   { id: "lion_ironworks", name: "獅子鉄工組合", title: "工匠の後援者", weekly: 150, reqRep: 38, reqTier: 3, desc: "最高の武具を造るために、強い冒険者の戦いぶりを記録したい。" },
   { id: "crown_coffers", name: "王冠金庫", title: "王家の後援者", weekly: 210, reqRep: 50, reqTier: 2, desc: "王国再建を担う大ギルドに投資する。王国に名を知られることが条件だ。" },
   { id: "dragon_archive", name: "竜文書院", title: "伝説の後援者", weekly: 300, reqRep: 65, reqTier: 1, desc: "竜の夢に挑む英雄たちへ、惜しみない支援を約束する。" }
 ];
-/* 財務画面に並べる後援者オファーの数（3件から倍の6件へ） */
-const PATRON_OFFER_COUNT = 6;
+/* 財務画面に並べる後援者オファーの数（3件→6件→全7件へ） */
+const PATRON_OFFER_COUNT = 7;
 
 const POLICIES = {
   steady: { name: "堅実", desc: "防御を重んじ、無理をしない。攻撃-5%、防御+8%、撤退基準+5%。", atk: 0.95, def: 1.08, retreat: 5, score: 0.97 },
@@ -2142,6 +2272,12 @@ function normalizeState(s) {
   }
   s.ddTrophies = Math.max(0, s.ddTrophies || 0);
   s.tournament = (s.tournament && typeof s.tournament === "object" && Array.isArray(s.tournament.teams) && Array.isArray(s.tournament.rounds)) ? s.tournament : null;
+  // 旧セーブの既存リーグ結果には、あとから昇降格の演出をさかのぼって出さない。
+  if (!s.leagueCeremonyV1) {
+    s.leagueCeremonyV1 = true;
+    const prevSe = s.lastReport && s.lastReport.seasonEnd;
+    if (prevSe && (prevSe.promoted || prevSe.demoted)) prevSe.leagueCeremonySeen = true;
+  }
   // 所属リーグのPT人数（1部・2部=6人、3部・4部=5人、5部・6部=4人）を超えていたら切り詰める
   if (Array.isArray(s.divisions)) {
     let pdi = s.divisions.findIndex(arr => arr && arr.some(t => t && t.isPlayer));
@@ -2194,6 +2330,13 @@ function normalizeState(s) {
     state = s;
     try { refreshPatronOffers(); } finally { state = prevPatronState; }
     s.patronOffers6 = true;
+  }
+  // 評判ダウンを防ぐ後援者「王立伝令院」をオファーに加える（旧セーブも一度だけ並べ直す）
+  if (!s.patronOffers7 && Array.isArray(s.divisions)) {
+    const prevPatronState = state;
+    state = s;
+    try { refreshPatronOffers(); } finally { state = prevPatronState; }
+    s.patronOffers7 = true;
   }
   s.prep = Object.assign({ policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, s.prep || {});
   s.nextId = s.nextId || 100000;
@@ -2324,6 +2467,19 @@ function leaguePartySize(div) { return PARTY_SIZES[clamp(div == null ? playerDiv
 function partyCap() { return leaguePartySize(playerDivisionIndex()); }
 function unlockedTier() { return 6 - playerDivisionIndex(); }
 function patronLeagueMet(p) { const req = Number(p && p.reqTier) || 6; return playerDivisionIndex() + 1 <= req; }
+/* 評判の低下を防ぐ後援者（王立伝令院）と契約中か */
+function reputationShieldPatron() {
+  return (state && Array.isArray(state.activePatrons)) ? (state.activePatrons.find(p => p && p.repShield) || null) : null;
+}
+function hasReputationShield() { return !!reputationShieldPatron(); }
+/* 評判を amount だけ下げる。後援者の後ろ盾があれば下げず、実際に下がった量を返す。 */
+function loseReputation(amount) {
+  const n = Math.max(0, Math.round(Number(amount) || 0));
+  if (n <= 0 || hasReputationShield()) return 0;
+  const before = state.reputation;
+  state.reputation = clamp(before - n, 0, 100);
+  return before - state.reputation;
+}
 function facilityMaxLevel(id) { const f = FACILITIES.find(x => x.id === id); return f ? f.levels.length : 1; }
 function facilityLevel(id) { return clamp((state.facilities && state.facilities[id]) || 1, 1, facilityMaxLevel(id)); }
 function facilityDef(id, level) { const f = FACILITIES.find(x => x.id === id); return f.levels[clamp((level || 1) - 1, 0, f.levels.length - 1)]; }
@@ -4475,10 +4631,10 @@ function createNewGame(seedInput, guildInput) {
   const seedText = (seedInput || "").trim() || ("DD-" + Date.now().toString(36).toUpperCase());
   const h = hashSeed(seedText);
   state = {
-    version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, gold: START_GOLD, reputation: 12,
+    version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, leagueCeremonyV1: true, gold: START_GOLD, reputation: 12,
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
     instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
-    cityProjects: [], patronOffers6: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
+    cityProjects: [], patronOffers6: true, patronOffers7: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
     cityQuests: [], lastQuestReport: null, contractQueue: [], trainingRecruits: { year: 0, list: [] },
     chronicle: [], worldNews: [], guildLevelHistory: [], ledger: [], financeHistory: [], activity: [], lastReport: null, gameOver: null, potions: 4, selectedDungeon: "d1",
     prep: { policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, stats: { expeditions: 0, clears: 0, deaths: 0, hires: 0, bestRank: 6, seasons: 1 }, savedAt: 0
@@ -5557,13 +5713,21 @@ function runDungeon(dungeon, prep) {
   report.rewards.potionsUsed = run.potionsUsed;
   state.potions = Math.max(0, (state.potions || 0) - run.potionsUsed);
   const oldRep = state.reputation;
-  let repDelta = report.cleared ? CHAPEL_REP[facilityIdx("chapel")] + (dungeon.tier >= 4 ? 1 : 0) : ((defeated || report.leagueDefeat) ? -2 : 0);
+  let repDelta = report.cleared ? CHAPEL_REP[facilityIdx("chapel")] + (dungeon.tier >= 4 ? 1 : 0) : ((defeated || report.leagueDefeat) ? -1 : 0);
   if (report.cleared) {
     if (!state.clearedDungeons) state.clearedDungeons = {};
     if (!state.clearedDungeons[dungeon.id]) { state.clearedDungeons[dungeon.id] = true; repDelta += 2; report.firstClear = true; }
   }
-  state.reputation = clamp(state.reputation + repDelta, 0, 100);
-  report.rewards.rep = state.reputation - oldRep;
+  if (repDelta < 0) {
+    const lost = loseReputation(-repDelta);
+    report.rewards.rep = -lost;
+    report.repLossApplied = true;
+    report.repShielded = lost === 0 && oldRep > 0 && hasReputationShield();
+  } else {
+    state.reputation = clamp(state.reputation + repDelta, 0, 100);
+    report.rewards.rep = state.reputation - oldRep;
+    report.repLossApplied = false;
+  }
   state.stats.clears += report.cleared ? 1 : 0;
   report.outcome = report.cleared ? "clear" : ((defeated || report.leagueDefeat || standing === 0) ? "defeat" : "retreat");
   report.outcomeLabel = report.cleared ? "完全踏破" : report.leagueDefeat ? "攻略失敗" : report.outcome === "defeat" ? "全滅" : "撤退";
@@ -5733,6 +5897,14 @@ function applyLeagueWeek(report) {
       if (outcome === "win") { recordWin(me); recordLoss(opp); }
       else if (outcome === "loss") { recordLoss(me); recordWin(opp); }
       else { recordDraw(me); recordDraw(opp); }
+      // リーグ戦で敗れた週は評判が1下がる（全滅・リーグ決戦敗北で既に処理した週は二重に引かない）。
+      if (outcome === "loss" && !report.repLossApplied) {
+        const repBeforeLoss = state.reputation;
+        const lost = loseReputation(1);
+        report.repLossApplied = true;
+        report.repShielded = lost === 0 && repBeforeLoss > 0 && hasReputationShield();
+        if (report.rewards) report.rewards.rep = (report.rewards.rep || 0) - lost;
+      }
       const d = outcome === "win" ? 3 : outcome === "draw" ? 1 : -1;
       match = { kind: "league", week: state.week, label: `第${state.week}節`, divisionName: DIVISION_NAMES[di], opp: { id: opp.id, name: opp.name, colors: opp.colors, power: opp.power, region: opp.region }, playerScore: myScore, oppScore, outcome, pointsDelta: d, rankBefore: beforeRank };
     } else {
@@ -5849,13 +6021,19 @@ function finishSeason(report) {
   const promoted = rank <= 2 && diOld > 0;
   const demoted = rank >= 7 && diOld < 5;
   const diNew = diOld - (promoted ? 1 : 0) + (demoted ? 1 : 0);
+  let demotionRepLoss = 0, demotionRepShielded = false;
+  if (demoted) {
+    const repBeforeDemotion = state.reputation;
+    demotionRepLoss = loseReputation(10);
+    demotionRepShielded = demotionRepLoss === 0 && repBeforeDemotion > 0 && hasReputationShield();
+  }
   if (rank === 1) {
     addChronicle("champion", "リーグ優勝", `${dateStr({ year: oldYear, season: oldSeason, week: SEASON_WEEKS })}、${state.guild.name}は${DIVISION_NAMES[diOld]}を${player.points}点で制し、初めての栄冠に輝いた。リーグ成績賞与${fmt(prize)}G。`);
   } else {
     addChronicle("season", "リーグ戦終了", `${dateStr({ year: oldYear, season: oldSeason, week: SEASON_WEEKS })}、第${oldSeason}季のリーグ戦が終わった。${state.guild.name}は${DIVISION_NAMES[diOld]}で${rank}位（勝点${player.points}）。成績賞与は${fmt(prize)}Gだった。`);
   }
   if (promoted) addChronicle("promotion", "リーグ昇格", `${state.guild.name}は${DIVISION_NAMES[diOld]}で${rank}位に入り、来季から${DIVISION_NAMES[diNew]}への昇格を果たした。`);
-  if (demoted) addChronicle("demotion", "リーグ降格", `${state.guild.name}は${DIVISION_NAMES[diOld]}で${rank}位に沈み、来季は${DIVISION_NAMES[diNew]}での再起を期すことになった。`);
+  if (demoted) addChronicle("demotion", "リーグ降格", `${state.guild.name}は${DIVISION_NAMES[diOld]}で${rank}位に沈み、来季は${DIVISION_NAMES[diNew]}での再起を期すことになった。${demotionRepLoss > 0 ? `評判は${demotionRepLoss}下がった。` : (demotionRepShielded ? "後援者の後ろ盾により、評判は下がらなかった。" : "")}`);
 
   // promotion / relegation swaps
   const movers = new Set();
@@ -6082,7 +6260,7 @@ function finishSeason(report) {
 
   report.seasonEnd = {
     oldYear, oldSeason, oldDiv: diOld, divName: DIVISION_NAMES[diOld], rank, championName: standings[diOld][0].name, playerChampion: rank === 1,
-    promoted, demoted, newDiv: diNew, newDivName: DIVISION_NAMES[diNew], prize, retirees, departures, renewals, newDeclines, dismissals, senseiOffers: senseiOffersMade, partyTrim, partyCap: capAfter, partyCapBefore: capBefore,
+    promoted, demoted, demotionRepLoss, repLoss: demotionRepLoss, repShielded: demotionRepShielded, newDiv: diNew, newDivName: DIVISION_NAMES[diNew], prize, retirees, departures, renewals, newDeclines, dismissals, senseiOffers: senseiOffersMade, partyTrim, partyCap: capAfter, partyCapBefore: capBefore,
     contractPending: pendingContractIds().map(id => { const a = getAdv(id); return a ? { id: a.id, name: a.name, salary: a.salary } : null; }).filter(Boolean),
     yearRolled: winterEnd, newYear: state.year, trainingRecruits: trainingRecruitsInfo,
     ddTournament: winterEnd && state.tournament ? { year: oldYear, hasPlayer: state.tournament.teams.some(t => t.isPlayer) } : null,
@@ -6157,6 +6335,10 @@ function restWeek() {
     if (pair) {
       const me = pair.find(t => t.isPlayer), opp = pair.find(t => !t.isPlayer);
       recordLoss(me); recordWin(opp);
+      const repBeforeRestLoss = state.reputation;
+      const lost = loseReputation(1);
+      dummy.repLoss = lost;
+      dummy.repShielded = lost === 0 && repBeforeRestLoss > 0 && hasReputationShield();
       dummy.match = { kind: "league", week: playedWeek, label: `第${playedWeek}節（不戦敗）`, divisionName: DIVISION_NAMES[di], opp: { id: opp.id, name: opp.name, colors: opp.colors, power: opp.power }, playerScore: 0, oppScore: null, outcome: "loss", pointsDelta: -1, rest: true, rankBefore: beforeRank, rankAfter: playerRankInfo().rank };
       trackGuildLeagueResult("loss");
     }
@@ -7118,6 +7300,9 @@ function pagePrep() {
   const oppAvgLevel = brief.opp ? guildRosterAvgLevel(brief.opp) : 0;
   const rankInfo = playerRankInfo();
   const leagueName = DIVISION_NAMES[playerDivisionIndex()];
+  const roundSquare = brief.kind === "cup"
+    ? `<span class="ml-round is-cup" aria-label="王国杯"><span class="mlr-cup">王国杯</span></span>`
+    : `<span class="ml-round" aria-label="第${state.week}節"><span class="mlr-k">第</span><b class="mlr-n">${state.week}</b><span class="mlr-k">節</span></span>`;
   return `<div class="page">
     <div class="page-head"><div><h2>遠征準備</h2><p>方針・危険度・撤退条件を決めて出撃します。探索と戦闘は自動で進み、結果は「遠征レポート」にまとめられます。</p></div>
       <div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="nav" data-tab="dungeons">${icon("map", 15)}迷宮を変更</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}編成</button></div></div>
@@ -7127,7 +7312,7 @@ function pagePrep() {
       <span class="vs-big">VS</span>
       <div class="m-team">${brief.opp ? crestSVG(brief.opp.colors, 38) : ""}<div><div class="m-name">${esc(brief.opp ? brief.opp.name : "未定")}</div><div class="m-sub">相手戦力 ${brief.opp ? brief.opp.power : "-"}・相手の平均Lv.<b>${brief.opp ? oppAvgLevel.toFixed(1) : "-"}</b>・目標スコア <b class="gold">約 ${brief.target}</b></div></div></div>
       <div class="match-league" aria-label="現在のリーグと順位">
-        <div class="ml-item"><span class="ml-k">現在のリーグ</span><b class="ml-v">${leagueName}</b></div>
+        <div class="ml-item"><span class="ml-k">現在のリーグ</span><div class="ml-league-row"><b class="ml-v">${leagueName}</b>${roundSquare}</div></div>
         <div class="ml-sep" aria-hidden="true"></div>
         <div class="ml-item"><span class="ml-k">現在順位</span><b class="ml-v gold">${rankInfo.rank}位<span class="ml-of"> / ${rankInfo.teams.length}ギルド</span></b></div>
       </div>
@@ -7173,7 +7358,7 @@ function pagePrep() {
           <div class="kv"><span>報酬目安</span><b class="gold">約 ${fmt(estGold)}G</b></div>
           <div class="kv"><span>目標スコア</span><b class="gold">約 ${brief.target}（相手の平均戦果）</b></div>
         </section>
-        ${brief.kind === "cup" ? `<section class="card mt16"><div class="card-head"><h3>${icon("crown", 16)} 王国杯の道</h3><span class="more">3連勝で戴冠</span></div>${cupPath.rounds.map((r, i) => `<div class="row" style="padding:6px 0;gap:8px"><span class="badge badge-muted">${r.name}</span><span class="grow small">${esc(r.opp.name)}</span><span class="small gold">目標 約${r.target}</span></div>`).join("")}<div class="small muted mt8">優勝賞金は約 ${fmt(Math.round((70 + 150 + 300 + 650) * (1 + 0.2 * (5 - playerDivisionIndex()))))}G。リーグ戦の順位は変わりません。</div></section>` : `<section class="card mt16"><div class="card-head"><h3>${icon("trophy", 16)} 今節のリーグ戦</h3></div><div class="small muted">勝利で勝点+3、引き分け+1、敗北-1。相手の戦果は相手ギルドの戦力と乱数で決まります。上位2ギルドは昇格、下位2ギルドは降格（最上位・最下位リーグを除く）。</div><div class="reward-line"><span class="reward-pill">現在 <b>${playerRankInfo().rank}位</b></span><span class="reward-pill">勝点 <b>${playerTeam().points}</b></span><span class="reward-pill">残り <b>${Math.max(0, 6 - state.week)}週</b></span></div></section>`}
+        ${brief.kind === "cup" ? `<section class="card mt16"><div class="card-head"><h3>${icon("crown", 16)} 王国杯の道</h3><span class="more">3連勝で戴冠</span></div>${cupPath.rounds.map((r, i) => `<div class="row" style="padding:6px 0;gap:8px"><span class="badge badge-muted">${r.name}</span><span class="grow small">${esc(r.opp.name)}</span><span class="small gold">目標 約${r.target}</span></div>`).join("")}<div class="small muted mt8">優勝賞金は約 ${fmt(Math.round((70 + 150 + 300 + 650) * (1 + 0.2 * (5 - playerDivisionIndex()))))}G。リーグ戦の順位は変わりません。</div></section>` : `<section class="card mt16"><div class="card-head"><h3>${icon("trophy", 16)} 今節のリーグ戦</h3></div><div class="small muted">勝利で勝点+3、引き分け+1、敗北-1。敗北すると評判が1下がり、降格すると評判が10下がります（「王立伝令院」と契約中は下がりません）。相手の戦果は相手ギルドの戦力と乱数で決まります。上位2ギルドは昇格、下位2ギルドは降格（最上位・最下位リーグを除く）。</div><div class="reward-line"><span class="reward-pill">現在 <b>${playerRankInfo().rank}位</b></span><span class="reward-pill">勝点 <b>${playerTeam().points}</b></span><span class="reward-pill">残り <b>${Math.max(0, 6 - state.week)}週</b></span></div></section>`}
         <div class="mt16">
           <button class="btn btn-primary start-cta" data-action="start_expedition" ${shortages.length ? "disabled" : ""}>${icon("swords", 20)}${brief.kind === "cup" ? "王国杯に挑む" : "探索を開始する"}</button>
           <div class="small muted center mt8">${shortages.length ? "準備を整えると出撃できます" : "出撃すると自動で探索・戦闘が行われ、1週間が経過します"}</div>
@@ -7229,7 +7414,7 @@ function pageLeague() {
       <section class="card" style="padding:14px">
         <div class="card-head"><h3>${icon("trophy", 16)} ${DIVISION_NAMES[di]} 星取表</h3><span class="more">${di === 0 ? "最上位リーグ（降格なし）" : di === 5 ? "最下位リーグ（降格なし）" : "上位2昇格／下位2降格"}</span></div>
         <div class="table-wrap"><table class="tbl"><thead><tr><th class="num">順位</th><th>ギルド</th><th class="num hide-m">戦力</th><th class="num">試</th><th class="num">勝</th><th class="num hide-m">分</th><th class="num">敗</th><th class="num">勝点</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <div class="row small muted mt12" style="gap:12px;flex-wrap:wrap"><span><span class="zone-up">▲</span> 昇格圏（上位2）</span><span><span class="zone-down">▼</span> 降格圏（下位2）</span><span>勝利 +3／引き分け +1／敗北 -1（0未満にはならない）</span></div>
+        <div class="row small muted mt12" style="gap:12px;flex-wrap:wrap"><span><span class="zone-up">▲</span> 昇格圏（上位2）</span><span><span class="zone-down">▼</span> 降格圏（下位2）</span><span>勝利 +3／引き分け +1／敗北 -1（0未満にはならない）</span><span>敗北で評判 -1／降格で評判 -10（後援者「王立伝令院」が防止）</span></div>
       </section>
       <div>
         <section class="card">
@@ -7640,7 +7825,7 @@ function pageFinance() {
   const offersHTML = offers.map(p => {
     const okRep = state.reputation >= p.reqRep, okTier = patronLeagueMet(p);
     const met = okRep && okTier;
-    return `<div class="patron-offer"><div class="facility-icon" style="width:36px;height:36px">${icon("scroll", 17)}</div><div class="grow"><div class="p-name">${esc(p.name)} <span class="badge badge-muted">${esc(p.title)}</span> <span class="badge badge-gold">週 ${p.weekly}G</span></div><div class="p-desc">${esc(p.desc)}</div><div class="xs muted mt4">条件：評判 ${p.reqRep}以上（${okRep ? "達成" : "未達"}）・第${p.reqTier}リーグ以上（${okTier ? "達成" : "未達"}）</div></div><button class="btn btn-sm ${met ? "btn-primary" : ""}" data-action="sign_patron" data-id="${p.id}" ${met ? "" : "disabled"}>${icon("link", 13)}契約する</button></div>`;
+    return `<div class="patron-offer"><div class="facility-icon" style="width:36px;height:36px">${icon(p.repShield ? "shield" : "scroll", 17)}</div><div class="grow"><div class="p-name">${esc(p.name)} <span class="badge badge-muted">${esc(p.title)}</span> <span class="badge badge-gold">週 ${p.weekly}G</span>${p.repShield ? ` <span class="badge badge-green">評判ダウン防止</span>` : ""}</div><div class="p-desc">${esc(p.desc)}</div><div class="xs muted mt4">条件：評判 ${p.reqRep}以上（${okRep ? "達成" : "未達"}）・第${p.reqTier}リーグ以上（${okTier ? "達成" : "未達"}）</div></div><button class="btn btn-sm ${met ? "btn-primary" : ""}" data-action="sign_patron" data-id="${p.id}" ${met ? "" : "disabled"}>${icon("link", 13)}契約する</button></div>`;
   }).join("");
   return `<div class="page">
     <div class="page-head"><div><h2>財務管理</h2><p>毎週の遠征・休養の終了時に、収入と支出が自動で精算されます。所持金が -500G を下回るとギルドは倒産します。</p></div><div class="head-actions"><button class="btn" data-action="save_game">${icon("save", 15)}手動セーブ</button><button class="btn" data-action="open_settings">${icon("settings", 15)}データ管理</button></div></div>
@@ -7672,14 +7857,14 @@ function pageFinance() {
       <div>
         <section class="card">
           <div class="card-head"><h3>${icon("link", 16)} 後援者</h3><span class="more">${activeP.length}件 契約中</span></div>
-          ${activeP.length ? activeP.map(p => `<div class="patron-offer" style="margin-bottom:8px"><div class="facility-icon" style="width:34px;height:34px">${icon("check", 16)}</div><div class="grow"><div class="p-name">${esc(p.name)}</div><div class="p-desc">${esc(p.title)}・毎週 ${p.weekly}G を永続支援</div></div><span class="badge badge-green">支援中</span></div>`).join("") : `<div class="small muted" style="margin-bottom:8px">契約中の後援者はまだいません。評判とリーグ層を満たすと、毎週の安定収入を得られます。</div>`}
+          ${activeP.length ? activeP.map(p => `<div class="patron-offer" style="margin-bottom:8px"><div class="facility-icon" style="width:34px;height:34px">${icon("check", 16)}</div><div class="grow"><div class="p-name">${esc(p.name)}${p.repShield ? ` <span class="badge badge-green">評判ダウン防止</span>` : ""}</div><div class="p-desc">${esc(p.title)}・毎週 ${p.weekly}G を永続支援${p.repShield ? "・敗北や降格による評判低下を防止" : ""}</div></div><span class="badge badge-green">支援中</span></div>`).join("") : `<div class="small muted" style="margin-bottom:8px">契約中の後援者はまだいません。評判とリーグ層を満たすと、毎週の安定収入を得られます。</div>`}
           <div class="divider"></div>
           <div class="row" style="margin-bottom:8px;gap:8px"><b class="serif" style="color:var(--gold2);font-size:14px">オファー</b><span class="badge badge-blue">評判 ${state.reputation}</span><span class="badge badge-gold">第${playerDivisionIndex() + 1}リーグ</span></div>
           <div class="grid" style="gap:8px">${offersHTML || '<div class="small muted">現在オファーはありません。</div>'}</div>
         </section>
         <section class="card mt16">
           <div class="card-head"><h3>${icon("info", 16)} 財務の使い方</h3></div>
-          <div class="small muted" style="line-height:1.9">・遠征でゴールドを稼ぎ、契約金・装備・施設拡張に投資します。<br>・週給は在籍する全冒険者に毎週発生します。使わない団員は解雇も検討しましょう。<br>・後援者のオファーは最大${PATRON_OFFER_COUNT}件並び、評判とリーグ層が上がるほど大物と契約できます。<br>・ギルド本館・交易路・後援者は毎週の安定収入になります。</div>
+          <div class="small muted" style="line-height:1.9">・遠征でゴールドを稼ぎ、契約金・装備・施設拡張に投資します。<br>・週給は在籍する全冒険者に毎週発生します。使わない団員は解雇も検討しましょう。<br>・後援者のオファーは最大${PATRON_OFFER_COUNT}件並び、評判とリーグ層が上がるほど大物と契約できます。<br>・ギルド本館・交易路・後援者は毎週の安定収入になります。<br>・後援者「王立伝令院」と契約すると、敗北や降格による評判の低下を防げます。</div>
         </section>
       </div>
     </div>
@@ -7828,7 +8013,7 @@ function modalHeader(title, sub) { return `<div class="modal-title">${title}</di
 function refreshModal() {
   const m = view.modal;
   if (!m) { closeModal(); return; }
-  if (m.type === "adv") showAdvModal(m.id);
+  if (m.type === "adv") showAdvModal(m.id, m.back);
   else if (m.type === "candidate") showCandidateModal(m.id);
   else if (m.type === "trainingRecruits") showTrainingRecruitsModal();
   else if (m.type === "questAssign") showQuestAssignModal(m.questId);
@@ -7851,10 +8036,10 @@ function renewNextSalary(adv) { return Math.max(10, round5(adv.salary * 1.05)); 
 function renewNextContract(adv) { return Math.max(4, Math.max(0, adv.contract || 0) + 2); }
 
 /* ---------- Adventurer detail ---------- */
-function showAdvModal(id) {
+function showAdvModal(id, back) {
   const a = getAdv(id);
   if (!a) { view.modal = null; closeModal(); return; }
-  view.modal = { type: "adv", id };
+  view.modal = back ? { type: "adv", id, back } : { type: "adv", id };
   openModal(advModalHTML(a), "wide");
 }
 function advModalHTML(a) {
@@ -7901,8 +8086,9 @@ function advModalHTML(a) {
   }).join("");
   const history = chronicleFor(a.id).slice(-4).reverse();
   const partyToggleBtn = (cls) => active ? `<button class="${cls} ${inParty ? "" : "btn-primary"}" data-action="adv_toggle_party" data-id="${a.id}">${icon("shield", 14)}${inParty ? "パーティーから外す" : "パーティーに入れる"}</button>` : "";
+  const closeLabel = view.modal && view.modal.back === "foundingIntro" ? "顔ぶれに戻る" : "閉じる";
   return `${modalHeader(`${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}`, `${RACES[a.race].name}・${CLASSES[a.cls].name}（${ROLES[a.role]}）／ ${a.age}歳・第${a.gen || 1}代`)}
-    <div class="adv-top-actions">${partyToggleBtn("btn btn-sm")}<button class="btn btn-sm btn-ghost" data-action="close_modal">${icon("x", 13)}閉じる</button></div>
+    <div class="adv-top-actions">${partyToggleBtn("btn btn-sm")}<button class="btn btn-sm btn-ghost" data-action="close_modal">${icon("x", 13)}${closeLabel}</button></div>
     <div class="adv-hero">
       ${portraitSVG(a, 92)}
       <div class="grow">
@@ -7924,7 +8110,7 @@ function advModalHTML(a) {
     ${history.length ? `<div class="report-section"><h4>${icon("book", 14)} この人物の記録</h4>${history.map(e => `<div class="small" style="padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.06)"><span class="gold">${e.year}年 第${e.season}季${e.week}週</span>　<b>${esc(e.title)}</b><div class="muted" style="line-height:1.65">${esc(e.text)}</div></div>`).join("")}</div>` : ""}
     <div class="modal-actions">
       ${partyToggleBtn("btn")}
-      <button class="btn btn-ghost" data-action="close_modal">閉じる</button>
+      <button class="btn btn-ghost" data-action="close_modal">${closeLabel}</button>
     </div>`;
 }
 
@@ -8172,7 +8358,7 @@ function reportModalHTML(rep) {
   const seHTML = se ? `<div class="report-section"><h4>${icon("flag", 14)} シーズン終了 ― ${seasonName(se.oldSeason)}シーズン ${esc(se.divName)}</h4>
       <div class="report-banner ${se.promoted || se.playerChampion ? "win" : se.demoted ? "lose" : ""}">
         <div class="eyebrow">最終成績</div><div class="score">${se.rank}<small>位</small> / 8</div>
-        <div class="desc">${se.playerChampion ? `${esc(se.divName)} 優勝！` : se.promoted ? `${esc(se.newDivName)}へ昇格！` : se.demoted ? `${esc(se.newDivName)}へ降格…` : `${esc(se.divName)}に残留`}　／　リーグ賞与 ${fmt(se.prize)}G${se.championName && !se.playerChampion ? `　／　優勝：${esc(se.championName)}` : ""}</div>
+        <div class="desc">${se.playerChampion ? `${esc(se.divName)} 優勝！` : se.promoted ? `${esc(se.newDivName)}へ昇格！` : se.demoted ? `${esc(se.newDivName)}へ降格…` : `${esc(se.divName)}に残留`}　／　リーグ賞与 ${fmt(se.prize)}G${se.repLoss > 0 ? `　／　評判 ${signed(-se.repLoss)}` : se.repShielded ? "　／　評判ダウンは後援者が防止" : ""}${se.championName && !se.playerChampion ? `　／　優勝：${esc(se.championName)}` : ""}</div>
       </div>
       <div class="table-wrap mt12"><table class="tbl"><thead><tr><th class="num">順位</th><th>ギルド</th><th class="num">勝</th><th class="num">分</th><th class="num">敗</th><th class="num">勝点</th></tr></thead><tbody>${se.standings.map((t, i) => `<tr class="${t.isPlayer ? "me" : ""}"><td class="num">${i + 1}</td><td><div class="teamcell"><b>${esc(t.name)}</b></div></td><td class="num">${t.w}</td><td class="num">${t.d}</td><td class="num">${t.l}</td><td class="num"><b class="gold">${t.points}</b></td></tr>`).join("")}</tbody></table></div>
       ${partyCapNoteHTML(se)}
@@ -8205,6 +8391,7 @@ function reportModalHTML(rep) {
       <div class="stat-tile"><div class="label">${icon("spark", 12)} 評判</div><div class="value ${rep.rewards.rep >= 0 ? "green" : "red"}">${signed(rep.rewards.rep)}</div></div>
       <div class="stat-tile"><div class="label">${icon("potion", 12)} 回復薬使用</div><div class="value">${rep.rewards.potionsUsed}<small>個</small></div></div>
     </div>
+    ${rep.repShielded ? `<div class="alert-strip info mt12">${icon("shield", 15)}<div><b>後援者の後ろ盾：</b>評判の低下は防がれました。</div></div>` : ""}
     ${rep.rewards.levels.length ? `<div class="alert-strip info mt12">${icon("arrowUp", 15)}<div><b>レベルアップ！</b> ${rep.rewards.levels.map(esc).join("　／　")}</div></div>` : ""}
     ${(rep.rewards.limitBreaks || []).length ? `<div class="alert-strip info mt12">${icon("spark", 15)}<div><b>限界突破！</b> ${rep.rewards.limitBreaks.map(esc).join("　／　")}</div></div>` : ""}
     ${rep.rewards.items.length ? `<div class="alert-strip info mt12">${icon("gem", 15)}<div><b>入手した装備：</b>${rep.rewards.items.map((n, i) => { const d = Array.isArray(rep.rewards.drops) ? rep.rewards.drops[i] : null; return d && d.rare ? `${esc(n)} ${itemRankBadgeHTML(d)}` : esc(n); }).join("、")}　<span class="muted">（装備庫へ）</span></div></div>` : ""}
@@ -8220,7 +8407,7 @@ function reportCanReplay(rep) { return !!(rep && Array.isArray(rep.rooms) && rep
 function restReportHTML(rep) {
   const m = rep.match;
   return `${modalHeader("休養週", `${rep.year}年 ${seasonName(rep.season)} 第${rep.week}週 ／ 遠征を行わず、団員を休ませた`)}
-    <div class="report-banner"><div class="eyebrow">休養</div><div class="desc" style="font-size:13px;margin-top:8px">${m ? `${esc(m.label)}：${esc(m.opp.name)}に不戦敗（勝点-1）。` : "王国杯は欠場となり、賞金はありません。"}療養中の怪我は1週分回復し、週次収支が精算されました。</div></div>
+    <div class="report-banner"><div class="eyebrow">休養</div><div class="desc" style="font-size:13px;margin-top:8px">${m ? `${esc(m.label)}：${esc(m.opp.name)}に不戦敗（勝点-1${rep.repLoss > 0 ? `・評判-${rep.repLoss}` : rep.repShielded ? "・評判ダウンは後援者が防止" : ""}）。` : "王国杯は欠場となり、賞金はありません。"}療養中の怪我は1週分回復し、週次収支が精算されました。</div></div>
     ${rep.finance ? `<div class="stat-grid mt12" style="grid-template-columns:repeat(3,1fr)"><div class="stat-tile"><div class="label">週次収入</div><div class="value green">${signed(rep.finance.income)}<small>G</small></div></div><div class="stat-tile"><div class="label">週次支出</div><div class="value red">${signed(-rep.finance.expense)}<small>G</small></div></div><div class="stat-tile"><div class="label">所持金</div><div class="value ${state.gold < 0 ? "red" : ""}">${fmt(state.gold)}<small>G</small></div></div></div>` : ""}
     ${rep.finance ? specialOfferingHTML(rep.finance) : ""}
     ${rep.finance ? tavernEventHTML(rep.finance) : ""}
@@ -8239,7 +8426,7 @@ function partyCapNoteHTML(se) {
   return `<div class="alert-strip info mt8">${icon("users", 15)}<div>${head}。${body}</div></div>`;
 }
 function reportSeasonOnly(se) {
-  return `<div class="report-section"><h4>${icon("flag", 14)} シーズン終了</h4><div class="report-banner ${se.promoted || se.playerChampion ? "win" : se.demoted ? "lose" : ""}"><div class="score">${se.rank}<small>位</small> / 8</div><div class="desc">${se.playerChampion ? "リーグ優勝！" : se.promoted ? `${esc(se.newDivName)}へ昇格！` : se.demoted ? `${esc(se.newDivName)}へ降格…` : "残留"}　賞与 ${fmt(se.prize)}G</div></div>${partyCapNoteHTML(se)}${trainingRecruitsReportHTML(se)}${se.retirees.length ? `<div class="small mt8"><b class="gold">引退：</b>${se.retirees.map(r => esc(r.name)).join("、")}</div>` : ""}${contractPendingNoteHTML(se)}${se.newDeclines && se.newDeclines.length ? `<div class="alert-strip info mt8">${icon("alert", 15)}<div><b>衰えの訪れ：</b>${se.newDeclines.map(d => esc(d.text)).join("　")}</div></div>` : ""}${dismissalReportHTML(se)}${senseiOffersReportHTML(se)}${ddReportBannerHTML(se.ddTournament)}${leaderYearEndHTML(se)}</div>`;
+  return `<div class="report-section"><h4>${icon("flag", 14)} シーズン終了</h4><div class="report-banner ${se.promoted || se.playerChampion ? "win" : se.demoted ? "lose" : ""}"><div class="score">${se.rank}<small>位</small> / 8</div><div class="desc">${se.playerChampion ? "リーグ優勝！" : se.promoted ? `${esc(se.newDivName)}へ昇格！` : se.demoted ? `${esc(se.newDivName)}へ降格…` : "残留"}　賞与 ${fmt(se.prize)}G${se.repLoss > 0 ? `　／　評判 ${signed(-se.repLoss)}` : se.repShielded ? "　／　評判ダウンは後援者が防止" : ""}</div></div>${partyCapNoteHTML(se)}${trainingRecruitsReportHTML(se)}${se.retirees.length ? `<div class="small mt8"><b class="gold">引退：</b>${se.retirees.map(r => esc(r.name)).join("、")}</div>` : ""}${contractPendingNoteHTML(se)}${se.newDeclines && se.newDeclines.length ? `<div class="alert-strip info mt8">${icon("alert", 15)}<div><b>衰えの訪れ：</b>${se.newDeclines.map(d => esc(d.text)).join("　")}</div></div>` : ""}${dismissalReportHTML(se)}${senseiOffersReportHTML(se)}${ddReportBannerHTML(se.ddTournament)}${leaderYearEndHTML(se)}</div>`;
 }
 /* シーズン終了レポート内の「他ギルドの解雇・異動」欄 */
 function dismissalReportHTML(se) {
@@ -8259,19 +8446,31 @@ function foundingIntroHTML() {
   const list = (state.adventurers || []).filter(a => a && a.status === "active");
   const avgLv = list.length ? (list.reduce((n, a) => n + (a.level || 1), 0) / list.length).toFixed(1) : "-";
   const payroll = list.reduce((n, a) => n + (a.salary || 0), 0);
+  const starterCount = list.filter(a => state.party.includes(a.id)).length;
+  const benchCount = list.length - starterCount;
+  const pickedId = view.foundingLeaderId || null;
+  const leaderPicks = list.map(a => {
+    const sel = a.id === pickedId;
+    return `<button type="button" class="fi-leader-pick${sel ? " selected" : ""}" data-action="founding_leader_pick" data-id="${a.id}" aria-pressed="${sel}" aria-label="${esc(a.name)}を団長に選ぶ">${portraitSVG(a, 30)}<span class="grow"><b>${esc(a.given)}</b><small>Lv.${a.level}・${esc(ROLES[a.role] || "")}</small></span>${sel ? `<span class="crown" aria-hidden="true">${icon("crown", 14)}</span>` : ""}</button>`;
+  }).join("");
   const cards = list.map(a => {
     const cls = CLASSES[a.cls] || {}, race = RACES[a.race] || {};
     const starter = state.party.includes(a.id);
-    return `<div class="fi-card${starter ? " starter" : ""}">
+    return `<button type="button" class="fi-card${starter ? " starter" : ""}" data-action="founding_member" data-id="${a.id}" aria-label="${esc(a.name)}の詳しい能力を見る">
       <div class="fi-top">${portraitSVG(a, 50)}<div class="grow" style="min-width:0"><div class="fi-name">${esc(a.name)}${genderMarkHTML(a)}</div><div class="fi-sub">${esc(race.name || "")}・${esc(cls.name || "")}・${a.age}歳</div><div class="fi-sub gold">Lv.${a.level}　${esc(cls.roleLabel || "")}</div></div></div>
       <div class="chip-row fi-tags"><span class="badge ${starter ? "badge-green" : "badge-muted"}">${starter ? "先発" : "控え"}</span>${gradeBadge(a.potential)}${advTagListHTML(a)}</div>
       <div class="fi-bg">${esc(a.background || "")}</div>
-    </div>`;
+      <span class="fi-more">${icon("eye", 12)} 詳しい能力を見る</span>
+    </button>`;
   }).join("");
-  return `<div class="fi-head">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 44)}<div><div class="modal-title">ギルドの顔ぶれ</div><div class="modal-sub">《${esc(state.guild.name)}》に集った${list.length}人。先発4人と控え2人で、王国暦1年の春を歩き出します。</div></div></div>
+  return `<div class="fi-head">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 44)}<div><div class="modal-title">ギルドの顔ぶれ</div><div class="modal-sub">《${esc(state.guild.name)}》に集った${list.length}人。${benchCount > 0 ? `先発${starterCount}人と控え${benchCount}人` : `先発${starterCount}人`}で、王国暦1年の春を歩き出します。</div></div></div>
     <div class="fi-stats"><span class="reward-pill">団員 <b>${list.length}名</b></span><span class="reward-pill">平均 <b>Lv.${avgLv}</b></span><span class="reward-pill">週給 <b>${fmt(payroll)}G</b></span><span class="reward-pill">所持金 <b>${fmt(state.gold)}G</b></span></div>
+    <div class="fi-leader-box">
+      <div class="fi-leader-head">${icon("crown", 14)}<b>団長を選ぶ</b><span class="xs muted">経験値獲得+5%・名前の頭に☆。最初のうちは何度でも選び直せます。</span></div>
+      <div class="fi-leader-grid">${leaderPicks}</div>
+    </div>
     <div class="fi-grid">${cards}</div>
-    <div class="fi-note">${icon("info", 13)}<span>迷宮へ出るのは先発の4人。控えは「パーティー」からいつでも交代でき、遠征に出ない団員も訓練で成長します。</span></div>
+    <div class="fi-note">${icon("info", 13)}<span>カードを押すと、能力値・装備・性格や特性の詳しい説明を確認できます。迷宮へ出るのは先発の${starterCount}人。控えは「パーティー」からいつでも交代できます。</span></div>
     <div class="modal-actions"><button class="btn btn-primary btn-lg" data-action="founding_intro_done">${icon("flag", 18)}この6人で歩き出す</button></div>`;
 }
 function showFoundingIntroModal() {
@@ -8282,8 +8481,11 @@ function showFoundingIntroModal() {
 
 function showReportModal() {
   if (!state.lastReport) { showToast("まだ遠征レポートがありません", "info"); return; }
+  const rep = state.lastReport, se = rep.seasonEnd;
   view.modal = { type: "report" };
-  openModal(reportModalHTML(state.lastReport), "report");
+  openModal(reportModalHTML(rep), "report");
+  // 昇格・降格が決まったシーズン終了なら、レポートの上に団員の反応演出を重ねる（1回だけ）。
+  if (se && (se.promoted || se.demoted) && !se.leagueCeremonySeen) showLeagueCeremony(se, null);
 }
 
 /* ---------- Settings / save data ---------- */
@@ -10822,6 +11024,124 @@ function ddStopConfetti() {
 }
 
 
+/* ===== ceremony.js ===== */
+"use strict";
+/* ============================================================
+   Dragon's Dream — league promotion / relegation ceremony
+   シーズン終了時、昇格なら団員が喜び、降格なら肩を落とす演出を重ねる。
+   prefers-reduced-motion ではアニメーションと粒子を止める。
+   ============================================================ */
+let lcUI = null;
+const LC_CHEER_LINES = ["やったー！", "昇格だー！", "最高だ！", "みんなのおかげ！", "次も勝つぞ！", "乾杯！"];
+const LC_SIGH_LINES = ["……悔しい", "次は勝とう…", "力が足りなかった", "顔向けできないよ…", "また這い上がろう", "ぐすっ…"];
+
+function lcReducedMotion() {
+  try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (err) { return false; }
+}
+function leagueCeremonyActive() { return !!lcUI; }
+function lcMembers() {
+  const party = (typeof partyAdvs === "function" ? partyAdvs() : []).slice();
+  const ids = new Set(party.map(a => a.id));
+  const rest = activeAdvs().filter(a => !ids.has(a.id)).sort((a, b) => (b.level || 1) - (a.level || 1));
+  const list = party.concat(rest).slice(0, 6);
+  return list.length ? list : activeAdvs().slice(0, 6);
+}
+function lcParticlesHTML(mode) {
+  if (mode === "promotion") {
+    const colors = ["#f3d48a", "#e8b84b", "#fff4d6", "#e8896d", "#7ec8e3", "#b58cff", "#8fe3a8"];
+    let out = "";
+    for (let i = 0; i < 30; i++) {
+      const round = i % 4 === 0;
+      out += `<span style="left:${(i * 37 + 11) % 100}%;background:${colors[i % colors.length]};--delay:${(((i * 7) % 24) / 10).toFixed(1)}s;--dur:${(2.3 + ((i * 11) % 15) / 10).toFixed(1)}s;--drift:${(i % 2 ? 1 : -1) * (((i * 13) % 60) + 10)}px;--rot:${360 + ((i * 47) % 720)}deg;${round ? "border-radius:50%;width:6px;height:6px;" : ""}"></span>`;
+    }
+    return `<div class="lcp-bg" aria-hidden="true"><div class="lcp-rays"></div><div class="lcp-confetti">${out}</div></div>`;
+  }
+  let rain = "";
+  for (let i = 0; i < 26; i++) {
+    rain += `<i style="left:${(i * 41 + 5) % 100}%;--delay:${(((i * 9) % 20) / 10).toFixed(1)}s;--dur:${(1.9 + ((i * 13) % 12) / 10).toFixed(1)}s;height:${12 + ((i * 7) % 16)}px;opacity:${(0.22 + (i % 4) * 0.09).toFixed(2)}"></i>`;
+  }
+  return `<div class="lcp-bg" aria-hidden="true"><div class="lcp-rain">${rain}</div></div>`;
+}
+function leagueCeremonyHTML(se, mode, members) {
+  const up = mode === "promotion";
+  const lines = up ? LC_CHEER_LINES : LC_SIGH_LINES;
+  const moodIcon = up ? "spark" : "droplet";
+  const memberHTML = members.map((a, i) => `<div class="lcp-member" style="--i:${i};--tilt:${i % 2 ? "2.5deg" : "-3deg"}">
+      <div class="lcp-bubble">${esc(lines[i % lines.length])}</div>
+      <div class="lcp-pt">${portraitSVG(a, 78)}<span class="lcp-mood" aria-hidden="true">${icon(moodIcon, 13)}</span></div>
+      <div class="lcp-name">${esc(a.given || a.name)}${genderMarkHTML(a)}</div>
+      <div class="lcp-role">Lv.${a.level}・${esc((CLASSES[a.cls] || {}).name || "")}</div>
+    </div>`).join("");
+  const kicker = up ? `${icon("spark", 13)} 祝・昇格 ${icon("spark", 13)}` : `${icon("droplet", 13)} 無念の降格`;
+  const headline = up
+    ? `${esc(se.newDivName)}へ<span class="lcp-big">昇格！</span>`
+    : `${esc(se.newDivName)}へ<span class="lcp-big">降格…</span>`;
+  const quote = up
+    ? "団員たちの歓声が、次のリーグへと響いていく。"
+    : "沈んだ顔を上げ、来季はこの悔しさを力に変えよう。";
+  return `${lcParticlesHTML(mode)}
+    <div class="lcp-stage">
+      <div class="lcp-head">
+        <div class="lcp-crest">${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 50)}</div>
+        <div class="lcp-guild">${esc(state.guild.name)}</div>
+        <div class="lcp-eyebrow">${se.oldYear}年 ${esc(seasonName(se.oldSeason))} ／ ${esc(se.divName)} リーグ戦 最終節</div>
+      </div>
+      <div class="lcp-kicker">${kicker}</div>
+      <h2 class="lcp-title">${headline}</h2>
+      <div class="lcp-rankline">${esc(se.divName)} 最終順位 <b>${se.rank}位</b><span class="lcp-dot">／</span>来季は <b>${esc(se.newDivName)}</b></div>
+      <div class="lcp-members">${memberHTML}</div>
+      <div class="lcp-foot">
+        <div class="lcp-quote">${quote}</div>
+        <button type="button" class="btn btn-primary btn-lg" data-action="league_ceremony_close">${icon("scroll", 16)}結果を見る</button>
+      </div>
+    </div>`;
+}
+function showLeagueCeremony(se, onClose) {
+  if (!se || lcUI) return false;
+  const mode = se.promoted ? "promotion" : (se.demoted ? "demotion" : "");
+  if (!mode || !state) return false;
+  se.leagueCeremonySeen = true;
+  const members = lcMembers();
+  const root = document.createElement("div");
+  root.id = "leagueCeremony";
+  root.className = `lcp ${mode}`;
+  root.setAttribute("role", "dialog");
+  root.setAttribute("aria-modal", "true");
+  root.setAttribute("aria-label", mode === "promotion" ? "リーグ昇格の祝福" : "リーグ降格の報告");
+  root.innerHTML = leagueCeremonyHTML(se, mode, members);
+  // シーズン終了時に重なった通知が演出の見出しを隠さないようにする。
+  try { const tr = document.getElementById("toastRoot"); if (tr) tr.innerHTML = ""; } catch (err) { /* ignore */ }
+  root.addEventListener("click", e => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-action="league_ceremony_close"]') : null;
+    if (btn) { e.preventDefault(); closeLeagueCeremony(); }
+  });
+  document.body.appendChild(root);
+  lcUI = { root, onClose: typeof onClose === "function" ? onClose : null, mode };
+  try { if (typeof saveGame === "function") saveGame(true); } catch (err) { /* save is best-effort here */ }
+  try { if (typeof thSfxInit === "function") thSfxInit(); } catch (err) { /* audio optional */ }
+  const reduced = lcReducedMotion();
+  const play = (kind, ms) => { try { if (ms) setTimeout(() => { if (lcUI) thSfx(kind); }, ms); else thSfx(kind); } catch (err) { /* ignore */ } };
+  if (mode === "promotion") {
+    play("win");
+    if (!reduced) { play("win", 560); play("special", 1080); }
+  } else {
+    play("lose");
+    if (!reduced) play("retreat", 650);
+  }
+  const btn = root.querySelector('[data-action="league_ceremony_close"]');
+  if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }
+  return true;
+}
+function closeLeagueCeremony() {
+  if (!lcUI) return;
+  const ui = lcUI;
+  lcUI = null;
+  try { ui.root.remove(); } catch (err) { /* ignore */ }
+  try { if (typeof thSfx === "function") thSfx("page"); } catch (err) { /* ignore */ }
+  if (typeof ui.onClose === "function") ui.onClose();
+}
+
+
 /* ===== actions.js ===== */
 "use strict";
 /* ============================================================
@@ -10985,6 +11305,7 @@ function afterContractQueue(after) {
   } else afterStateChange();
 }
 function finishModalClose(m) {
+  if (m && m.type === "adv" && m.back === "foundingIntro") { showFoundingIntroModal(); return; }
   if (m && m.type === "leaderSelect" && m.after === "continue") {
     if (pendingContractCount() > 0) { showContractNegotiationModal("continue"); return; }
     continueAfterReport();
@@ -11286,6 +11607,7 @@ function startNewGameFromForm() {
   const seed = s ? s.value.trim().slice(0, 24) : "";
   createNewGame(seed, guild);
   resetTransientView();
+  view.foundingLeaderId = null;
   render({ top: true });
   showFoundingIntroModal();
 }
@@ -11309,7 +11631,23 @@ function handleClick(e) {
     }
     case "go_prep": closeModal(); view.tab = "prep"; if (state) syncPrep(); render({ top: true }); break;
     case "close_modal": { const m = view.modal; closeModal(); finishModalClose(m); break; }
-    case "founding_intro_done": { closeModal(); showToast(`${state.guild.name}を設立しました。まずは遠征準備へ`, "gold"); break; }
+    case "league_ceremony_close": { closeLeagueCeremony(); break; }
+    case "founding_intro_done": {
+      const pick = view.foundingLeaderId;
+      view.foundingLeaderId = null;
+      closeModal();
+      if (pick && getAdv(pick) && chooseGuildLeader(pick)) break;
+      showToast(`${state.guild.name}を設立しました。まずは遠征準備へ`, "gold");
+      break;
+    }
+    case "founding_leader_pick": {
+      const a = getAdv(id);
+      if (!a || a.status !== "active") break;
+      view.foundingLeaderId = id;
+      view.modal = { type: "foundingIntro" };
+      openModal(foundingIntroHTML(), "wide founding-intro");
+      break;
+    }
     case "open_leader_select": showLeaderSelectModal(null); break;
     case "choose_leader": {
       const m = view.modal;
@@ -11323,6 +11661,7 @@ function handleClick(e) {
     }
     case "open_settings": showSettingsModal(); break;
     case "open_adv": showAdvModal(id); break;
+    case "founding_member": { showAdvModal(id, "foundingIntro"); break; }
     case "open_candidate": showCandidateModal(id); break;
     case "open_training_recruits": showTrainingRecruitsModal(); break;
     case "hire_training_recruit": { if (hireTrainingRecruit(id)) afterStateChange(); break; }
@@ -11490,6 +11829,7 @@ function handleClick(e) {
   }
 }
 function handleKeydown(e) {
+  if (e.key === "Escape" && leagueCeremonyActive()) { closeLeagueCeremony(); return; }
   if (e.key === "Escape" && theaterActive()) { thFinish(); return; }
   if (e.key === "Escape" && document.getElementById("modalRoot").classList.contains("open")) {
     const m = view.modal;
