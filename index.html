@@ -1631,6 +1631,80 @@ body.modal-open{overflow:hidden}
   .dc-overlay{animation:none}
 }
 
+/* ---------- 素質Sの候補生 入団演出 ---------- */
+.rsc{position:fixed;inset:0;z-index:360;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;overflow-x:hidden;font-family:var(--sans);color:var(--ink);user-select:none;-webkit-user-select:none;animation:rscFade .3s ease both;background:radial-gradient(720px 520px at 50% 38%,rgba(239,196,102,.34),rgba(66,42,12,.78) 44%,rgba(6,8,13,.975) 82%);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.rsc-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.rsc-rays{position:absolute;inset:-32%;background:repeating-conic-gradient(from 0deg at 50% 40%,rgba(255,222,140,.24) 0deg 4deg,transparent 4deg 16deg);-webkit-mask-image:radial-gradient(closest-side at 50% 40%,#000 0%,rgba(0,0,0,.55) 48%,transparent 82%);mask-image:radial-gradient(closest-side at 50% 40%,#000 0%,rgba(0,0,0,.55) 48%,transparent 82%);animation:rscSpin 34s linear infinite}
+.rsc-glow{position:absolute;left:50%;top:38%;width:min(620px,120vw);height:min(620px,120vw);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,222,140,.26),rgba(255,200,90,.09) 42%,transparent 70%);animation:rscGlowPulse 3.2s ease-in-out infinite}
+.rsc-particles{position:absolute;inset:0;overflow:hidden}
+.rsc-particles span{position:absolute;opacity:0;pointer-events:none;animation:rscFloat var(--dur,3s) ease-in-out var(--delay,0s) infinite}
+.rsc-pstar{width:9px;height:9px;background:linear-gradient(135deg,#fff8e2,#ffd97c 52%,#c9953f);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 5px rgba(255,220,140,.65))}
+.rsc-pmote{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff6d8,#f2c96d 62%,rgba(242,201,109,0));box-shadow:0 0 8px rgba(255,214,120,.55)}
+.rsc-stage{position:relative;z-index:1;width:min(560px,100%);margin:auto;padding:22px 26px 20px;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(43,35,22,.92),rgba(12,16,25,.975));border:1px solid rgba(239,216,156,.62);box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 72px rgba(239,196,102,.16),inset 0 1px 0 rgba(255,255,255,.11);animation:rscStage .62s cubic-bezier(.2,.85,.25,1.08) both}
+.rsc-stage:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.9) 49%,rgba(255,240,200,0) 62%);background-size:260% 100%;opacity:.22;animation:rscShine 3.6s ease-in-out .25s infinite}
+.rsc-kicker{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#2a1c06;background:linear-gradient(180deg,#f8de9c,#c9963f);box-shadow:0 6px 18px rgba(190,146,70,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.rsc-showcase{position:relative;width:152px;height:152px;margin:8px auto 2px;display:flex;align-items:center;justify-content:center}
+.rsc-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(239,216,156,.5);box-shadow:0 0 0 9px rgba(239,196,102,.07),0 0 38px rgba(239,196,102,.32);animation:rscRingPulse 2.3s ease-in-out infinite}
+.rsc-ring:after{content:"";position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(239,216,156,.32);animation:rscSpin 18s linear infinite}
+.rsc-portrait{position:relative;width:112px;height:112px;animation:rscPop .72s cubic-bezier(.2,1.35,.3,1) .12s both}
+.rsc-portrait > svg{display:block;width:112px;height:112px;border-radius:19px;background:#0c1626;border:2px solid #ffe0a0;box-shadow:0 10px 26px rgba(0,0,0,.48),0 0 0 4px rgba(239,196,102,.16),0 0 24px rgba(239,196,102,.24)}
+.rsc-s{position:absolute;right:-14px;bottom:-13px;width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:31px;font-weight:700;line-height:1;color:#2a1b06;background:linear-gradient(140deg,#fff8e3,#ffd97c 45%,#c58e38);border:2px solid #fff1c5;box-shadow:0 7px 18px rgba(0,0,0,.46),0 0 22px rgba(239,196,102,.55);z-index:2;animation:rscBadgeIn .58s cubic-bezier(.2,1.5,.3,1) .5s both,rscBadgeGlow 2.5s ease-in-out 1.1s infinite}
+.rsc-year{margin-top:6px;font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
+.rsc-name{position:relative;margin:3px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(21px,4.6vw,30px);line-height:1.28;letter-spacing:.04em;color:#fff0cb;text-shadow:0 2px 18px rgba(239,196,102,.28)}
+.rsc-meta{position:relative;margin-top:4px;font-size:12px;color:var(--ink2);line-height:1.6}
+.rsc-tags{position:relative;justify-content:center;margin-top:9px;gap:5px}
+.rsc-tags .tag,.rsc-tags .badge{font-size:10.5px}
+.rsc-quote{position:relative;margin-top:10px;font-family:var(--serif);font-size:12.5px;line-height:1.7;color:#e8d3a6}
+.rsc-joined{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;padding:7px 13px;border-radius:10px;border:1px solid rgba(201,164,93,.3);background:rgba(8,14,23,.48);font-size:11.5px;color:var(--ink2);line-height:1.55}
+.rsc-joined b{color:#ffe3a6;font-weight:600}
+.rsc-joined svg{flex-shrink:0;color:var(--gold2)}
+.rsc-actions{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.rsc-btn{position:relative;margin-top:0;min-width:180px}
+.rsc-btn-detail{min-width:145px}
+@keyframes rscFade{from{opacity:0}to{opacity:1}}
+@keyframes rscStage{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes rscSpin{to{transform:rotate(360deg)}}
+@keyframes rscGlowPulse{0%,100%{opacity:.78;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes rscFloat{0%{opacity:0;transform:translate3d(0,18px,0) scale(.55) rotate(0deg)}18%{opacity:.95}70%{opacity:.72}100%{opacity:0;transform:translate3d(var(--dx,0px),-72px,0) scale(var(--s,1)) rotate(170deg)}}
+@keyframes rscShine{0%,35%{background-position:130% 0}70%,100%{background-position:-130% 0}}
+@keyframes rscRingPulse{0%,100%{transform:scale(.97);opacity:.75}50%{transform:scale(1.03);opacity:1}}
+@keyframes rscPop{0%{opacity:0;transform:translateY(14px) scale(.55) rotate(-7deg)}65%{opacity:1;transform:translateY(-3px) scale(1.05) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes rscBadgeIn{0%{opacity:0;transform:scale(.2) rotate(-22deg)}70%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes rscBadgeGlow{0%,100%{box-shadow:0 7px 18px rgba(0,0,0,.46),0 0 18px rgba(239,196,102,.42)}50%{box-shadow:0 7px 18px rgba(0,0,0,.46),0 0 30px rgba(255,220,140,.78)}}
+@media (max-width:480px){
+  .rsc{padding:10px}
+  .rsc-stage{padding:16px 13px 15px;border-radius:18px}
+  .rsc-kicker{font-size:10.5px;padding:4px 11px}
+  .rsc-showcase{width:124px;height:124px;margin-top:5px}
+  .rsc-portrait,.rsc-portrait > svg{width:92px;height:92px}
+  .rsc-portrait > svg{border-radius:16px}
+  .rsc-s{width:38px;height:38px;right:-11px;bottom:-10px;font-size:25px;border-radius:12px}
+  .rsc-name{font-size:21px}
+  .rsc-meta{font-size:11px}
+  .rsc-tags{margin-top:7px}
+  .rsc-quote{font-size:11.5px;margin-top:8px}
+  .rsc-joined{font-size:10.5px;margin-top:9px;padding:6px 10px}
+  .rsc-actions{margin-top:11px;gap:8px;flex-wrap:nowrap}
+  .rsc-btn{flex:1 1 auto;width:auto;min-width:0;padding:10px 8px;font-size:12.5px;white-space:nowrap}
+  .rsc-btn-detail{flex:0 0 38%;font-size:12px}
+  .rsc-btn svg{width:13px;height:13px}
+}
+@media (max-height:640px){
+  .rsc-stage{padding-top:14px;padding-bottom:14px}
+  .rsc-showcase{width:116px;height:116px;margin-top:3px}
+  .rsc-portrait,.rsc-portrait > svg{width:86px;height:86px}
+  .rsc-s{width:36px;height:36px;font-size:24px}
+  .rsc-quote{display:none}
+  .rsc-joined{margin-top:7px}
+  .rsc-actions{margin-top:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rsc,.rsc *{animation:none !important;transition:none !important}
+  .rsc-particles{display:none}
+  .rsc-rays{opacity:.2}
+  .rsc-stage:before{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -4413,6 +4487,35 @@ function trainingRecruitList() {
   return tr && Array.isArray(tr.list) ? tr.list : [];
 }
 function trainingRecruitPlaceName() { return facilityLevel("training") >= 3 ? "基礎訓練場" : "訓練場"; }
+/* 訓練場の新人の素質：Sは20%で抽選し、Sは年1人・Aは年2人までに抑える。
+   確率特性や施設の確率アップを合算しても、S率への上乗せは+50%が天井。 */
+const TRAINING_S_RATE = 0.20;
+const TRAINING_S_BOOST_CAP = 0.50;
+const TRAINING_S_CAP_PER_YEAR = 1;
+const TRAINING_A_CAP_PER_YEAR = 2;
+function trainingRecruitSBonus() {
+  // 現在S率を直接上げる確率特性・施設ボーナスはない。追加する場合はここで合算する。
+  return 0;
+}
+function trainingRecruitSRate(bonus) {
+  const extra = clamp(Number(bonus) || 0, 0, TRAINING_S_BOOST_CAP);
+  return clamp(TRAINING_S_RATE + extra, 0, 1);
+}
+function rollTrainingRecruitPotential(legacyBonus, canS, canA) {
+  const bonus = legacyBonus || 0;
+  const hitS = !!canS && chance(trainingRecruitSRate(trainingRecruitSBonus()));
+  let p;
+  if (hitS) {
+    p = 1.68 + rand() * 0.27;
+  } else {
+    p = rollPotential(0);
+    if (p >= 1.68) p = 1.52 + rand() * 0.15;
+  }
+  p += bonus;
+  if (!hitS && p >= 1.68) p = 1.67;
+  if (!canA && p >= 1.52 && p < 1.68) p = 1.36 + rand() * 0.15;
+  return clamp(p, 1.05, 1.95);
+}
 function appendTrainingRecruits(count) {
   if (!state.trainingRecruits || !Array.isArray(state.trainingRecruits.list)) state.trainingRecruits = { year: state.year, list: [] };
   const list = state.trainingRecruits.list;
@@ -4421,18 +4524,28 @@ function appendTrainingRecruits(count) {
   const ageMin = TRAINING_RECRUIT_AGES[0], ageMax = TRAINING_RECRUIT_AGES[1];
   const usedParent = new Set(list.map(c => c && c.origin && c.origin.type === "child" ? c.origin.masterId : null).filter(Boolean));
   const appAvoid = usedAppearanceSigs();
+  let sUsed = list.filter(c => c && gradeOf(c.potential) === "S").length;
+  let aUsed = list.filter(c => c && gradeOf(c.potential) === "A").length;
   for (let i = 0; i < count; i++) {
-    let cand = null;
+    let cand = null, legacyParent = null, opts = null;
     const legends = state.adventurers.filter(a => (a.status === "retired" || a.status === "dead") && a.gen <= 3 && a.childrenIds.length < 3 && a.apprentices.length < 3 && !usedParent.has(a.id));
     if (legends.length && chance(legacyChance)) {
-      const p = pick(legends);
-      cand = generateAdventurer({ legacy: { type: "child", parent: p }, age: randInt(ageMin, ageMax), level: 1, contract: randInt(3, 4), isCandidate: true, avoid: appAvoid });
-      cand.gen = p.gen + 1;
-      cand.origin = { type: "child", masterId: p.id };
-      usedParent.add(p.id);
+      legacyParent = pick(legends);
+      opts = { legacy: { type: "child", parent: legacyParent }, age: randInt(ageMin, ageMax), level: 1, contract: randInt(3, 4), isCandidate: true, avoid: appAvoid };
     } else {
-      cand = generateAdventurer({ age: randInt(ageMin, ageMax), level: 1, contract: randInt(2, 4), isCandidate: true, avoid: appAvoid });
+      opts = { age: randInt(ageMin, ageMax), level: 1, contract: randInt(2, 4), isCandidate: true, avoid: appAvoid };
     }
+    const bonus = legacyParent ? 0.09 + (legacyParent.potential - 1.3) * 0.25 : 0;
+    opts.potential = rollTrainingRecruitPotential(bonus, sUsed < TRAINING_S_CAP_PER_YEAR, aUsed < TRAINING_A_CAP_PER_YEAR);
+    cand = generateAdventurer(opts);
+    if (legacyParent) {
+      cand.gen = legacyParent.gen + 1;
+      cand.origin = { type: "child", masterId: legacyParent.id };
+      usedParent.add(legacyParent.id);
+    }
+    const g = gradeOf(cand.potential);
+    if (g === "S") sUsed++;
+    else if (g === "A") aUsed++;
     cand.trainingYear = state.year;
     list.push(cand);
   }
@@ -8657,7 +8770,7 @@ function advModalHTML(a) {
   }).join("");
   const history = chronicleFor(a.id).slice(-4).reverse();
   const partyToggleBtn = (cls) => active ? `<button class="${cls} ${inParty ? "" : "btn-primary"}" data-action="adv_toggle_party" data-id="${a.id}">${icon("shield", 14)}${inParty ? "パーティーから外す" : "パーティーに入れる"}</button>` : "";
-  const closeLabel = view.modal && view.modal.back === "foundingIntro" ? "顔ぶれに戻る" : "閉じる";
+  const closeLabel = view.modal && view.modal.back === "foundingIntro" ? "顔ぶれに戻る" : view.modal && view.modal.back === "recruitS" ? "入団演出に戻る" : "閉じる";
   return `${modalHeader(`${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}`, `${RACES[a.race].name}・${CLASSES[a.cls].name}（${ROLES[a.role]}）／ ${a.age}歳・第${a.gen || 1}代`)}
     <div class="adv-top-actions">${partyToggleBtn("btn btn-sm")}<button class="btn btn-sm btn-ghost" data-action="close_modal">${icon("x", 13)}${closeLabel}</button></div>
     <div class="adv-hero">
@@ -10421,6 +10534,16 @@ function thSfx(kind) {
     case "miss": thTone(320, 210, 0.07, "sine", 0.026); break;
     case "page": thTone(500, 640, 0.09, "triangle", 0.024); break;
     case "win": [523, 659, 784, 1046].forEach((f, i) => thTone(f, f, 0.15, "triangle", 0.036, i * 0.085)); break;
+    case "fanfare":
+      // 素質Sの入団演出：雅やかな三連打から高らかな和音へ。
+      [392, 392, 392].forEach((f, i) => thTone(f, f, 0.1, "triangle", 0.036, i * 0.105));
+      thTone(523, 523, 0.24, "triangle", 0.042, 0.33);
+      thTone(659, 659, 0.15, "triangle", 0.038, 0.62);
+      thTone(784, 784, 0.14, "triangle", 0.04, 0.79);
+      [523, 659, 784, 1046].forEach(f => thTone(f, f, 0.62, "triangle", 0.032, 0.96));
+      [392, 523, 659].forEach(f => thTone(f, f, 0.68, "sine", 0.02, 0.96));
+      thTone(1046, 1318, 0.36, "triangle", 0.026, 1.16);
+      break;
     case "jackpot":
       [523, 659, 784, 1046, 1318].forEach((f, i) => thTone(f, f, 0.15, "triangle", 0.04, i * 0.07));
       [1568, 1568, 2093, 2637].forEach((f, i) => thTone(f, f, 0.1, "sine", 0.026, 0.38 + i * 0.07));
@@ -11753,6 +11876,96 @@ function closeLeagueCeremony() {
 }
 
 
+/* ===== recruit_s_ceremony.js ===== */
+"use strict";
+/* ============================================================
+   Dragon's Dream — 素質Sの候補生が入団した時の演出
+   入団ボタンの直後に金色の光と粒子で新人を披露する。
+   prefers-reduced-motion ではアニメーションと粒子を止める。
+   ============================================================ */
+let rscUI = null;
+function recruitSCeremonyActive() { return !!rscUI; }
+function rscParticlesHTML() {
+  let out = "";
+  for (let i = 0; i < 28; i++) {
+    const kind = i % 3 === 0 ? "star" : "mote";
+    out += `<span class="rsc-p${kind}" style="left:${(i * 37 + 9) % 100}%;top:${(i * 53 + 7) % 100}%;--delay:${(((i * 7) % 30) / 10).toFixed(1)}s;--dur:${(2.4 + ((i * 11) % 18) / 10).toFixed(1)}s;--dx:${(i % 2 ? 1 : -1) * (((i * 17) % 46) + 8)}px;--s:${(0.55 + ((i * 5) % 9) / 10).toFixed(2)}"></span>`;
+  }
+  return out;
+}
+function recruitSCeremonyHTML(c) {
+  const child = !!(c.origin && c.origin.type === "child");
+  const place = trainingRecruitPlaceName();
+  const tags = typeof advTagListHTML === "function" ? advTagListHTML(c) : "";
+  const quote = child
+    ? "英雄の血を引く逸材が、ついにギルドの門をくぐった。"
+    : "この新人、只者ではない——ギルドの未来が輝き始める。";
+  return `<div class="rsc-bg" aria-hidden="true"><div class="rsc-rays"></div><div class="rsc-glow"></div><div class="rsc-particles">${rscParticlesHTML()}</div></div>
+    <div class="rsc-stage">
+      <div class="rsc-kicker">${icon("spark", 13)} 素質Sの逸材 ${icon("spark", 13)}</div>
+      <div class="rsc-showcase">
+        <div class="rsc-ring"></div>
+        <div class="rsc-portrait">${portraitSVG(c, 112)}<span class="rsc-s" aria-hidden="true">S</span></div>
+      </div>
+      <div class="rsc-year">${state.year}年 ／ ${esc(place)}より</div>
+      <h2 class="rsc-name">${esc(c.name)}${genderMarkHTML(c)}</h2>
+      <div class="rsc-meta">${esc((RACES[c.race] || {}).name || "")}・${esc((CLASSES[c.cls] || {}).name || "")} ／ ${c.age}歳・Lv.${c.level}</div>
+      <div class="rsc-tags chip-row">${tags}${child ? '<span class="badge badge-purple">英雄の子</span>' : ""}</div>
+      <div class="rsc-quote">${quote}</div>
+      <div class="rsc-joined">${icon("users", 14)} <span><b>${esc(c.name)}</b>がギルドの仲間になりました</span></div>
+      <div class="rsc-actions">
+        <button type="button" class="btn btn-lg rsc-btn rsc-btn-detail" data-rsc-detail="1">${icon("eye", 15)}能力を見る</button>
+        <button type="button" class="btn btn-primary btn-lg rsc-btn" data-rsc-close="1">${icon("spark", 16)}仲間を迎える</button>
+      </div>
+    </div>`;
+}
+function showRecruitSCeremony(c) {
+  if (!c || rscUI) return false;
+  const root = document.createElement("div");
+  root.id = "recruitSCeremony";
+  root.className = "rsc";
+  root.setAttribute("role", "dialog");
+  root.setAttribute("aria-modal", "true");
+  root.setAttribute("aria-label", "素質Sの新人が入団");
+  root.innerHTML = recruitSCeremonyHTML(c);
+  // 入団トーストが演出の見出しに重ならないようにする。
+  try { const tr = document.getElementById("toastRoot"); if (tr) tr.innerHTML = ""; } catch (err) { /* ignore */ }
+  root.addEventListener("click", e => {
+    const target = e.target && e.target.closest ? e.target : null;
+    if (!target) return;
+    if (target.closest("[data-rsc-detail]")) { e.preventDefault(); openRecruitSDetail(); return; }
+    if (target.closest("[data-rsc-close]")) { e.preventDefault(); closeRecruitSCeremony(); }
+  });
+  document.body.appendChild(root);
+  rscUI = { root, advId: c.id };
+  try { if (typeof thSfxInit === "function") thSfxInit(); } catch (err) { /* audio optional */ }
+  try { thSfx("fanfare"); } catch (err) { /* audio optional */ }
+  const btn = root.querySelector("[data-rsc-close]");
+  if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }
+  return true;
+}
+function openRecruitSDetail() {
+  if (!rscUI) return;
+  const c = getAdv(rscUI.advId);
+  if (!c) return;
+  rscUI.root.style.display = "none";
+  showAdvModal(c.id, "recruitS");
+}
+function resumeRecruitSCeremony() {
+  if (!rscUI) return;
+  rscUI.root.style.display = "";
+  const btn = rscUI.root.querySelector("[data-rsc-detail]");
+  if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }
+}
+function closeRecruitSCeremony() {
+  if (!rscUI) return;
+  const ui = rscUI;
+  rscUI = null;
+  try { ui.root.remove(); } catch (err) { /* ignore */ }
+  try { if (typeof thSfx === "function") thSfx("page"); } catch (err) { /* ignore */ }
+}
+
+
 /* ===== actions.js ===== */
 "use strict";
 /* ============================================================
@@ -11918,6 +12131,7 @@ function afterContractQueue(after) {
 }
 function finishModalClose(m) {
   if (m && m.type === "adv" && m.back === "foundingIntro") { showFoundingIntroModal(); return; }
+  if (m && m.type === "adv" && m.back === "recruitS") { resumeRecruitSCeremony(); return; }
   if (m && m.type === "leaderSelect" && m.after === "continue") {
     if (pendingContractCount() > 0) { showContractNegotiationModal("continue"); return; }
     continueAfterReport();
@@ -12279,7 +12493,14 @@ function handleClick(e) {
     case "founding_member": { showAdvModal(id, "foundingIntro"); break; }
     case "open_candidate": showCandidateModal(id); break;
     case "open_training_recruits": showTrainingRecruitsModal(); break;
-    case "hire_training_recruit": { if (hireTrainingRecruit(id)) afterStateChange(); break; }
+    case "hire_training_recruit": {
+      const hired = hireTrainingRecruit(id);
+      if (hired) {
+        afterStateChange();
+        if (gradeOf(hired.potential) === "S") showRecruitSCeremony(hired);
+      }
+      break;
+    }
     case "open_quest_assign": showQuestAssignModal(id); break;
     case "assign_quest": { const advId = el.dataset.adv; if (assignCityQuest(id, advId)) { closeModal(); afterStateChange(); } break; }
     case "unassign_quest": { if (unassignCityQuest(id)) afterStateChange(); break; }
