@@ -376,6 +376,8 @@ button.adv-row.injured .adv-nm{color:#ffe9e9}
 .dungeon-card .d-foot{display:flex;align-items:center;gap:7px;margin-top:10px;position:relative;z-index:1}
 .env-dark{background:#312b60}.env-flooded{background:#1f4e66}.env-poison{background:#3f5a2c}.env-curse{background:#56306a}.env-collapse{background:#5c4632}.env-frost{background:#3e6785}.env-heat{background:#733b2b}.env-mana{background:#523b91}
 .prep-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+.prep-dungeon-card.is-locked{border-color:#e05a4f;box-shadow:0 0 0 2px rgba(224,90,79,.32),0 10px 28px rgba(0,0,0,.24)}
+.prep-change-attn{font-size:15px;font-weight:700;padding:10px 18px;min-height:44px;box-shadow:0 0 0 1px rgba(255,220,140,.35),0 6px 18px rgba(0,0,0,.28)}
 .prep-line{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
 .prep-line:last-child{border-bottom:0}
 .prep-line .k{font-size:12px;color:var(--muted);flex:0 0 auto}
@@ -2127,7 +2129,7 @@ const LIMIT_BREAK_NEED_REDUCTION = [0, 0.10, 0.18];
 const LIMIT_BREAK_STAT = { guardian: "hp", knight: "def", paladin: "spi", warrior: "str", lancer: "agi", ranger: "dex", mage: "mag", priest: "spi", druid: "int", bard: "luck" };
 const ROSTER_BASE = 6;
 const START_GOLD = 1200;
-/* 契約交渉：基本成功率70%。給与アップは+10%で成功率+10%、+20%で成功率+20%。 */
+/* 契約交渉：基本成功率70%。給与アップは+10%で成功率+10%、+20%は成功率99%。 */
 const CONTRACT_BASE_CHANCE = 0.70;
 const CONTRACT_CHANCE_MAX = 0.95;
 const CONTRACT_RAISE_OPTIONS = [
@@ -3237,7 +3239,7 @@ function leagueInjuryChanceFor(adv) {
   const vet = adv ? traitTier(adv, "veteran") : 0;
   return clamp(base * (vet === 2 ? 0.6 : vet === 1 ? 0.8 : 1), 0.01, 1);
 }
-/* 契約交渉：基本成功率70%に特性・性格の補正と給与アップのボーナスを加算（上限95%） */
+/* 契約交渉：基本成功率70%に特性・性格の補正と給与アップのボーナスを加算（上限95%）。給与+20%の条件は成功率99%。 */
 function contractNegotiationMods(adv) {
   const mods = [];
   if (!adv) return mods;
@@ -3261,7 +3263,10 @@ function contractNegotiationInfo(adv, raisePct) {
   let raw = CONTRACT_BASE_CHANCE;
   for (const m of mods) raw += m.delta;
   if (opt.bonus) raw += opt.bonus;
-  return { base: CONTRACT_BASE_CHANCE, mods, raise: opt, raw, chance: clamp(raw, 0.05, CONTRACT_CHANCE_MAX), capped: raw > CONTRACT_CHANCE_MAX + 1e-9 };
+  const topRaise = opt.pct === 20;
+  const cap = topRaise ? 0.99 : CONTRACT_CHANCE_MAX;
+  const chance = topRaise ? 0.99 : clamp(raw, 0.05, CONTRACT_CHANCE_MAX);
+  return { base: CONTRACT_BASE_CHANCE, mods, raise: opt, raw, chance, capped: raw > cap + 1e-9 };
 }
 function contractNegotiationChance(adv, raisePct) { return contractNegotiationInfo(adv, raisePct).chance; }
 function contractOfferSalary(adv, raisePct) {
@@ -9518,7 +9523,7 @@ function pagePrep() {
     : `<span class="ml-round" aria-label="第${state.week}節"><span class="mlr-k">第</span><b class="mlr-n">${state.week}</b><span class="mlr-k">節</span></span>`;
   return `<div class="page">
     <div class="page-head"><div><h2>遠征準備</h2><p>方針・危険度・撤退条件を決めて出撃します。探索と戦闘は自動で進み、結果は「遠征レポート」にまとめられます。</p></div>
-      <div class="head-actions"><button class="btn btn-primary" data-action="nav" data-tab="dungeons">${icon("map", 15)}迷宮を変更</button><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="party_auto">${icon("spark", 15)}おまかせ編成</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}編成</button></div></div>
+      <div class="head-actions"><button class="btn btn-primary${locked ? " btn-lg prep-change-attn" : ""}" data-action="nav" data-tab="dungeons">${icon("map", 15)}迷宮を変更</button><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="party_auto">${icon("spark", 15)}おまかせ編成</button><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}編成</button></div></div>
     <div class="match-strip">
       ${crestSVG(state.guild.colors || ["#233f63", "#e6c67f"], 38)}
       <div><div class="eyebrow">${esc(brief.label)}　／　${brief.kind === "cup" ? "王国杯 準々決勝" : `第${state.week}節`}</div><div class="m-name">${esc(state.guild.name)}</div><div class="m-sub">${party.length}人編成・週給 ${party.reduce((n, a) => n + a.salary, 0)}G</div></div>
@@ -9533,8 +9538,8 @@ function pagePrep() {
     ${shortages.length ? `<div class="alert-strip ${shortages.length === 1 && shortages[0].includes("最大") ? "info" : ""}">${icon("alert", 16)}<div>${shortages.map(s => esc(s)).join("<br>")}</div></div>` : ""}
     <div class="prep-grid">
       <div>
-        <section class="card">
-          <div class="card-head"><h3>${icon("map", 16)} 挑む迷宮</h3><button class="btn btn-sm btn-ghost" style="margin-left:auto" data-action="nav" data-tab="dungeons">変更</button></div>
+        <section class="card prep-dungeon-card${locked ? " is-locked" : ""}">
+          <div class="card-head"><h3>${icon("map", 16)} 挑む迷宮</h3><button class="btn ${locked ? "btn-primary prep-change-attn" : "btn-sm btn-ghost"}" style="margin-left:auto" data-action="nav" data-tab="dungeons">${locked ? `${icon("map", 14)}` : ""}変更</button></div>
           <div class="row" style="align-items:flex-start;gap:12px">
             <div class="facility-icon" style="background:${env.color}33;border-color:${env.color}77;color:#fff">${icon("compass", 19)}</div>
             <div class="grow"><div class="serif" style="font-size:18px;color:#f4ead6">${esc(dungeon.name)}</div><div class="chip-row mt4"><span class="badge badge-gold">第${dungeon.tier}層</span><span class="badge ${env.cls}" style="color:#fff;border:0">${env.name}</span><span class="badge badge-muted">推奨Lv.${dungeon.recLevel}</span><span class="badge badge-muted">全${dungeon.rooms}部屋</span></div></div>
@@ -10535,7 +10540,7 @@ function contractNegotiationHTML(a) {
     const rateCls = info.chance >= 0.9 ? "badge-green" : info.chance >= 0.75 ? "badge-gold" : "badge-blue";
     const title = opt.pct ? `給与 +${opt.pct}% で交渉` : "現給与で交渉";
     const salaryLine = opt.pct ? `週給 <b>${fmt(a.salary)}G</b> → <b class="gold">${fmt(nextSalary)}G</b>` : `週給 <b>${fmt(a.salary)}G</b> のまま`;
-    const bonusLine = opt.bonus ? `${icon("arrowUp", 11)} 給与アップで成功率 +${Math.round(opt.bonus * 100)}%` : (info.mods.length ? "特性・性格の補正を反映" : "基本成功率 70%");
+    const bonusLine = opt.pct === 20 ? `${icon("arrowUp", 11)} 給与 +20% で成功率 99%` : opt.bonus ? `${icon("arrowUp", 11)} 給与アップで成功率 +${Math.round(opt.bonus * 100)}%` : (info.mods.length ? "特性・性格の補正を反映" : "基本成功率 70%");
     return `<button class="contract-option" data-action="contract_negotiate" data-id="${a.id}" data-raise="${opt.pct}">
       <div class="co-head"><b>${title}</b><span class="badge ${rateCls}">成功率 ${rate}%</span></div>
       <div class="co-detail"><span>${salaryLine}</span><span>成功で契約 <b>2年</b></span></div>
@@ -10555,7 +10560,7 @@ function contractNegotiationHTML(a) {
         <div class="contract-term"><span>忠誠心</span><b>${a.loyalty}</b></div>
       </div>
       ${contractModTagsHTML(a)}
-      <div class="xs muted mt8" style="line-height:1.65">基本成功率は70%。特性・性格の効果も反映されます。給与を上げるほど成功率が上がり、成功すると契約は2年に更新されます。</div>
+      <div class="xs muted mt8" style="line-height:1.65">基本成功率は70%。特性・性格の効果も反映されます。給与を上げるほど成功率が上がり、給与+20%なら99%で成功します。成功すると契約は2年に更新されます。</div>
     </div>
     <div class="contract-options mt12">${opts}</div>
     <div class="contract-dismiss mt12">
