@@ -180,7 +180,7 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .empty{padding:26px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.015)}
 .empty b{display:block;color:var(--ink2);font-family:var(--serif);font-size:15px;margin-bottom:4px;letter-spacing:.04em}
-.portrait{display:block;border-radius:12px;flex:0 0 auto;background:#0a111b}
+.portrait{display:block;border-radius:12px;flex:0 0 auto;background:#120b08;box-shadow:0 0 0 1px rgba(214,170,104,.16),0 4px 12px rgba(0,0,0,.32)}
 .portrait.sm{border-radius:9px}
 .gmark{display:inline-block;margin-left:3px;font-weight:800;font-size:.92em;line-height:1;vertical-align:baseline;letter-spacing:0;font-family:"Segoe UI Symbol","Arial Unicode MS",sans-serif}
 .gmark.gm{color:#5cb3ff;text-shadow:0 0 8px rgba(92,179,255,.4)}
@@ -8567,6 +8567,14 @@ function darken(hex, amt) {
   const r = clamp(Math.round(((n >> 16) & 255) * amt), 0, 255), g = clamp(Math.round(((n >> 8) & 255) * amt), 0, 255), b = clamp(Math.round((n & 255) * amt), 0, 255);
   return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }
+function mixHex(a, b, t) {
+  const pa = (a || "#888888").replace("#", ""), pb = (b || "#888888").replace("#", "");
+  const na = parseInt(pa.length === 3 ? pa.split("").map(c => c + c).join("") : pa, 16);
+  const nb = parseInt(pb.length === 3 ? pb.split("").map(c => c + c).join("") : pb, 16);
+  const k = clamp(Number(t) || 0, 0, 1);
+  const ch = sh => Math.round((((na >> sh) & 255) * (1 - k)) + (((nb >> sh) & 255) * k));
+  return `#${((1 << 24) + (ch(16) << 16) + (ch(8) << 8) + ch(0)).toString(16).slice(1)}`;
+}
 let _portraitSeq = 0;
 function genderOf(x) {
   if (!x) return "male";
@@ -8615,23 +8623,24 @@ function traitInfoBoxesHTML(x) {
 function portraitSVG(adv, size, extraCls) {
   const s = size || 56;
   const A = adv || {};
-  const c = (CLASSES[A.cls] || { color: "#c9a45d" }).color;
+  const c = mixHex((CLASSES[A.cls] || { color: "#c9a45d" }).color, "#5e3a22", 0.34);
   const race = RACES[A.race] ? A.race : "human";
   const R = RACES[race];
   const g = genderOf(A) === "female" ? "female" : "male";
   const isF = g === "female";
   const isLiz = race === "lizard", isDwarf = race === "dwarf", isElf = race === "elf", isBeast = race === "beast", isHalf = race === "halfling";
   const app = A.appearance || {};
-  const skin = app.skin || R.skin, hair = app.hair || R.hair, eye = app.eye || R.eye;
+  const rawSkin = app.skin || R.skin, rawHair = app.hair || R.hair, rawEye = app.eye || R.eye;
+  const skin = mixHex(rawSkin, "#e3ad7b", 0.10), hair = mixHex(rawHair, "#2b1a12", 0.16), eye = mixHex(rawEye, "#3a2417", 0.12);
   const skinSh = darken(skin, .82), hairSh = darken(hair, .72), hairHi = darken(hair, 1.24);
   const hairStyle = Math.max(0, Math.floor(Number(app.hairStyle) || 0));
   const face = Math.max(0, Math.floor(Number(app.face) || 0)) % 3;
   const mark = Math.max(0, Math.floor(Number(app.mark) || 0)) % 6;
   const cls = A.cls;
   const uidp = "pt" + (++_portraitSeq);
-  const gold = "#f0d48a";
+  const gold = "#efcf8a";
 
-  let bg = `<rect width="80" height="80" fill="url(#${uidp})"/><circle cx="40" cy="33" r="34" fill="${c}" opacity=".11"/><circle cx="63" cy="13" r="25" fill="${c}" opacity=".12"/><path d="M66 0 80 0 54 80 38 80Z" fill="#fff" opacity=".028"/>`;
+  let bg = `<rect width="80" height="80" fill="url(#${uidp})"/><ellipse cx="26" cy="25" rx="42" ry="38" fill="url(#${uidp}glow)"/><circle cx="40" cy="36" r="35" fill="${c}" opacity=".12"/><g fill="#ffc27a"><circle cx="13" cy="17" r="1.4" opacity=".38"/><circle cx="69" cy="21" r="1.1" opacity=".3"/><circle cx="63" cy="9" r=".8" opacity=".26"/><circle cx="20" cy="10" r=".7" opacity=".22"/><circle cx="72" cy="56" r="1.6" opacity=".16"/></g><path d="M66 0 80 0 54 80 38 80Z" fill="#ffd9a0" opacity=".035"/>`;
   if (cls === "mage" || cls === "priest" || cls === "paladin") bg += `<circle cx="40" cy="36" r="31" fill="none" stroke="${c}" stroke-width=".7" opacity=".22" stroke-dasharray="1.5 4.5"/><circle cx="40" cy="36" r="26" fill="none" stroke="${gold}" stroke-width=".4" opacity=".22"/>`;
   else if (cls === "bard" || cls === "druid") bg += `<g fill="${c}" opacity=".18"><circle cx="16" cy="18" r="1.2"/><circle cx="66" cy="26" r="1"/><circle cx="62" cy="58" r="1.3"/><circle cx="18" cy="50" r=".9"/></g>`;
   else if (cls === "lancer") bg += `<path d="M12 68 68 12" stroke="${c}" stroke-width="1" opacity=".18"/><path d="M22 60 62 20" stroke="${gold}" stroke-width=".5" opacity=".2"/>`;
@@ -8708,7 +8717,7 @@ function portraitSVG(adv, size, extraCls) {
   const rx = isDwarf ? 14.2 : isHalf ? 13.7 : isBeast ? 13.2 : isLiz ? 12.7 : (isF ? 12.2 : 13.05);
   const ry = isDwarf ? 14.7 : isHalf ? 14.3 : isLiz ? 15.2 : (isF ? 14.5 : 15.15);
   const headRx = rx + (face === 1 ? 0.35 : face === 2 && isF ? 0.45 : 0);
-  let faceSvg = `<ellipse cx="40" cy="35.2" rx="${headRx}" ry="${ry}" fill="${skin}"/>`;
+  let faceSvg = `<ellipse cx="40" cy="35.2" rx="${headRx}" ry="${ry}" fill="url(#${uidp}skin)"/>`;
   if (isLiz) faceSvg += `<path d="M31 40.5c-1 5.2 2.4 9.2 9 9.2s10-4 9-9.2c-2.8 1.8-5.4 2.6-9 2.6s-6.2-.8-9-2.6Z" fill="${darken(skin,.93)}" opacity=".85"/>`;
   faceSvg += `<ellipse cx="34.5" cy="29.5" rx="5.5" ry="2.4" fill="#fff" opacity=".07"/>`;
   if (!isLiz) faceSvg += `<path d="M30 44c2.4 3.4 6 5.4 10 5.4s7.6-2 10-5.4" fill="none" stroke="${skinSh}" stroke-width=".7" opacity=".35"/>`;
@@ -8794,15 +8803,19 @@ function portraitSVG(adv, size, extraCls) {
   else if (cls === "bard") headGear = `<path d="M27 25c-2-4-1-7 1-9 1 3 2 6 4 8Z" fill="${darken(c,.75)}"/><circle cx="29" cy="27" r="1.6" fill="${gold}"/>`;
 
   return `<svg class="portrait ${extraCls || ""}" width="${s}" height="${s}" viewBox="0 0 80 80" aria-hidden="true">
-    <defs><linearGradient id="${uidp}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${darken(c, .88)}"/><stop offset="1" stop-color="#0b1420"/></linearGradient><clipPath id="${uidp}c"><rect x="0" y="0" width="80" height="80" rx="14"/></clipPath></defs>
+    <defs><linearGradient id="${uidp}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2416"/><stop offset=".55" stop-color="#24150d"/><stop offset="1" stop-color="#0b0706"/></linearGradient><linearGradient id="${uidp}skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mixHex(skin, "#ffe1b8", .24)}"/><stop offset=".55" stop-color="${skin}"/><stop offset="1" stop-color="${mixHex(skin, "#6e3a25", .34)}"/></linearGradient><radialGradient id="${uidp}glow" cx=".3" cy=".28" r=".8"><stop offset="0" stop-color="#ffbe6e" stop-opacity=".46"/><stop offset=".5" stop-color="#c87632" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="${uidp}light" cx=".27" cy=".29" r=".8"><stop offset="0" stop-color="#ffe0a8" stop-opacity=".6"/><stop offset=".42" stop-color="#ffb86a" stop-opacity=".16"/><stop offset="1" stop-color="#160b07" stop-opacity=".24"/></radialGradient><radialGradient id="${uidp}vig" cx=".5" cy=".46" r=".74"><stop offset=".52" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#050302" stop-opacity=".66"/></radialGradient><filter id="${uidp}tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" type="saturate" values="0"/></filter><clipPath id="${uidp}c"><rect x="0" y="0" width="80" height="80" rx="14"/></clipPath></defs>
     <g clip-path="url(#${uidp}c)">
       ${bg}${back}${backHair}${crest}${body}
       <path d="M33.5 52h13v11h-13z" fill="${skinSh}"/>
       ${ears}
-      ${faceSvg}${markings}${eyesSvg}${brows}${nose}
+      ${faceSvg}<path d="M27.4 32c1.2-7 5.2-11.4 11-12.6" stroke="#ffe3b0" stroke-width=".9" fill="none" opacity=".38" stroke-linecap="round"/>${markings}${eyesSvg}${brows}${nose}
       ${frontHair}${beard}${mouth}${headGear}
       <path d="M31 67c3-4 6-5 9-5s6 1 9 5" fill="none" stroke="${c}" stroke-width="2" opacity=".8"/>
-      <rect x="0.5" y="0.5" width="79" height="79" rx="13.5" fill="none" stroke="rgba(255,255,255,.12)"/>
+      <rect width="80" height="80" fill="url(#${uidp}light)" style="mix-blend-mode:soft-light"/>
+      <path d="M9 65c2-9 7-15 15-19" stroke="#ffd39a" stroke-width="1.1" fill="none" opacity=".2" stroke-linecap="round"/>
+      <rect width="80" height="80" fill="url(#${uidp}vig)"/>
+      <rect width="80" height="80" filter="url(#${uidp}tex)" opacity=".1" style="mix-blend-mode:overlay"/>
+      <rect x="0.5" y="0.5" width="79" height="79" rx="13.5" fill="none" stroke="rgba(232,196,124,.28)"/>
     </g>
   </svg>`;
 }
@@ -9878,7 +9891,7 @@ function pageEquipment() {
   const invTotal = invSellable.reduce((n, it) => n + sellPriceOf(it), 0);
   const inv = state.inventory.length ? `<div class="inv-grid">${state.inventory.slice().reverse().map(it => { const sp = sellPriceOf(it); const r = itemRankOf(it); return `<div class="inv-item${r.rare ? " rare" : ""}"><div class="row" style="gap:6px;flex-wrap:wrap"><b class="${r.rare ? "rare-name" : ""}">${esc(it.name)}</b>${it.basic ? '<span class="badge badge-muted">支給品</span>' : `${itemRankBadgeHTML(it)}${itemStarsHTML(it)}`}</div><div class="xs muted mt4">${SLOT_NAMES[it.slot]}・${esc(itemDesc(it))}</div><div class="row" style="margin-top:7px;gap:6px;align-items:center">${sp ? `<span class="xs gold">売却 ${fmt(sp)}G</span>` : ""}<button class="btn btn-sm ${sp ? "" : "btn-subtle"}" style="margin-left:auto" data-action="sell_item" data-uid="${it.uid}" ${sp ? "" : "disabled"}>${sp ? "売る" : "売却不可"}</button></div></div>`; }).join("")}</div>` : `<div class="small muted">装備庫の在庫は空です。上の装備庫で買うか、迷宮で宝を探しましょう。装備は冒険者詳細や「最強装備」ボタンから着け替えできます。</div>`;
   return `<div class="page">
-    <div class="page-head"><div><h2>装備庫</h2><p>装備を購入・仕入れて在庫に保管し、冒険者に装備させます。購入した装備は在庫に入り、この画面の「最強装備」ボタンや冒険者詳細（冒険者タブ→人物を選ぶ）から装備できます。装備にはノーマル〜レジェンドのランクと☆（装備レベル）があり、☆が多い装備ほどドロップしにくくなります。レアは金色、上位ランクはより豪華な色で表示されます。不要な装備は購入価格の半額（5G単位）、支給品は5Gで売却できます。</p></div><div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button><button class="btn" data-action="nav" data-tab="facilities">${icon("hammer", 15)}施設管理へ</button></div></div>
+    <div class="page-head"><div><h2>装備庫</h2><p>装備を購入・仕入れて在庫に保管し、冒険者に装備させます。購入した装備は在庫に入り、この画面の「最強装備」ボタンや冒険者詳細（冒険者タブ→人物を選ぶ）から装備できます。装備にはノーマル〜レジェンドのランクと☆（装備レベル）があり、☆が多い装備ほどドロップしにくくなります。レアは金色、上位ランクはより豪華な色で表示されます。不要な装備は購入価格の半額（5G単位）、支給品は5Gで売却できます。</p></div><div class="head-actions"><button class="btn" data-action="auto_equip">${icon("gem", 15)}最強装備</button><button class="btn" data-action="ask_sell_all" ${invSellable.length ? "" : "disabled"} title="装備中以外の在庫をすべて売却します">${icon("coins", 15)}装備中以外を全部売る${invSellable.length ? `（${fmt(invTotal)}G）` : ""}</button><button class="btn btn-primary" data-action="go_prep">${icon("compass", 15)}遠征準備へ</button><button class="btn" data-action="nav" data-tab="facilities">${icon("hammer", 15)}施設管理へ</button></div></div>
     <section class="card">
       <div class="card-head"><h3>${icon("store", 16)} 装備庫</h3><button class="btn btn-sm" style="margin-left:auto" data-action="refresh_shop" ${state.gold < 40 ? "disabled" : ""}>${icon("refresh", 13)}仕入れ 40G</button></div>
       <div class="small muted">所持金 ${fmt(state.gold)}G・本日の入荷 ${state.shop.length}点。ギルドのリーグ層に応じた品が並びます。</div>
@@ -10496,6 +10509,8 @@ function reportModalHTML(rep) {
   const downed = rep.downedSurvivors.map(d => `<div class="alert-strip" style="margin-top:8px">${icon("heart", 15)}<div>${esc(d.text)}</div></div>`).join("");
   const injuries = (rep.injuries || []).map(x => { const txt = typeof x === "string" ? x : (x && x.text) || ""; return txt ? `<div class="alert-strip" style="margin-top:8px">${icon("heart", 15)}<div>${esc(txt)}</div></div>` : ""; }).join("");
   const rooms = rep.rooms.map((r, i) => roomLogHTML(r, i)).join("");
+  const repSellable = state.inventory.filter(it => sellPriceOf(it) > 0);
+  const repSellTotal = repSellable.reduce((n, it) => n + sellPriceOf(it), 0);
   const seHTML = se ? `<div class="report-section"><h4>${icon("flag", 14)} シーズン終了 ― ${seasonName(se.oldSeason)}シーズン ${esc(se.divName)}</h4>
       <div class="report-banner ${se.promoted || se.playerChampion ? "win" : se.demoted ? "lose" : ""}">
         <div class="eyebrow">最終成績</div><div class="score">${se.rank}<small>位</small> / 8</div>
@@ -10526,7 +10541,7 @@ function reportModalHTML(rep) {
     ${matchHTML}
     ${rep.finance ? specialOfferingHTML(rep.finance) : ""}
     ${rep.finance ? tavernEventHTML(rep.finance) : ""}
-    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn btn-primary btn-lg report-close-top" data-action="close_modal">${icon("x", 17)}閉じる</button></div>
+    <div class="row wrap report-top-actions" style="justify-content:flex-end;margin-top:12px;gap:8px;align-items:center"><button class="btn" data-action="auto_equip" title="所持している装備で最も強い装備に整えます">${icon("gem", 15)}最強装備</button><button class="btn" data-action="ask_sell_all" ${repSellable.length ? "" : "disabled"} title="装備中以外の在庫をすべて売却します">${icon("coins", 15)}装備中以外を全部売る${repSellable.length ? `（${fmt(repSellTotal)}G）` : ""}</button><button class="btn btn-primary btn-lg report-close-top" data-action="close_modal">${icon("x", 17)}閉じる</button></div>
     <div class="stat-grid mt8" style="grid-template-columns:repeat(4,1fr)">
       <div class="stat-tile"><div class="label">${icon("coins", 12)} 獲得ゴールド</div><div class="value gold">${signed(rep.rewards.gold)}<small>G</small></div></div>
       <div class="stat-tile"><div class="label">${icon("star", 12)} 経験値（各）</div><div class="value">${fmt(rep.rewards.xpEach)}</div></div>
@@ -10895,7 +10910,13 @@ const TH_ENV_LOOK = {
 };
 function thDrawBackground(c) {
   const W = th.W, H = th.H, groundY = th.groundY, env = th.env;
-  const L = TH_ENV_LOOK[env] || TH_ENV_LOOK.dark;
+  const raw = TH_ENV_LOOK[env] || TH_ENV_LOOK.dark;
+  // warm torch-lit palette: blend every dungeon's colors toward amber and deep brown
+  const L = {
+    top: mixHex(raw.top, "#1c0e08", 0.62), mid: mixHex(raw.mid, "#4a2a16", 0.5),
+    glow: mixHex(raw.glow, "#ffb45c", 0.7), stone: mixHex(raw.stone, "#3a2416", 0.52),
+    stoneHi: mixHex(raw.stoneHi, "#b07a48", 0.42), floor: mixHex(raw.floor, "#1a0f09", 0.6), mote: mixHex(raw.mote, "#ffd08a", 0.64)
+  };
   const mt = th.clock / 1000;
   const g = c.createLinearGradient(0, 0, 0, groundY);
   g.addColorStop(0, L.top); g.addColorStop(0.6, L.mid); g.addColorStop(1, darken(L.mid, 0.62));
@@ -10932,12 +10953,31 @@ function thDrawBackground(c) {
     c.fillStyle = hexA(L.stoneHi, 0.42); c.fillRect(x - pw / 2, py, pw * 0.2, groundY - py);
     c.fillStyle = hexA(L.stone, 0.96); c.fillRect(x - pw * 0.72, py, pw * 1.44, 9 * th.s); c.fillRect(x - pw * 0.72, groundY - 11 * th.s, pw * 1.44, 11 * th.s);
     const fy = groundY * 0.44, fl = 0.75 + Math.sin(mt * 9 + px * 40) * 0.16 + Math.sin(mt * 23 + px * 11) * 0.07;
-    const tg = c.createRadialGradient(x, fy, 2, x, fy, 125 * th.s * fl);
-    tg.addColorStop(0, hexA(L.glow, 0.48)); tg.addColorStop(0.4, hexA(L.glow, 0.15)); tg.addColorStop(1, hexA(L.glow, 0));
-    c.fillStyle = tg; c.fillRect(x - 140 * th.s, fy - 140 * th.s, 280 * th.s, 280 * th.s);
+    const tg = c.createRadialGradient(x, fy, 2, x, fy, 160 * th.s * fl);
+    tg.addColorStop(0, "rgba(255,214,138,.56)"); tg.addColorStop(0.32, "rgba(255,164,74,.24)"); tg.addColorStop(0.7, "rgba(190,98,40,.08)"); tg.addColorStop(1, "rgba(120,60,24,0)");
+    c.fillStyle = tg; c.fillRect(x - 180 * th.s, fy - 180 * th.s, 360 * th.s, 360 * th.s);
     c.fillStyle = "#22150f"; c.fillRect(x - 2.5 * th.s, fy, 5 * th.s, 24 * th.s);
+    c.fillStyle = "#4a2e1a"; c.fillRect(x - 6 * th.s, fy - 1 * th.s, 12 * th.s, 3.5 * th.s);
     thEllipse(c, x, fy - 5 * th.s, 6.5 * th.s * fl, 11 * th.s * fl, "#ffd27a");
     thEllipse(c, x, fy - 3 * th.s, 3 * th.s * fl, 6 * th.s * fl, "#fff4c9");
+    // warm pool on the floor below each torch
+    c.save(); c.globalCompositeOperation = "lighter";
+    const pool = c.createRadialGradient(x, groundY + 18 * th.s, 4, x, groundY + 18 * th.s, 150 * th.s * fl);
+    pool.addColorStop(0, "rgba(255,158,72,.16)"); pool.addColorStop(1, "rgba(255,140,60,0)");
+    c.fillStyle = pool; c.beginPath(); c.ellipse(x, groundY + 18 * th.s, 150 * th.s * fl, 44 * th.s, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  // wall sconces between the pillars for fuller torchlight
+  const sconceXs = [0.275, 0.725];
+  for (const px of sconceXs) {
+    const x = px * W, fy = groundY * 0.34, fl = 0.78 + Math.sin(mt * 8 + px * 31) * 0.14 + Math.sin(mt * 21 + px * 7) * 0.07;
+    const sg = c.createRadialGradient(x, fy, 2, x, fy, 135 * th.s * fl);
+    sg.addColorStop(0, "rgba(255,220,150,.42)"); sg.addColorStop(0.35, "rgba(255,160,72,.18)"); sg.addColorStop(1, "rgba(140,70,30,0)");
+    c.fillStyle = sg; c.fillRect(x - 150 * th.s, fy - 150 * th.s, 300 * th.s, 300 * th.s);
+    c.fillStyle = "#1c120c"; c.fillRect(x - 5 * th.s, fy - 2 * th.s, 10 * th.s, 5 * th.s);
+    c.fillStyle = "#6b4326"; c.beginPath(); c.moveTo(x - 7 * th.s, fy); c.lineTo(x + 7 * th.s, fy); c.lineTo(x + 3 * th.s, fy + 9 * th.s); c.lineTo(x - 3 * th.s, fy + 9 * th.s); c.closePath(); c.fill();
+    thEllipse(c, x, fy - 5 * th.s, 4.8 * th.s * fl, 8 * th.s * fl, "#ffca70");
+    thEllipse(c, x, fy - 3.5 * th.s, 2.2 * th.s * fl, 4.5 * th.s * fl, "#fff2c2");
   }
 
   // floor
@@ -10952,10 +10992,23 @@ function thDrawBackground(c) {
   }
   for (let j = 1; j <= 5; j++) { const y = groundY + Math.pow(j / 5, 1.8) * (H - groundY); c.globalAlpha = 0.36; c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
   c.restore();
-  // horizon mist
+  // horizon mist (warm haze)
   const fog = c.createLinearGradient(0, groundY - 64 * th.s, 0, groundY + 34 * th.s);
-  fog.addColorStop(0, hexA(L.glow, 0)); fog.addColorStop(0.68, hexA(L.glow, 0.15)); fog.addColorStop(1, hexA(L.glow, 0));
+  fog.addColorStop(0, "rgba(255,170,90,0)"); fog.addColorStop(0.68, "rgba(255,178,102,.18)"); fog.addColorStop(1, "rgba(255,170,90,0)");
   c.fillStyle = fog; c.fillRect(0, groundY - 64 * th.s, W, 98 * th.s);
+
+  // overall flickering torch wash over the whole chamber
+  c.save(); c.globalCompositeOperation = "lighter";
+  const wash = c.createLinearGradient(0, 0, 0, H);
+  wash.addColorStop(0, "rgba(255,150,68,.04)"); wash.addColorStop(0.55, "rgba(255,160,78,.09)"); wash.addColorStop(1, "rgba(120,56,24,.05)");
+  c.fillStyle = wash; c.fillRect(0, 0, W, H);
+  for (const px of [0.05, 0.275, 0.5, 0.725, 0.95]) {
+    const fl = 0.86 + Math.sin(mt * 7.3 + px * 53) * 0.1 + Math.sin(mt * 19 + px * 17) * 0.04;
+    const gg = c.createRadialGradient(px * W, groundY * 0.4, 10 * th.s, px * W, groundY * 0.4, 330 * th.s * fl);
+    gg.addColorStop(0, "rgba(255,156,70,.11)"); gg.addColorStop(0.55, "rgba(230,120,50,.05)"); gg.addColorStop(1, "rgba(160,80,36,0)");
+    c.fillStyle = gg; c.fillRect(px * W - 350 * th.s, groundY * 0.4 - 340 * th.s, 700 * th.s, 680 * th.s);
+  }
+  c.restore();
 
   // ambient motes
   const moteCol = L.mote;
@@ -10971,9 +11024,22 @@ function thDrawBackground(c) {
     if (env === "heat" || env === "mana") { thCircle(c, x, y, rad * 2.8, hexA(moteCol, a * 0.22)); }
     thCircle(c, x, y, rad, hexA(moteCol, a));
   }
-  // vignette
+  // drifting embers near the torches
+  const emberXs = [0.05, 0.275, 0.5, 0.725, 0.95];
+  for (let i = 0; i < 22; i++) {
+    const r1 = thHash(i * 5.3 + 11), r2 = thHash(i * 2.7 + 19), r3 = thHash(i * 9.1 + 3);
+    const bx = emberXs[i % emberXs.length] * W + Math.sin(mt * (1.1 + r2) + i * 2.1) * (22 + r3 * 26) * th.s;
+    const baseY = groundY * (0.34 + (i % 3) * 0.06);
+    const p = ((mt * (0.18 + r1 * 0.16) + r3) % 1);
+    const y = baseY - p * 150 * th.s;
+    const a = Math.max(0, (0.75 - p) * (0.55 + 0.35 * Math.sin(mt * 9 + i * 1.7)));
+    const rad = (1.1 + r2 * 1.8) * th.s * (1 - p * 0.4);
+    thCircle(c, bx, y, rad * 2.6, hexA("#ff8a3c", a * 0.25));
+    thCircle(c, bx, y, rad, hexA("#ffd08a", a));
+  }
+  // warm vignette
   const vg = c.createRadialGradient(W / 2, groundY * 0.55, Math.min(W, H) * 0.22, W / 2, groundY * 0.55, Math.max(W, H) * 0.78);
-  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.62)");
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(15,7,3,.68)");
   c.fillStyle = vg; c.fillRect(0, 0, W, H);
 }
 
@@ -11389,7 +11455,8 @@ const TH_METAL = "#c7d0dc", TH_METAL_D = "#7c879b", TH_GOLD = "#efd08a", TH_LEAT
 
 function thHeroLook(a) {
   const C = CLASSES[a.cls] || CLASSES.warrior, R = RACES[a.race] || RACES.human;
-  return { C, R, col: C.color, dark: darken(C.color, 0.55), deep: darken(C.color, 0.36), skin: R.skin, hair: R.hair };
+  const col = mixHex(C.color, "#6b4223", 0.32);
+  return { C, R, col, dark: darken(col, 0.5), deep: mixHex(C.color, "#24130c", 0.62), skin: mixHex(R.skin, "#e2a877", 0.12), hair: mixHex(R.hair, "#2a1710", 0.16) };
 }
 
 /* feet at (x,y); s = pixels per design unit (design height ≈ 112) */
@@ -11415,28 +11482,44 @@ function thDrawHero(c, a, x, y, s, t) {
     gg.addColorStop(0, hexA(gc, ga)); gg.addColorStop(1, hexA(gc, 0));
     c.fillStyle = gg; c.beginPath(); c.arc(30, -80 + bob, gr, 0, Math.PI * 2); c.fill();
   }
-  // cape
+  // cape (warm lit edge, deep shadow fold)
   if (["knight", "paladin", "mage", "priest", "bard", "druid", "guardian"].includes(cls)) {
-    c.fillStyle = L.deep;
+    const cg = c.createLinearGradient(-30, -60 + bob, 2, -14);
+    cg.addColorStop(0, mixHex(L.col, "#ffd69c", 0.28)); cg.addColorStop(0.45, L.deep); cg.addColorStop(1, "#140b08");
+    c.fillStyle = cg;
     c.beginPath(); c.moveTo(-12, -64 + bob); c.quadraticCurveTo(-31, -46, -27, -12); c.lineTo(-5, -17); c.lineTo(3, -60 + bob); c.closePath(); c.fill();
-    c.strokeStyle = hexA("#000", 0.25); c.lineWidth = 1.5; c.stroke();
+    c.strokeStyle = hexA("#0a0504", 0.42); c.lineWidth = 1.5; c.stroke();
+    c.strokeStyle = hexA("#ffd39a", 0.26); c.lineWidth = 1.1; c.beginPath(); c.moveTo(-13, -62 + bob); c.quadraticCurveTo(-29, -45, -26, -15); c.stroke();
   }
   // legs & boots
-  c.fillStyle = "#3d2c25"; rr(c, -13, -25, 11, 25, 4); c.fill(); rr(c, 2, -25, 11, 25, 4); c.fill();
-  c.fillStyle = "#221915"; rr(c, -15, -9, 14, 9, 3); c.fill(); rr(c, 1, -9, 15, 9, 3); c.fill();
-  // torso
-  c.fillStyle = col; rr(c, -17, -67 + bob, 34, 45, 10); c.fill();
-  c.strokeStyle = L.dark; c.lineWidth = 2; rr(c, -17, -67 + bob, 34, 45, 10); c.stroke();
-  c.fillStyle = "rgba(255,255,255,.13)"; rr(c, -14, -63 + bob, 11, 30, 6); c.fill();
+  const legG = c.createLinearGradient(-14, 0, 14, 0); legG.addColorStop(0, "#6a4a35"); legG.addColorStop(0.5, "#3d2c25"); legG.addColorStop(1, "#1d1410");
+  c.fillStyle = legG; rr(c, -13, -25, 11, 25, 4); c.fill(); rr(c, 2, -25, 11, 25, 4); c.fill();
+  const bootG = c.createLinearGradient(-15, 0, 16, 0); bootG.addColorStop(0, "#4a3323"); bootG.addColorStop(0.55, "#2a1c15"); bootG.addColorStop(1, "#140d0a");
+  c.fillStyle = bootG; rr(c, -15, -9, 14, 9, 3); c.fill(); rr(c, 1, -9, 15, 9, 3); c.fill();
+  c.strokeStyle = hexA("#d9a86a", 0.3); c.lineWidth = 1; c.beginPath(); c.moveTo(-14, -8.5); c.lineTo(-2, -8.5); c.moveTo(2, -8.5); c.lineTo(15, -8.5); c.stroke();
+  // torso (painterly warm-to-shadow gradient)
+  const tg = c.createLinearGradient(-18, -66 + bob, 18, -20 + bob);
+  tg.addColorStop(0, mixHex(col, "#ffe0a8", 0.38)); tg.addColorStop(0.42, col); tg.addColorStop(0.78, L.dark); tg.addColorStop(1, "#1a0e0a");
+  c.fillStyle = tg; rr(c, -17, -67 + bob, 34, 45, 10); c.fill();
+  c.strokeStyle = hexA("#160c08", 0.72); c.lineWidth = 2; rr(c, -17, -67 + bob, 34, 45, 10); c.stroke();
+  c.strokeStyle = hexA("#ffd9a0", 0.34); c.lineWidth = 1.3; c.beginPath(); c.moveTo(-14.5, -63 + bob); c.quadraticCurveTo(-17, -47, -14.5, -29 + bob); c.stroke();
+  c.strokeStyle = hexA("#090504", 0.32); c.lineWidth = 1.7; c.beginPath(); c.moveTo(14.5, -62 + bob); c.quadraticCurveTo(17, -46, 14.5, -27 + bob); c.stroke();
+  c.fillStyle = "rgba(255,230,190,.16)"; rr(c, -14, -63 + bob, 9, 30, 6); c.fill();
   // belt
-  c.fillStyle = "#38271c"; c.fillRect(-17, -33 + bob, 34, 6);
+  const blg = c.createLinearGradient(-17, 0, 17, 0); blg.addColorStop(0, "#6b4a30"); blg.addColorStop(0.5, "#3c281b"); blg.addColorStop(1, "#1c110b");
+  c.fillStyle = blg; c.fillRect(-17, -33 + bob, 34, 6);
   c.fillStyle = TH_GOLD; rr(c, -4, -34.5 + bob, 8, 8.5, 2); c.fill();
   // small collar / emblem
   if (["knight", "paladin", "guardian", "lancer"].includes(cls)) { c.fillStyle = TH_METAL; rr(c, -16, -67 + bob, 32, 10, 5); c.fill(); c.fillStyle = hexA("#000", 0.2); rr(c, -16, -60 + bob, 32, 3, 1.5); c.fill(); }
   else { c.fillStyle = L.dark; c.beginPath(); c.moveTo(-10, -67 + bob); c.lineTo(0, -59 + bob); c.lineTo(10, -67 + bob); c.closePath(); c.fill(); }
   // shoulder pads
-  c.fillStyle = L.dark; c.beginPath(); c.arc(-15, -61 + bob, 8.5, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(15, -61 + bob, 8.5, 0, Math.PI * 2); c.fill();
-  c.fillStyle = "rgba(255,255,255,.14)"; c.beginPath(); c.arc(-17, -63 + bob, 4, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(13, -63 + bob, 4, 0, Math.PI * 2); c.fill();
+  for (const sx of [-15, 15]) {
+    const sg = c.createRadialGradient(sx - 2, -64 + bob, 1, sx, -61 + bob, 9.5);
+    sg.addColorStop(0, mixHex(L.dark, "#ffe0a8", 0.45)); sg.addColorStop(0.55, L.dark); sg.addColorStop(1, "#1a0d08");
+    c.fillStyle = sg; c.beginPath(); c.arc(sx, -61 + bob, 8.5, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = hexA("#0c0605", 0.55); c.lineWidth = 1.3; c.stroke();
+  }
+  c.fillStyle = "rgba(255,235,200,.2)"; c.beginPath(); c.arc(-17, -63 + bob, 3.4, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(13, -63 + bob, 3.4, 0, Math.PI * 2); c.fill();
 
   // ---- weapon / offhand (held in front, right side) ----
   const wa = swing * 0.7 + cast * 0.5;
@@ -11513,7 +11596,10 @@ function thDrawHero(c, a, x, y, s, t) {
   // hoods / back hair
   if (cls === "ranger") { c.fillStyle = "#4f7d58"; c.beginPath(); c.arc(0, hy - 1, 17.5, Math.PI * 0.86, Math.PI * 2.14); c.fill(); }
   if (cls === "druid") { c.fillStyle = darken(col, 0.72); c.beginPath(); c.arc(0, hy - 2, 17, Math.PI * 0.82, Math.PI * 2.18); c.fill(); }
-  c.fillStyle = L.skin; c.beginPath(); c.arc(0, hy, 14, 0, Math.PI * 2); c.fill();
+  const fg = c.createRadialGradient(-5, hy - 5, 2, 0, hy + 1, 17);
+  fg.addColorStop(0, mixHex(L.skin, "#ffe4ba", 0.3)); fg.addColorStop(0.52, L.skin); fg.addColorStop(1, mixHex(L.skin, "#5e3220", 0.42));
+  c.fillStyle = fg; c.beginPath(); c.arc(0, hy, 14, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = hexA("#ffd9a0", 0.28); c.lineWidth = 1.1; c.beginPath(); c.arc(0, hy, 13.4, Math.PI * 0.95, Math.PI * 1.55); c.stroke();
   // ears for elves / beast
   if (a.race === "elf") { thPoly(c, [[-13, hy - 1], [-22, hy - 8], [-12, hy + 3]], L.skin); }
   if (a.race === "beast") { thPoly(c, [[-12, hy - 9], [-13, hy - 23], [-3, hy - 13]], L.hair); thPoly(c, [[4, hy - 13], [12, hy - 23], [13, hy - 8]], L.hair); }
@@ -11576,6 +11662,13 @@ function thDrawHero(c, a, x, y, s, t) {
     c.strokeStyle = "rgba(70,40,30,.55)"; c.lineWidth = 1.3; c.beginPath(); c.arc(6.8, hy + 6, 2.6, 0.25, Math.PI - 0.25); c.stroke();
   }
 
+  // painterly edge shading
+  c.save();
+  c.globalCompositeOperation = "soft-light";
+  const rimG = c.createLinearGradient(-30, 0, 28, 0);
+  rimG.addColorStop(0, "rgba(255,206,138,.34)"); rimG.addColorStop(0.45, "rgba(255,190,110,.04)"); rimG.addColorStop(1, "rgba(10,6,4,.38)");
+  c.fillStyle = rimG; c.beginPath(); c.ellipse(0, -48 + bob, 28, 46, 0, 0, Math.PI * 2); c.fill();
+  c.restore();
   // hit flash silhouette
   if ((a.flash || 0) > 0.02) {
     c.globalAlpha = Math.min(1, a.flash) * 0.72; c.fillStyle = "#ffffff";
@@ -11654,7 +11747,15 @@ const TH_FOE_LOOK = {
   demonwarden: { body: "#3a2c44", dark: "#17101f", accent: "#b07cff", eye: "#ff5a4a", glow: "#c04aff" },
   demonmage: { body: "#3a2048", dark: "#170c22", accent: "#e0a050", eye: "#ff5a7a", glow: "#c06aff" }
 };
-function thFoeLook(v) { return TH_FOE_LOOK[v] || TH_FOE_LOOK.wolf; }
+const _TH_FOE_GRADED = {};
+function thFoeLook(v) {
+  const key = TH_FOE_LOOK[v] ? v : "wolf";
+  if (!_TH_FOE_GRADED[key]) {
+    const raw = TH_FOE_LOOK[key];
+    _TH_FOE_GRADED[key] = { body: mixHex(raw.body, "#6a3d22", 0.2), dark: mixHex(raw.dark, "#1c100a", 0.24), accent: mixHex(raw.accent, "#ffc27a", 0.12), eye: raw.eye, glow: raw.glow };
+  }
+  return _TH_FOE_GRADED[key];
+}
 function thGlow(c, x, y, r, col, a) { const g = c.createRadialGradient(x, y, 1, x, y, r); g.addColorStop(0, hexA(col, a)); g.addColorStop(1, hexA(col, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
 
 const TH_FOE_ART = {
@@ -11952,7 +12053,10 @@ function thDrawFoe(c, a, x, y, s, t) {
   }
   c.translate(x, y - dead * 10 * s); c.scale(s * (a.scale || 1) * (1 - dead * 0.25), s * (a.scale || 1) * (1 - dead * 0.25)); c.rotate(dead * 0.3); c.scale(-1, 1);
   const fn = TH_FOE_ART[a.fam] || TH_FOE_ART.beast;
+  // warm painterly grade for every creature
+  if ("filter" in c) c.filter = "saturate(.82) contrast(1.06) sepia(.10) brightness(.97)";
   fn(c, a, a.variant, t);
+  if ("filter" in c) c.filter = "none";
   if ((a.flash || 0) > 0.02) {
     c.globalCompositeOperation = "lighter";
     const fy = -(a.top || 80) * 0.52, fr = (a.barW || 40) * 1.05;
@@ -14103,7 +14207,11 @@ function handleClick(e) {
       break;
     }
     case "go_prep": closeModal(); view.tab = "prep"; if (state) syncPrep(); render({ top: true }); break;
-    case "close_modal": { const m = view.modal; closeModal(); finishModalClose(m); break; }
+    case "close_modal": {
+      const m = view.modal;
+      if (m && m.type === "confirm" && m.args && m.args.back === "report") { view.modal = { type: "report" }; refreshModal(); break; }
+      closeModal(); finishModalClose(m); break;
+    }
     case "weekly_event_choice": {
       const m = view.modal;
       if (!m || m.type !== "weeklyEvent") break;
@@ -14205,7 +14313,11 @@ function handleClick(e) {
         fireAdv(m.args.id);
         if (state) { render(); if (getAdv(m.args.id)) showAdvModal(m.args.id); }
       } else if (m.action === "reset") doResetToStart();
-      else if (m.action === "sell_all") { sellAllInventory(); closeModal(); afterStateChange(); }
+      else if (m.action === "sell_all") {
+      sellAllInventory();
+      if (m.args && m.args.back === "report") { view.modal = { type: "report" }; afterStateChange(); }
+      else { closeModal(); afterStateChange(); }
+    }
       else if (m.action === "dismiss_sensei") { dismissInstructor(m.args.id); afterStateChange(); }
       else if (m.action === "rest") {
         const rep = restWeek();
@@ -14316,7 +14428,7 @@ function handleClick(e) {
       const sellable = state.inventory.filter(it => sellPriceOf(it) > 0);
       if (!sellable.length) { showToast("売却できる装備がありません", "info"); break; }
       const total = sellable.reduce((n, it) => n + sellPriceOf(it), 0);
-      askConfirm("装備中以外を全部売る", `装備庫の在庫 <b>${sellable.length}点</b> を合計 <b class="gold">${fmt(total)}G</b> で売却します。売却価格は購入価格の半額（5G単位）、支給品は5Gです。この操作は取り消せません。`, "すべて売る", "sell_all", {}, true);
+      askConfirm("装備中以外を全部売る", `装備庫の在庫 <b>${sellable.length}点</b> を合計 <b class="gold">${fmt(total)}G</b> で売却します。売却価格は購入価格の半額（5G単位）、支給品は5Gです。この操作は取り消せません。`, "すべて売る", "sell_all", view.modal && view.modal.type === "report" ? { back: "report" } : {}, true);
       break;
     }
     case "upgrade_facility": upgradeFacility(id); afterStateChange(); break;
