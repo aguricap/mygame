@@ -3507,6 +3507,8 @@ function effectiveStats(adv) {
     out.mag = Math.max(1, Math.round(out.mag * 0.85));
     out.agi = Math.max(1, Math.round(out.agi * 0.9));
   }
+  /* 魔術師クラスの魔法ステータスを全体で10%強化 */
+  if (adv.cls === "mage") out.mag = Math.round((out.mag || 0) * 1.1);
   return out;
 }
 function combatRating(adv) {
@@ -3749,12 +3751,64 @@ function rollPotential(bonus) {
   return clamp(p + (bonus || 0), 1.05, 1.95);
 }
 const BACKGROUNDS = {
-  tank: ["辺境の自警団で村を守っていた", "没落騎士の家に生まれ、剣を糧に生きる", "迷宮で家族を失い、守る力を求めた", "神殿の衛士として長く勤めた"],
-  dps: ["腕利きの傭兵団で揉まれてきた", "森の狩人に育てられ、弓と罠を学んだ", "王立学院に学んだが、実戦に憧れて旅立った", "路上で身につけた喧嘩術を武器に変えた"],
-  support: ["田舎の寺院で傷ついた旅人を看てきた", "吟遊詩人として各地の英雄譚を集めて歩いた", "薬草師の祖母に自然の理を学んだ", "孤児院を支えるため、祈りと癒やしの道へ進んだ"]
+  tank: [
+    "辺境の自警団で村を守っていたが、仲間を失った悔いから、盾を手に前線へ立つ覚悟を決めた。",
+    "没落騎士の家に生まれ、剣を糧に生きる道を選んだが、守るべきもののために鎧を纏う。",
+    "迷宮で家族を失った過去を持ち、同じ悲劇を繰り返さぬよう、最前線で仲間を庇い続ける。",
+    "神殿の衛士として長く勤め、聖騎士の教えとともに、傷ついた者を守る術を身につけた。",
+    "炭鉱の町で坑道の崩落から仲間を救い出した経験から、危険を顧みず人を守る盾役を志した。",
+    "没落した騎士団の寄宿舎で育ち、古びた紋章と父の形見の盾を掲げて、家名の再興を誓っている。",
+    "辺境の関所で護衛を務め、旅人と積荷を盗賊から守り抜くうちに、体で覚えた守りの技を磨いた。",
+    "冒険者に憧れる農家の長男として育ったが、村を襲った魔物から家族を守ったことで才が開花した。",
+    "王都の闘技場で観客を魅了した元剣闘士。華やかな戦いよりも、仲間を生かす堅実な守りを好む。",
+    "船乗りの父とともに荒波を越え、海賊から船を守るうちに、揺れる甲板でも崩れない足腰を得た。",
+    "見習い鍛冶として武具を打つ傍ら、自ら打った鎧で鉱山の魔物に立ち向かい、守ることの重みを知った。",
+    "孤児院を出て傭兵団へ入り、弱小兵ながら仲間を庇い続けてきた。その背中は今も子らの憧れだ。"
+  ],
+  dps: [
+    "腕利きの傭兵団で揉まれてきたが、実力だけを信じる日々に別れを告げ、己の剣道を極めんと旅立った。",
+    "森の狩人に育てられ、弓と罠を学んだ。森の恵みに感謝しつつ、魔物の気配を読む鋭い勘を持つ。",
+    "王立学院に学んだが、実戦に憧れて旅立った。座学で学んだ魔術理論を、冒険者の戦いで確かめている。",
+    "路上で身につけた喧嘩術を武器に変え、どんな劣勢でも一瞬の隙を突くしたたかさと度胸を備えている。",
+    "辺境の村を襲った魔物に兄を奪われ、復讐のためではなく同じ悲しみを生まないため、剣を振るっている。",
+    "没落貴族の次男として育ち、家に伝わる戦技を守りながら、己の腕ひとつで名を上げようと旅立った。",
+    "旅芸人の一座で育ち、観客を沸かせる曲芸と短剣さばきを磨いてきた。人を楽しませる戦いぶりが持ち味。",
+    "砂漠の交易路を守る護衛として働き、灼熱のなかで盗賊や魔獣と渡り合ううちに、鋭い反射神経を得た。",
+    "見習い騎士として城に仕えたが、決まり事の多い日々に飽き、自由に剣を振るえる冒険者の道を選んだ。",
+    "鉱山の町で育ち、坑道に現れる魔物を退治する父の背中を追って、重い一撃を叩き込む戦い方を学んだ。",
+    "人里離れた山寺で武術を学び、師の教えを胸に、自らの強さを確かめるため諸国を巡っている。",
+    "元は港町の用心棒。酒場の喧嘩から海賊退治までこなし、荒事のなかで仲間を守る胆力と決断力を磨いた。"
+  ],
+  support: [
+    "田舎の寺院で傷ついた旅人を看てきた。祈りと包帯の巻き方を覚え、いつしか癒やしを天職と思うようになった。",
+    "吟遊詩人として各地の英雄譚を集めて歩き、歌と語りで傷ついた心を癒やす力に目覚めた。",
+    "薬草師の祖母に自然の理を学び、森や野原で薬草を見分ける知識と、傷を治す手際を身につけた。",
+    "孤児院を支えるため、祈りと癒やしの道へ進んだ。苦しい暮らしのなかで、人の痛みに寄り添う優しさが育った。",
+    "神殿の見習いとして奉仕するうち、戦場で倒れた騎士を救った経験から、冒険者たちを支える決意を固めた。",
+    "旅の一座で踊り子として各地を巡り、人々の緊張をほぐす笑顔と、仲間の士気を高める歌声を身につけた。",
+    "没落した薬師の家に生まれ、先祖の医術書を頼りに独学で治療術を学び、実地で腕を磨いてきた。",
+    "王立学院で学んだ知識を生かし、迷宮の罠や毒に詳しい術師として、仲間の危機を先読みして備える。",
+    "船医の見習いとして長い航海を共にし、限られた薬と水のなかで命を救う術を身につけた。",
+    "森の隠れ里で育ち、精霊の声を聞く素質を開花させた。仲間の傷を癒やし、魔力を分け与えることに喜びを感じる。",
+    "修道院で祈りと写本の日々を送っていたが、外の世界で助けを求める人々の声に応えるべく旅立った。",
+    "食堂の看板娘として働きながら、常連の冒険者たちの武勇伝を聞いて育った。その人懐っこさと機転で皆の支えになる。"
+  ]
 };
 const CLASS_BACKGROUNDS = {
-  lancer: ["王国の騎兵隊で長槍の扱いを学んだ", "傭兵団の槍働きで名を上げた", "辺境の守備隊で城門を守ってきた", "旅の武芸者に槍の間合いを叩き込まれた"]
+  lancer: [
+    "王国の騎兵隊で長槍の扱いを学び、馬術と連携の大切さを叩き込まれた叩き上げの騎兵。",
+    "傭兵団の槍働きで名を上げたが、報酬よりも仲間との信頼を重んじるため、新たな旅路を選んだ。",
+    "辺境の守備隊で城門を守ってきた。長槍一本で橋を渡らせない構えは、敵からも一目置かれている。",
+    "旅の武芸者に槍の間合いを叩き込まれ、流派の教えとともに、相手の動きを読む目を養った。",
+    "騎馬民族の末裔として育ち、幼い頃から槍と馬に親しみ、遊牧の暮らしで風と大地の厳しさを学んだ。",
+    "没落騎士の家に生まれたが、家伝の剣術ではなく槍術を選び、己の道を切り開こうとしている。",
+    "闘技場で長槍を使う見世物の騎手として人気を博したが、観客の歓声より実戦の緊張を求めて旅立った。",
+    "湿地帯の村を守る狩人として、大型の魔獣を槍で仕留める技を身につけ、仲間の信頼を集めていた。",
+    "王都の衛兵隊に所属し、式典の警護から街道の護送まで幅広く経験を積み、冷静な判断力を身につけた。",
+    "船団の護衛として海賊や海獣と戦い、狭い船上でも扱える短槍の技を独自に編み出した。",
+    "山岳民族の集落で育ち、険しい岩場を駆け抜けながら槍を投げる技術と、困難に負けない粘り強さを持つ。",
+    "師匠の道場を継ぐはずだったが、外の世界で腕を試したいという思いを抑えきれず、冒険者の道へ踏み出した。"
+  ]
 };
 function generateAdventurer(opts) {
   opts = opts || {};
@@ -6304,7 +6358,7 @@ function makeCombatHero(adv, hp, policy, envKey) {
     atk, def, mag, spi: s.spi, int: s.int, agi, luck: s.luck, wardBy: null, guard: 0, stunned: 0, poison: 0, poisonDmg: 0,
     atkBuff: 0, buffTurns: 0, buffCd: 0, spellCd: 0, turns: 0, kills: 0, protects: 0, healed: 0, damage: 0, distracted: false,
     powerBuff: 0, powerTurns: 0, powerCd: 0, barrierTurns: 0, barrierCd: 0,
-    tauntUntil: 0, tauntReady: 0, tauntDefUntil: 0, aoeTauntUntil: 0, aoeTauntReady: 0
+    tauntUntil: 0, tauntReady: 0, tauntDefUntil: 0, aoeTauntUntil: 0, aoeTauntReady: 0, potionReady: 0
   };
 }
 /* ダンジョンの雑魚とボスを少し強化（強敵は据え置き） */
@@ -6820,15 +6874,22 @@ function envRoundEnd(ctx) {
   }
 }
 
+/* 回復薬: HP60%以下で自動使用。回復量は最大HPの20〜30%。1ラウンド≒3秒としてクールタイム20秒（7ラウンド）を設ける。 */
+const POTION_HP_THRESHOLD = 0.60;
+const POTION_HEAL_MIN = 0.20;
+const POTION_HEAL_MAX = 0.30;
+const POTION_COOLDOWN_ROUNDS = 7;
 function useRoundPotions(ctx) {
   let used = 0;
   while (ctx.potionsLeft > 0 && used < 2) {
-    const hurt = ctx.heroes.filter(h => h.alive && ratio(h) < 0.42).sort((a, b) => ratio(a) - ratio(b));
+    const hurt = ctx.heroes.filter(h => h.alive && ratio(h) <= POTION_HP_THRESHOLD + 1e-9 && ctx.round >= (h.potionReady || 0)).sort((a, b) => ratio(a) - ratio(b));
     if (!hurt.length) break;
     const t = hurt[0];
     const vit = traitTier(t, "vitality");
-    const amt = Math.round(t.maxHp * 0.35 * (vit === 2 ? 1.35 : vit === 1 ? 1.20 : 1));
+    const baseRate = POTION_HEAL_MIN + rand() * (POTION_HEAL_MAX - POTION_HEAL_MIN);
+    const amt = Math.round(t.maxHp * baseRate * (vit === 2 ? 1.35 : vit === 1 ? 1.20 : 1));
     const before = t.hp; t.hp = Math.min(t.maxHp, t.hp + amt);
+    t.potionReady = ctx.round + POTION_COOLDOWN_ROUNDS;
     ctx.potionsLeft--; ctx.potionsUsed++; ctx.potionsSpent++; used++;
     evPush(ctx, { k: "potion", tgt: t.uid, heal: t.hp - before, hp: t.hp });
     roundLog(ctx, `${t.name}は回復薬を飲み、HPが${t.hp - before}回復した。`, "rl-good");
@@ -8504,7 +8565,7 @@ function pageDemonPrep() {
         <section class="card mt16">
           <div class="card-head"><h3>${icon("potion", 16)} 持ち込み回復薬</h3><span class="more">全${potMax}個所持</span></div>
           <div class="potion-row">
-            <div class="grow small muted">各階のボス戦で自動使用します（最大${potionCarryCap()}個）。</div>
+            <div class="grow small muted">各階のボス戦でHP60%以下になると自動使用します（回復量はHPの20〜30％・使用間隔は約20秒、最大${potionCarryCap()}個）。</div>
             <div class="stepper"><button type="button" data-action="prep_potion" data-delta="-1" aria-label="回復薬を減らす">−</button><span>${Number(prep.potions) || 0}</span><button type="button" data-action="prep_potion" data-delta="1" aria-label="回復薬を増やす">＋</button></div>
           </div>
         </section>
@@ -9573,7 +9634,7 @@ function pagePrep() {
           <div class="card-head"><h3>${icon("shield", 16)} 撤退条件と備え</h3></div>
           <div class="prep-line"><span class="k">撤退の目安</span><div class="seg" style="margin-left:auto">${RETREAT_OPTIONS.map(v => `<button class="seg-btn ${Number(prep.retreat) === v ? "active" : ""}" data-action="set_prep" data-key="retreat" data-value="${v}">${v === 0 ? "しない" : v + "%"}</button>`).join("")}</div></div>
           <div class="small muted mt4">いずれかの生存者のHPが基準以下になると、次のラウンド開始時に撤退します（臆病な団員は+8%、方針で増減）。</div>
-          <div class="prep-line mt12"><div><div class="k" style="color:var(--ink2)">回復薬の持ち込み</div><div class="xs muted">在庫 ${state.potions || 0}個／1回の遠征で最大${potionCarryCap()}個（療養所Lv.${facilityLevel("infirmary")}）。HP40%未満で自動使用。</div></div>
+          <div class="prep-line mt12"><div><div class="k" style="color:var(--ink2)">回復薬の持ち込み</div><div class="xs muted">在庫 ${state.potions || 0}個／1回の遠征で最大${potionCarryCap()}個（療養所Lv.${facilityLevel("infirmary")}）。HP60%以下で自動使用（回復量はHPの20〜30％・使用間隔は約20秒）。</div></div>
             <div class="stepper" style="margin-left:auto"><button data-action="prep_potion" data-delta="-1" aria-label="回復薬を減らす" ${Number(prep.potions) <= 0 ? "disabled" : ""}>${icon("x", 3)}−</button><span>${Math.min(Number(prep.potions) || 0, potMax)}</span><button data-action="prep_potion" data-delta="1" aria-label="回復薬を増やす" ${Number(prep.potions) >= potMax ? "disabled" : ""}>＋</button></div>
           </div>
           <div class="kv mt8"><span>探索方針</span><b>${policy.name}</b></div>
@@ -9858,7 +9919,7 @@ function pageMarket() {
     ${tvEv ? `<div class="alert-strip info">${icon(tvEv.icon || "store", 16)}<div><b>最近の常連客：${esc(tvEv.name)}</b>　${esc(tvEv.text || "")}</div></div>` : ""}
     <section class="card mt20">
       <div class="card-head"><h3>${icon("potion", 16)} 消耗品と装備の買い出し</h3><span class="more">回復薬と装備2点</span></div>
-      <div class="potion-row"><div class="facility-icon">${icon("potion", 18)}</div><div class="grow"><b>回復薬</b><div class="small muted">1個 35G。遠征準備で最大${potionCarryCap()}個持ち込め（療養所を拡張すると増える）、HPが40%を切った団員が自動で使います（在庫 ${state.potions || 0}個／上限12）。</div></div><button class="btn btn-sm" data-action="buy_potion" ${state.gold < 35 || (state.potions || 0) >= 12 ? "disabled" : ""}>${icon("plus", 13)}購入 35G</button></div>
+      <div class="potion-row"><div class="facility-icon">${icon("potion", 18)}</div><div class="grow"><b>回復薬</b><div class="small muted">1個 35G。遠征準備で最大${potionCarryCap()}個持ち込め（療養所を拡張すると増える）、HPが60%以下になった団員が自動で使います（回復量はHPの20〜30％・使用間隔は約20秒、在庫 ${state.potions || 0}個／上限12）。</div></div><button class="btn btn-sm" data-action="buy_potion" ${state.gold < 35 || (state.potions || 0) >= 12 ? "disabled" : ""}>${icon("plus", 13)}購入 35G</button></div>
       <div class="tavern-gear-head"><b>${icon("gem", 13)} 今日の装備</b><span class="xs muted">週替わり・「顔ぶれを変える」で入れ替わります</span></div>
       <div class="tavern-gear-grid">${gearHTML}</div>
     </section>
