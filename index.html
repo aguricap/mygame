@@ -4883,6 +4883,18 @@ function recruitGuildMemberAsAdventurer(m, team) {
     potential: m.potential, personality: m.personality, traits: m.traits, trait: m.trait, contract: randInt(3, 5)
   });
   a.name = m.name;
+  /* 引き抜き前の他ギルド表示ステータスをそのまま引き継ぐ（装備ボーナスと魔術師の魔法+10%を差し引いて基礎値を合わせる） */
+  const targetStats = guildMemberDisplayStats(m);
+  const gearBonus = {};
+  for (const slot of ["weapon", "armor", "accessory"]) {
+    const it = a.equipment && a.equipment[slot];
+    if (it && it.bonuses) for (const k in it.bonuses) gearBonus[k] = (gearBonus[k] || 0) + it.bonuses[k];
+  }
+  for (const k of STAT_KEYS) {
+    const b = gearBonus[k] || 0;
+    if (k === "mag" && a.cls === "mage") a.base[k] = Math.max(0.01, targetStats[k] / 1.1 - b);
+    else a.base[k] = Math.max(1, targetStats[k] - b);
+  }
   if (m.appearance) a.appearance = upgradeAppearance(Object.assign({}, m.appearance), m.race, inferGender(a), a.id || a.name);
   a.status = "active"; a.isCandidate = false; a.joinedYear = state.year; a.joinedSeason = state.season;
   a.poachedFrom = team.name; a.poachedGuildId = team.id;
