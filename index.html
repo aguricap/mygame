@@ -265,6 +265,47 @@ textarea.input{resize:vertical;min-height:100px;font-family:ui-monospace,Consola
 .adv-card.injured .mini-stats div{background:rgba(255,255,255,.08)}
 .adv-card.injured .foot{border-top-color:rgba(255,210,210,.2)}
 .adv-card .hero-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+/* ---------- Adventurer comparison table ---------- */
+.adv-table-wrap{overflow-x:auto;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,31,48,.92),rgba(11,18,30,.96));box-shadow:0 10px 28px rgba(0,0,0,.22);-webkit-overflow-scrolling:touch}
+.adv-table{min-width:1040px;display:flex;flex-direction:column;padding:4px}
+.adv-row{display:grid;grid-template-columns:minmax(150px,1.75fr) 74px minmax(112px,1.15fr) 42px 46px 96px 54px 50px 50px 50px 50px 50px 60px 66px;align-items:center;gap:6px;width:100%;text-align:left;padding:9px 10px;border:0;border-bottom:1px solid rgba(255,255,255,.055);background:transparent;color:var(--ink);font-family:inherit;font-size:12.5px;line-height:1.35;cursor:pointer;transition:background .14s,border-color .14s}
+.adv-row:last-child{border-bottom:0}
+.adv-row.adv-head{cursor:default;padding:7px 10px;background:rgba(255,255,255,.03);border-radius:9px 9px 0 0;border-bottom:1px solid rgba(201,164,93,.25);color:var(--gold2);font-size:10.5px;letter-spacing:.06em;font-weight:700}
+button.adv-row:hover{background:rgba(201,164,93,.085);box-shadow:inset 3px 0 0 rgba(201,164,93,.7)}
+button.adv-row:focus-visible{outline:2px solid rgba(239,216,156,.65);outline-offset:-2px}
+button.adv-row.injured{background:linear-gradient(90deg,rgba(154,58,70,.24),rgba(154,58,70,.06) 60%,transparent);box-shadow:inset 3px 0 0 rgba(255,150,150,.75)}
+button.adv-row.injured:hover{background:linear-gradient(90deg,rgba(154,58,70,.34),rgba(154,58,70,.1) 60%,rgba(201,164,93,.05))}
+.adv-row span{min-width:0}
+.adv-c-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.adv-nm{font-family:var(--serif);font-size:14px;font-weight:700;color:#f3ead7;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-c-badges{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:16px}
+.adv-c-badges .badge,.adv-c-badges .tag{font-size:9px;padding:1px 5px}
+.adv-c-role .badge{font-size:10px;padding:2px 7px;white-space:nowrap}
+.adv-c-race{display:flex;flex-direction:column;gap:1px;min-width:0}
+.adv-c-race b{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-c-race small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv-c-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.adv-row.adv-head{align-items:stretch;padding:4px 6px}
+.adv-head .adv-c-num{text-align:right;color:var(--gold2)}
+.adv-sort{display:flex;align-items:center;gap:3px;min-width:0;padding:5px 4px;border:0;border-radius:6px;background:transparent;color:var(--gold2);font-family:inherit;font-size:10.5px;letter-spacing:.06em;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .14s,color .14s}
+.adv-sort:hover{background:rgba(201,164,93,.14);color:#ffe9b8}
+.adv-sort.active{color:#ffdf9e;background:rgba(201,164,93,.12)}
+.adv-sort:focus-visible{outline:2px solid rgba(239,216,156,.65);outline-offset:1px}
+.adv-sort.adv-c-num{justify-content:flex-end;text-align:right}
+.adv-sort.adv-c-name{display:flex;flex-direction:row;align-items:center;justify-content:flex-start}
+.adv-sort-arrow{font-size:8px;line-height:1;opacity:.95}
+.adv-c-num b{font-family:var(--serif);font-size:14px;color:var(--ink);font-weight:700}
+.adv-c-num small{font-size:10px;margin-left:1px;color:var(--muted)}
+.adv-c-num.gold{font-weight:700;color:var(--gold)}
+.adv-hp b{color:#9fe0b4}
+.adv-c-state .badge{font-size:10px;padding:2px 6px;white-space:nowrap}
+.adv-c-grade .badge{font-size:10px;padding:2px 6px}
+button.adv-row.injured .adv-nm{color:#ffe9e9}
+@media(max-width:760px){
+  .adv-table{min-width:960px}
+  .adv-row{padding:9px 8px;gap:5px}
+}
+
 /* ---------- Guild leader ---------- */
 .leader-star{color:#ffd56b;margin-right:2px;text-shadow:0 0 7px rgba(255,213,107,.45)}
 .btn-leader{border-color:rgba(201,164,93,.55);background:rgba(201,164,93,.1);color:#ffe3a1}
@@ -9118,7 +9159,7 @@ function senseiOffersReportHTML(se) {
    ============================================================ */
 const TABS = [
   { id: "home", label: "ホーム", icon: "home", group: "ギルド", title: "ギルドホーム", sub: "今日のギルドの状況" },
-  { id: "adventurers", label: "冒険者", icon: "users", group: "ギルド", title: "冒険者一覧", sub: "団員の能力・契約・装備" },
+  { id: "adventurers", label: "ギルド団員一覧", icon: "users", group: "ギルド", title: "ギルド団員一覧", sub: "団員の能力・契約・装備" },
   { id: "party", label: "パーティー", icon: "shield", group: "ギルド", title: "パーティー編成", sub: "リーグに応じ4〜6人で迷宮へ" },
   { id: "dungeons", label: "ダンジョン", icon: "map", group: "探索", title: "ダンジョン選択", sub: "迷宮と環境を選ぶ" },
   { id: "prep", label: "遠征準備", icon: "compass", group: "探索", title: "遠征準備", sub: "方針・危険度・撤退条件" },
@@ -9301,6 +9342,27 @@ function pageHome() {
 }
 
 /* ---------- Adventurers ---------- */
+function advRowHTML(a) {
+  const s = effectiveStats(a);
+  const injured = !!(a.injury && a.injury.weeks > 0);
+  const inParty = state.party.includes(a.id);
+  return `<button class="adv-row${injured ? " injured" : ""}" data-action="open_adv" data-id="${a.id}" title="${esc(a.name)}の冒険者カードを開く">
+    <span class="adv-c-name"><span class="adv-nm">${leaderStarHTML(a)}${esc(a.name)}${genderMarkHTML(a)}</span><span class="adv-c-badges">${inParty ? '<span class="badge badge-green">出撃</span>' : ''}${a.hero ? '<span class="badge badge-gold">英雄</span>' : ''}${a.gen >= 2 ? `<span class="tag">第${a.gen}代</span>` : ''}</span></span>
+    <span class="adv-c-role">${roleBadge(a.role)}</span>
+    <span class="adv-c-race"><b>${RACES[a.race].name}</b><small>${CLASSES[a.cls].name}</small></span>
+    <span class="adv-c-num"><b>${a.level}</b></span>
+    <span class="adv-c-num">${a.age}</span>
+    <span class="adv-c-state">${injured ? `<span class="badge badge-red">療養 残${a.injury.weeks}週</span>` : '<span class="badge badge-green">元気</span>'}</span>
+    <span class="adv-c-num adv-hp"><b>${s.hp}</b></span>
+    <span class="adv-c-num">${s.atk}</span>
+    <span class="adv-c-num">${s.mag}</span>
+    <span class="adv-c-num">${s.def}</span>
+    <span class="adv-c-num">${s.agi}</span>
+    <span class="adv-c-num">${s.spi}</span>
+    <span class="adv-c-grade">${gradeBadge(a.potential)}</span>
+    <span class="adv-c-num gold">${a.salary}<small>G</small></span>
+  </button>`;
+}
 function advCardHTML(a) {
   const s = effectiveStats(a);
   const injured = !!(a.injury && a.injury.weeks > 0);
@@ -9319,7 +9381,30 @@ function advCardHTML(a) {
 function pageAdventurers() {
   const all = activeAdvs().sort((a, b) => (Number(b.hero) - Number(a.hero)) || (b.level - a.level));
   const filter = view.advFilter || "all";
-  const list = all.filter(a => filter === "all" ? true : filter === "healthy" ? !(a.injury && a.injury.weeks > 0) : filter === "injured" ? !!(a.injury && a.injury.weeks > 0) : !!a.hero);
+  const ROLE_ORDER = { tank: 0, dps: 1, support: 2 };
+  const GRADE_ORDER = { S: 0, A: 1, B: 2, C: 3, D: 4, E: 5, F: 6 };
+  const sort = view.advSort || { key: "role", dir: 1 };
+  const sortVal = (a, key) => {
+    const s = effectiveStats(a);
+    if (key === "name") return a.name || "";
+    if (key === "role") return ROLE_ORDER[a.role] ?? 9;
+    if (key === "race") return `${(RACES[a.race] || {}).name || ""} ${(CLASSES[a.cls] || {}).name || ""}`;
+    if (key === "state") return (a.injury && a.injury.weeks > 0) ? (1 + a.injury.weeks) : 0;
+    if (key === "grade") return GRADE_ORDER[a.potential] ?? 9;
+    if (key === "salary") return a.salary;
+    if (key === "level") return a.level;
+    if (key === "age") return a.age;
+    return s[key] || 0;
+  };
+  const list = all.filter(a => filter === "all" ? true : filter === "healthy" ? !(a.injury && a.injury.weeks > 0) : filter === "injured" ? !!(a.injury && a.injury.weeks > 0) : !!a.hero)
+    .slice().sort((a, b) => {
+      const va = sortVal(a, sort.key), vb = sortVal(b, sort.key);
+      let c = typeof va === "string" ? va.localeCompare(vb, "ja") : (va - vb);
+      c *= sort.dir;
+      if (c === 0) c = (ROLE_ORDER[a.role] ?? 9) - (ROLE_ORDER[b.role] ?? 9) || (Number(b.hero) - Number(a.hero)) || (b.level - a.level) || String(a.name || "").localeCompare(String(b.name || ""), "ja");
+      return c;
+    });
+  const headBtn = (key, label, cls) => `<button class="adv-sort ${cls || ""} ${sort.key === key ? "active" : ""}" data-action="adv_sort" data-key="${key}" title="${label}で並び替え" aria-label="${label}で並び替え">${label}${sort.key === key ? `<span class="adv-sort-arrow">${sort.dir > 0 ? "▲" : "▼"}</span>` : ""}</button>`;
   const cap = rosterCap(); const payroll = all.reduce((n, a) => n + a.salary, 0);
   const filters = [["all", "すべて"], ["healthy", "元気"], ["injured", "療養中"], ["hero", "英雄"]];
   const declining = all.filter(a => isDeclining(a));
@@ -9331,12 +9416,15 @@ function pageAdventurers() {
     ? `<div class="alert-strip info">${icon("crown", 16)}<div><b>団長：${leaderStarHTML(leader)}${esc(leader.name)}</b>　経験値獲得+5%・1年の終わりまで交代できません。</div></div>`
     : `<div class="alert-strip info">${icon("crown", 16)}<div><b>団長がまだ決まっていません。</b> 団長は経験値獲得+5%、名前の頭に☆が付きます。1年の終わりまで交代できません。</div></div>`;
   return `<div class="page">
-    <div class="page-head"><div><h2>冒険者一覧</h2><p>在籍 ${all.length}/${cap}名・週給合計 ${payroll}G・平均Lv ${all.length ? (all.reduce((n, a) => n + a.level, 0) / all.length).toFixed(1) : "-"}。Lv.18に到達すると英雄に。種族ごとの高齢ラインを超えると「衰え」となり、毎週少しずつ能力が下がります。カードを押すと能力・装備・契約を確認できます。特性は素質Aで2つ、Sで3つ手に入り、上位互換の特性・性格は金枠で表示されます。</p></div>
-      <div class="head-actions">${leaderBtn}<button class="btn" data-action="nav" data-tab="market">${icon("store", 15)}冒険者酒場</button><button class="btn btn-primary" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
+    <div class="page-head"><div><h2>ギルド団員一覧</h2><p>在籍 ${all.length}/${cap}名・週給合計 ${payroll}G・平均Lv ${all.length ? (all.reduce((n, a) => n + a.level, 0) / all.length).toFixed(1) : "-"}。Lv.18に到達すると英雄に。種族ごとの高齢ラインを超えると「衰え」となり、毎週少しずつ能力が下がります。カードを押すと能力・装備・契約を確認できます。特性は素質Aで2つ、Sで3つ手に入り、上位互換の特性・性格は金枠で表示されます。</p></div>
+      <div class="head-actions">${leaderBtn}<button class="btn" data-action="open_training_recruits">${icon("users", 15)}候補生を見る</button><button class="btn" data-action="nav" data-tab="market">${icon("store", 15)}冒険者酒場</button><button class="btn btn-primary" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
     ${leaderBar}
     <div class="tabs">${filters.map(([k, l]) => `<button class="tab ${filter === k ? "active" : ""}" data-action="adv_filter" data-filter="${k}">${l}（${all.filter(a => k === "all" || (k === "healthy" ? !(a.injury && a.injury.weeks > 0) : k === "injured" ? !!(a.injury && a.injury.weeks > 0) : a.hero)).length}）</button>`).join("")}</div>
     ${declining.length ? `<div class="alert-strip info">${icon("alert", 16)}<div><b>衰えの時季：</b>${declining.map(a => `${esc(a.name)}（${a.age}歳）`).join("、")}。高齢のため、週に1回50％の確率でHPが、別に50％の確率でHP以外のいずれかの能力が1ずつ低下します。</div></div>` : ""}
-    ${list.length ? `<div class="adv-grid">${list.map(advCardHTML).join("")}</div>` : emptyState("該当する冒険者はいません", "フィルターを切り替えるか、冒険者酒場で新しい人材を探しましょう。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
+    ${list.length ? `<div class="adv-table-wrap"><div class="adv-table" role="table" aria-label="ギルド団員一覧">
+      <div class="adv-row adv-head" role="row">${headBtn("name", "名前", "adv-c-name")}${headBtn("role", "役割")}${headBtn("race", "種族・職業")}${headBtn("level", "Lv", "adv-c-num")}${headBtn("age", "年齢", "adv-c-num")}${headBtn("state", "状態")}${headBtn("hp", "HP", "adv-c-num")}${headBtn("atk", "攻撃", "adv-c-num")}${headBtn("mag", "魔法", "adv-c-num")}${headBtn("def", "防御", "adv-c-num")}${headBtn("agi", "敏捷", "adv-c-num")}${headBtn("spi", "精神", "adv-c-num")}${headBtn("grade", "素質")}${headBtn("salary", "週給", "adv-c-num")}</div>
+      ${list.map(advRowHTML).join("")}
+    </div></div>` : emptyState("該当する冒険者はいません", "フィルターを切り替えるか、冒険者酒場で新しい人材を探しましょう。", "users", `<button class="btn btn-primary btn-sm" data-action="nav" data-tab="market">酒場へ行く</button>`)}
   </div>`;
 }
 
@@ -10323,7 +10411,7 @@ function trainingRecruitsHTML() {
   const nextNote = lv < 2 ? "Lv.2で4人、Lv.3で基礎訓練場が完成して6人、Lv.4で8人、Lv.5で10人に増え、英雄の子も現れやすくなります。" : lv < 3 ? "Lv.3で基礎訓練場が完成して6人、Lv.4で8人、Lv.5で10人に増え、英雄の子も現れやすくなります。" : lv < 4 ? "Lv.4に拡張すると8人、Lv.5で10人に増え、英雄の子もさらに現れやすくなります。" : lv < 5 ? "Lv.5に拡張すると10人に増え、英雄の子もさらに現れやすくなります。" : "今年の候補生は最大の10人です。";
   return `${modalHeader(`${icon("users", 18)} ${place} ― ${state.year}年の入団申し込み候補生`, `王国民の冒険者を目指す子どもたちの訓練所 ／ 訓練場Lv.${lv}（候補生${cap}人）`)}
     <div class="info-quote mt10" style="line-height:1.8">${place}から、${state.year}年の入団申し込みが届いています。駆け出しの新人（${TRAINING_RECRUIT_AGES[0]}〜${TRAINING_RECRUIT_AGES[1]}歳・Lv.1）の中から、有望な新人を契約金なしでギルドに入団させられます。${heroCount ? `今年は英雄の子が${heroCount}人含まれています。` : ""}<br>${nextNote}新しい候補生は新年の始まりにリストアップされます。</div>
-    <div class="training-recruit-summary"><span class="badge badge-gold">${state.year}年の候補生 ${list.length}/${cap}人</span>${heroCount ? `<span class="badge badge-purple">英雄の子 ${heroCount}人</span>` : ""}<span class="badge ${full ? "badge-red" : "badge-muted"}">団員枠 ${activeAdvs().length}/${rosterCap()}名</span><span class="badge badge-green">契約金なし</span></div>
+    <div class="training-recruit-summary"><span class="badge badge-gold">${state.year}年の候補生 ${list.length}/${cap}人</span>${heroCount ? `<span class="badge badge-purple">英雄の子 ${heroCount}人</span>` : ""}<span class="badge ${full ? "badge-red" : "badge-muted"}">団員枠 ${activeAdvs().length}/${rosterCap()}名</span><span class="badge badge-green">契約金なし</span><button class="btn btn-sm" style="margin-left:auto" data-action="close_modal">${icon("x", 13)}閉じる</button></div>
     ${list.length ? `<div class="market-grid training-recruit-grid mt12">${list.map(trainingRecruitCardHTML).join("")}</div>` : `<div class="empty mt12">${icon("users", 30)}<b>今年の候補生は全員入団しました</b><div class="small">新しい候補生は新年の始まりにリストアップされます。</div></div>`}
     <div class="modal-actions"><button class="btn btn-ghost" data-action="close_modal">閉じる</button></div>`;
 }
@@ -14336,6 +14424,17 @@ function handleClick(e) {
     case "party_auto": autoParty(); afterStateChange(); break;
     case "auto_equip": autoEquip(); afterStateChange(); break;
     case "adv_filter": view.advFilter = el.dataset.filter; render(); break;
+    case "adv_sort": {
+      const key = el.dataset.key; if (!key) break;
+      const cur = view.advSort;
+      if (cur && cur.key === key) view.advSort = { key, dir: -cur.dir };
+      else {
+        const asc = ["name", "role", "race", "state", "grade"].includes(key);
+        view.advSort = { key, dir: asc ? 1 : -1 };
+      }
+      render();
+      break;
+    }
     case "select_dungeon": {
       const d = state.dungeons.find(x => x.id === id); if (!d || d.tier > unlockedTier()) break;
       state.selectedDungeon = id; saveGame(true); view.tab = "prep"; syncPrep(); render({ top: true });
