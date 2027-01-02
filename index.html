@@ -1821,6 +1821,199 @@ body.modal-open{overflow:hidden}
 .fee-note{margin-top:6px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.09);font-size:10px;line-height:1.65;color:#b9b3a5;overflow-wrap:anywhere}
 @media(max-width:400px){.fee-grid{grid-template-columns:1fr 1fr}.fee-cell:first-child{grid-column:1 / -1}.fee-cell span{white-space:normal}}
 
+/* ---------- Dragon's Dream Tournament: forced watch ---------- */
+.ddt-close:disabled{opacity:.35;cursor:default;pointer-events:none}
+.ddt-watching-me .ddt-close{pointer-events:none}
+
+/* ---------- Weekly relationship events (marriage / quarrel) ---------- */
+.weekly-event-modal{width:min(700px,100%);overflow-x:hidden}
+.marriage-event{border-color:rgba(240,164,190,.55);background:linear-gradient(180deg,#241b31 0%,#151428 55%,#0d1624 100%)}
+.quarrel-event{border-color:rgba(217,83,79,.5)}
+.we-head{text-align:center;margin-bottom:10px}
+.we-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:.12em;color:#d8c7a8;font-weight:700}
+.we-eyebrow.marriage{color:#ffb8cc}
+.we-eyebrow.quarrel{color:#ffad9c}
+.we-title{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--ink);margin-top:4px}
+.we-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.we-stage{position:relative;border-radius:16px;padding:16px 10px 11px;overflow:hidden;margin:10px 0 12px;border:1px solid rgba(255,255,255,.09)}
+.marriage-stage{background:radial-gradient(circle at 50% 30%,rgba(255,180,205,.22),transparent 55%),linear-gradient(160deg,#3a2036 0%,#241a30 60%,#161a2c 100%)}
+.quarrel-stage{background:radial-gradient(circle at 50% 35%,rgba(217,83,79,.18),transparent 58%),linear-gradient(160deg,#321c22 0%,#1d1622 60%,#131a2a 100%)}
+.wedding-couple{display:flex;align-items:center;justify-content:center;gap:9px;position:relative;z-index:2}
+.wedding-person{position:relative;width:132px;height:132px;border-radius:18px;overflow:hidden;border:2px solid #f3d48a;background:#1a2334;box-shadow:0 0 0 3px rgba(255,255,255,.06),0 10px 26px rgba(0,0,0,.42),0 0 30px rgba(255,170,200,.25);animation:weCoupleIn .55s cubic-bezier(.2,.85,.3,1.1) both}
+.wedding-person:nth-child(2){animation-delay:.08s}
+.wedding-person .portrait{width:100%;height:100%;display:block}
+.wedding-person .happy-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wedding-veil{position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.4),transparent 32%,transparent 66%,rgba(255,255,255,.3));-webkit-mask:linear-gradient(#000 0%,transparent 68%);mask:linear-gradient(#000 0%,transparent 68%)}
+.wedding-crown{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:38px;height:14px;background:linear-gradient(180deg,#fff0bc,#d6a945);clip-path:polygon(0 100%,8% 35%,25% 70%,42% 15%,50% 45%,58% 15%,75% 70%,92% 35%,100% 100%);filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));pointer-events:none}
+.wedding-heart{display:grid;place-items:center;flex:none;width:54px;height:54px;color:#ff9bb6;filter:drop-shadow(0 0 12px rgba(255,130,165,.7));animation:weHeartBeat 1.15s ease-in-out infinite}
+.wedding-heart svg{width:36px;height:36px}
+.wedding-caption{margin-top:11px;text-align:center;font-family:var(--serif);color:#ffd0dc;font-size:12.5px;display:flex;justify-content:center;align-items:center;gap:6px;position:relative;z-index:2}
+.we-hearts{position:absolute;inset:0;pointer-events:none;z-index:1}
+.we-hearts span{position:absolute;bottom:-14px;color:#ff9bb6;opacity:0;text-shadow:0 0 10px rgba(255,130,165,.7);animation:weFloatHeart 2.8s ease-in infinite}
+.we-hearts span:nth-child(1){left:12%;font-size:17px;animation-delay:.1s}
+.we-hearts span:nth-child(2){left:28%;font-size:11px;animation-delay:1.1s}
+.we-hearts span:nth-child(3){left:45%;font-size:15px;animation-delay:.6s}
+.we-hearts span:nth-child(4){left:62%;font-size:11px;animation-delay:1.7s}
+.we-hearts span:nth-child(5){left:78%;font-size:18px;animation-delay:.35s}
+.we-hearts span:nth-child(6){left:91%;font-size:12px;animation-delay:1.35s}
+.we-text{font-family:var(--serif);font-size:13px;line-height:1.85;color:var(--ink2);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 13px}
+.quarrel-couple{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:2}
+.quarrel-person{position:relative;width:100px;height:100px;border-radius:16px;overflow:hidden;border:2px solid rgba(232,124,110,.72);background:#1a2334;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 22px rgba(217,83,79,.2)}
+.quarrel-person.left{transform:rotate(-4deg)}
+.quarrel-person.right{transform:rotate(4deg)}
+.quarrel-person .portrait{width:100%;height:100%;display:block}
+.quarrel-person .angry-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.quarrel-bolt{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#ffb07a;background:radial-gradient(circle,rgba(255,160,90,.35),rgba(217,83,79,.12));filter:drop-shadow(0 0 10px rgba(255,120,90,.5));animation:weQuarrelPulse .8s ease-in-out infinite alternate}
+.quarrel-caption{text-align:center;font-family:var(--serif);color:#ffc2ad;font-size:12px;margin-top:9px;position:relative;z-index:2}
+.we-choices{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+.we-choice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(201,164,93,.28);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));color:var(--ink);cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.we-choice:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px);background:linear-gradient(180deg,rgba(201,164,93,.15),rgba(201,164,93,.04))}
+.we-choice:disabled{opacity:.45;cursor:default}
+.we-choice-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(201,164,93,.12);color:var(--gold2)}
+.we-choice.pay .we-choice-ico{background:rgba(240,197,90,.16);color:#ffdf8f}
+.we-choice b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--ink);line-height:1.45}
+.we-choice small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.we-result{margin-top:11px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.we-result.good{border-color:rgba(105,200,140,.45);background:rgba(105,200,140,.08)}
+.we-result.bad{border-color:rgba(217,83,79,.45);background:rgba(217,83,79,.08)}
+.we-result-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink)}
+.we-result.good .we-result-title{color:#8fe3a8}
+.we-result.bad .we-result-title{color:#ff9c8f}
+.we-result-text{font-family:var(--serif);font-size:12.5px;line-height:1.75;color:var(--ink2);margin-top:4px}
+.we-result-change{font-size:11px;color:var(--muted);margin-top:6px}
+@keyframes weCoupleIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes weHeartBeat{0%,100%{transform:scale(1)}45%{transform:scale(1.18)}}
+@keyframes weFloatHeart{0%{opacity:0;transform:translateY(0) scale(.7)}18%{opacity:.85}100%{opacity:0;transform:translateY(-120px) scale(1.1) rotate(12deg)}}
+@keyframes weQuarrelPulse{from{transform:scale(.92)}to{transform:scale(1.08)}}
+@media(max-width:520px){
+  .weekly-event-modal{padding:16px 13px}
+  .we-title{font-size:17px}
+  .wedding-person{width:102px;height:102px}
+  .wedding-heart{width:40px;height:40px}
+  .wedding-heart svg{width:28px;height:28px}
+  .quarrel-person{width:82px;height:82px}
+  .quarrel-bolt{width:42px;height:42px}
+  .we-text{font-size:12px;padding:9px 11px}
+}
+
+/* ---------- Weekly event: special training ---------- */
+.training-event{border-color:rgba(240,197,90,.52);background:linear-gradient(180deg,#242437 0%,#171a2d 55%,#0d1624 100%)}
+.we-eyebrow.training{color:#ffe0a0}
+.training-stage{background:radial-gradient(circle at 50% 32%,rgba(255,196,96,.22),transparent 56%),linear-gradient(160deg,#33304a 0%,#23243a 58%,#151b2d 100%)}
+.training-couple{display:flex;align-items:center;justify-content:center;gap:9px;position:relative;z-index:2}
+.training-person{position:relative;width:112px;height:112px;border-radius:18px;overflow:hidden;border:2px solid rgba(243,212,138,.85);background:#1a2334;box-shadow:0 0 0 3px rgba(255,255,255,.05),0 10px 24px rgba(0,0,0,.42),0 0 26px rgba(255,186,96,.25);animation:weCoupleIn .55s cubic-bezier(.2,.85,.3,1.1) both}
+.training-person.right{animation-delay:.08s}
+.training-person .portrait{width:100%;height:100%;display:block}
+.training-person .training-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.training-burst{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;color:#ffd98c;background:radial-gradient(circle,rgba(255,214,130,.35),rgba(240,180,80,.1));filter:drop-shadow(0 0 10px rgba(255,190,100,.55));animation:weQuarrelPulse .9s ease-in-out infinite alternate}
+.training-caption{margin-top:11px;text-align:center;font-family:var(--serif);color:#ffe2b0;font-size:12.5px;display:flex;justify-content:center;align-items:center;gap:6px;position:relative;z-index:2}
+.training-sparks{position:absolute;inset:0;pointer-events:none;z-index:1}
+.training-sparks span{position:absolute;color:#ffe3a3;opacity:0;text-shadow:0 0 10px rgba(255,205,120,.75);animation:weSparkFloat 2.6s ease-in infinite}
+.training-sparks span:nth-child(1){left:10%;top:64%;font-size:14px;animation-delay:.1s}
+.training-sparks span:nth-child(2){left:25%;top:52%;font-size:10px;animation-delay:1.2s}
+.training-sparks span:nth-child(3){left:42%;top:70%;font-size:12px;animation-delay:.65s}
+.training-sparks span:nth-child(4){left:60%;top:50%;font-size:10px;animation-delay:1.75s}
+.training-sparks span:nth-child(5){left:77%;top:68%;font-size:15px;animation-delay:.4s}
+.training-sparks span:nth-child(6){left:90%;top:56%;font-size:11px;animation-delay:1.45s}
+.we-choice.intense{border-color:rgba(255,176,100,.45);background:linear-gradient(180deg,rgba(255,176,100,.11),rgba(255,176,100,.025))}
+.we-choice.intense:hover:not(:disabled){border-color:#ffcf8a;background:linear-gradient(180deg,rgba(255,176,100,.2),rgba(255,176,100,.06))}
+.we-choice.intense .we-choice-ico{background:rgba(255,170,90,.18);color:#ffc27a}
+.we-choice.cancel .we-choice-ico{background:rgba(160,170,190,.1);color:#b9c1d0}
+.we-training-gains{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.12);font-size:11.5px}
+.we-training-row{display:flex;justify-content:space-between;gap:10px;color:var(--ink2)}
+.we-training-row b{font-family:var(--serif);color:var(--ink)}
+@keyframes weSparkFloat{0%{opacity:0;transform:translateY(8px) scale(.7) rotate(0deg)}20%{opacity:.9}100%{opacity:0;transform:translateY(-90px) scale(1.15) rotate(55deg)}}
+@media(max-width:520px){
+  .training-person{width:94px;height:94px}
+  .training-burst{width:42px;height:42px}
+}
+
+/* ---------- Weekly event: victory celebration ---------- */
+.victory-event{border-color:rgba(240,197,90,.55);background:linear-gradient(180deg,#2b2230 0%,#1c1930 55%,#111624 100%)}
+.we-eyebrow.victory{color:#ffe0a0}
+.victory-stage{text-align:center;background:radial-gradient(circle at 50% 4%,rgba(255,200,112,.3),transparent 58%),linear-gradient(160deg,#3b2b2b 0%,#2a2130 56%,#171426 100%)}
+.victory-lights{position:absolute;inset:0;pointer-events:none;z-index:1}
+.victory-lights span{position:absolute;top:5px;width:6px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#fff5cc,#ffbc62 55%,rgba(255,188,98,0) 74%);filter:drop-shadow(0 0 6px rgba(255,190,95,.75));opacity:.75;animation:vicLight 2.2s ease-in-out infinite alternate}
+.victory-lights span:nth-child(1){left:6%;animation-delay:.1s}
+.victory-lights span:nth-child(2){left:18%;top:11px;animation-delay:.7s}
+.victory-lights span:nth-child(3){left:31%;animation-delay:1.1s}
+.victory-lights span:nth-child(4){left:43%;top:9px;animation-delay:.4s}
+.victory-lights span:nth-child(5){left:57%;animation-delay:.9s}
+.victory-lights span:nth-child(6){left:69%;top:11px;animation-delay:1.4s}
+.victory-lights span:nth-child(7){left:81%;animation-delay:.25s}
+.victory-lights span:nth-child(8){left:93%;top:9px;animation-delay:1.0s}
+.victory-banner{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:1px solid rgba(243,212,138,.42);background:rgba(255,205,125,.09);font-family:var(--serif);font-size:11.5px;color:#ffe3ae;letter-spacing:.06em}
+.victory-party{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:9px 10px;margin:11px auto 2px;max-width:540px}
+.victory-person{width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:weCoupleIn .55s cubic-bezier(.2,.85,.3,1.1) both}
+.victory-person:nth-child(2){animation-delay:.06s}
+.victory-person:nth-child(3){animation-delay:.12s}
+.victory-person:nth-child(4){animation-delay:.18s}
+.victory-person:nth-child(5){animation-delay:.24s}
+.victory-person:nth-child(6){animation-delay:.3s}
+.victory-person .portrait{width:72px;height:72px;display:block;border-radius:16px;border:2px solid rgba(243,212,138,.8);background:#1a2334;box-shadow:0 0 0 2px rgba(255,255,255,.04),0 8px 18px rgba(0,0,0,.38),0 0 20px rgba(255,186,96,.24)}
+.victory-person span{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--serif);font-size:10.5px;color:#f6e6c8}
+.victory-caption{margin-top:8px;text-align:center;font-family:var(--serif);color:#ffe2b0;font-size:12px;display:flex;justify-content:center;align-items:center;gap:6px;position:relative;z-index:2}
+.victory-event .we-result.good{border-color:rgba(240,197,90,.48);background:rgba(240,197,90,.09)}
+.victory-event .we-result.good .we-result-title{color:#ffe2a0}
+@keyframes vicLight{0%{opacity:.45;transform:translateY(0) scale(.94)}100%{opacity:1;transform:translateY(2px) scale(1.06)}}
+@media(max-width:520px){
+  .victory-person{width:60px}
+  .victory-person .portrait{width:60px;height:60px;border-radius:13px}
+  .victory-person span{max-width:60px;font-size:9.5px}
+  .victory-party{gap:7px 8px}
+  .victory-caption{font-size:11px}
+}
+
+/* ---------- Weekly event: precious weapon incident ---------- */
+.weapon-event{border-color:rgba(226,156,100,.52);background:linear-gradient(180deg,#2a2124 0%,#1c1828 55%,#101624 100%)}
+.we-eyebrow.weapon{color:#ffc9a0}
+.weapon-stage{background:radial-gradient(circle at 50% 42%,rgba(240,160,90,.2),transparent 58%),linear-gradient(160deg,#35251f 0%,#231b26 60%,#141829 100%)}
+.weapon-couple{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:2}
+.weapon-person{position:relative;width:96px;height:96px;border-radius:16px;overflow:hidden;border:2px solid rgba(232,160,110,.72);background:#1a2334;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 22px rgba(230,150,85,.18);animation:weCoupleIn .55s cubic-bezier(.2,.85,.3,1.1) both}
+.weapon-person.left{transform:rotate(-3deg)}
+.weapon-person.right{transform:rotate(3deg);animation-delay:.08s}
+.weapon-person .portrait{width:100%;height:100%;display:block}
+.weapon-person .angry-face,.weapon-person .guilty-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.weapon-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;width:66px;height:66px;border-radius:50%;color:#ffd18f;background:radial-gradient(circle,rgba(255,180,95,.32),rgba(120,70,40,.16));border:1px solid rgba(255,190,110,.35);filter:drop-shadow(0 0 10px rgba(255,160,90,.4));animation:weQuarrelPulse 1s ease-in-out infinite alternate}
+.weapon-drop svg{width:24px;height:24px}
+.weapon-drop span{font-size:8.5px;font-family:var(--serif);color:#ffe0b8;white-space:nowrap;line-height:1}
+.weapon-caption{text-align:center;font-family:var(--serif);color:#ffd0b0;font-size:12px;margin-top:9px;position:relative;z-index:2}
+@media(max-width:520px){
+  .weapon-person{width:80px;height:80px;border-radius:14px}
+  .weapon-drop{width:54px;height:54px}
+  .weapon-drop svg{width:20px;height:20px}
+  .weapon-drop span{font-size:7.5px}
+  .weapon-caption{font-size:11px}
+}
+
+/* ---------- Married couple synergy note ---------- */
+.synergy-married-note{flex-basis:100%;display:flex;align-items:flex-start;gap:6px;margin-top:2px;padding:7px 10px;border-radius:10px;border:1px solid rgba(240,197,90,.25);background:rgba(240,197,90,.06);color:#f3dfb0;font-size:11px;line-height:1.6}
+.synergy-married-note svg{flex:none;margin-top:2px;color:#ffd98c}
+.synergy-married-note b{font-family:var(--serif);color:#ffe6b2}
+
+/* ---------- Weekly event: lost wallet ---------- */
+.wallet-event{border-color:rgba(140,170,215,.5);background:linear-gradient(180deg,#222737 0%,#191d2d 55%,#101522 100%)}
+.we-eyebrow.wallet{color:#bed5ff}
+.wallet-stage{background:radial-gradient(circle at 50% 42%,rgba(120,160,220,.18),transparent 58%),linear-gradient(160deg,#232d42 0%,#191d2d 60%,#111522 100%)}
+.wallet-couple{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:2}
+.wallet-person{position:relative;width:96px;height:96px;border-radius:16px;overflow:hidden;border:2px solid rgba(142,174,224,.72);background:#1a2334;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 22px rgba(110,150,220,.2);animation:weCoupleIn .55s cubic-bezier(.2,.85,.3,1.1) both}
+.wallet-person.left{transform:rotate(-3deg)}
+.wallet-person.right{transform:rotate(3deg);animation-delay:.08s}
+.wallet-person .portrait{width:100%;height:100%;display:block}
+.wallet-person .sad-face,.wallet-person .angry-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wallet-missing{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;width:68px;height:68px;border-radius:50%;color:#b9cdf0;background:radial-gradient(circle,rgba(120,160,220,.28),rgba(40,55,85,.2));border:1px dashed rgba(170,200,245,.5);filter:drop-shadow(0 0 9px rgba(110,150,230,.35));animation:weQuarrelPulse 1.2s ease-in-out infinite alternate}
+.wallet-missing svg{width:24px;height:24px}
+.wallet-missing span{font-size:8.5px;font-family:var(--serif);color:#dbe8ff;white-space:nowrap;line-height:1}
+.wallet-caption{text-align:center;font-family:var(--serif);color:#c3d6f6;font-size:12px;margin-top:9px;position:relative;z-index:2}
+.wallet-event .we-result.good .we-result-title{color:#9fe1b2}
+@media(max-width:520px){
+  .wallet-person{width:80px;height:80px;border-radius:14px}
+  .wallet-missing{width:55px;height:55px}
+  .wallet-missing svg{width:20px;height:20px}
+  .wallet-missing span{font-size:7.5px}
+  .wallet-caption{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -2289,7 +2482,7 @@ const GROWTH_STAGES = [
   { key: "veteran", name: "ベテラン", min: 16 }
 ];
 
-const CHRONICLE_FILTERS = { all: "すべて", league: "リーグ", hero: "英雄", legacy: "誕生と継承", guild: "ギルド" };
+const CHRONICLE_FILTERS = { all: "すべて", league: "リーグ", hero: "英雄", relation: "人間関係", legacy: "誕生と継承", guild: "ギルド" };
 const CHRONICLE_ICONS = { founding: "shield", season: "flag", promotion: "arrowUp", demotion: "arrowDown", champion: "trophy", cup: "crown", dd: "trophy", demon: "skull", death: "skull", retirement: "feather", legacy: "tree", relation: "heart", finance: "coins", hero: "star", world: "scroll", guild: "book", leader: "crown" };
 
 
@@ -2543,9 +2736,12 @@ function loadGame() {
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (err) { /* ignore */ } }
 function normalizeState(s) {
   s.relations = s.relations || {};
+  for (const k of Object.keys(s.relations)) { const r = s.relations[k]; if (r && typeof r === "object") r.flags = (r.flags && typeof r.flags === "object") ? r.flags : {}; }
+  s.pendingWeekEvents = Array.isArray(s.pendingWeekEvents) ? s.pendingWeekEvents.filter(e => e && (e.kind === "marriage" || e.kind === "training" || e.kind === "quarrel" || e.kind === "victory" || e.kind === "weapon" || e.kind === "wallet") && e.aId && e.bId) : [];
   s.ledger = s.ledger || [];
   s.financeHistory = s.financeHistory || [];
   s.chronicle = s.chronicle || [];
+  for (const e of s.chronicle) if (e && e.type === "relation") e.group = "relation";
   s.worldNews = s.worldNews || [];
   s.guildLevelHistory = Array.isArray(s.guildLevelHistory) ? s.guildLevelHistory.filter(h => h && typeof h.s === "number" && Array.isArray(h.divs)) : [];
   s.guildDismissalLog = Array.isArray(s.guildDismissalLog) ? s.guildDismissalLog.filter(e => e && typeof e === "object") : [];
@@ -3111,7 +3307,7 @@ function processWeeklyFinance() {
 /* ---------- chronicle ---------- */
 function addChronicle(type, title, text, opts) {
   opts = opts || {};
-  const group = { season: "league", promotion: "league", demotion: "league", champion: "league", cup: "league", dd: "league", death: "hero", hero: "hero", retirement: "hero", legacy: "legacy" }[type] || "guild";
+  const group = { season: "league", promotion: "league", demotion: "league", champion: "league", cup: "league", dd: "league", death: "hero", hero: "hero", retirement: "hero", legacy: "legacy", relation: "relation" }[type] || "guild";
   const entry = { id: uid("ch"), year: state.year, season: state.season, week: state.week, type, group, title, text, entityId: opts.entityId || null };
   state.chronicle.push(entry);
   if (state.chronicle.length > 500) state.chronicle = state.chronicle.slice(-500);
@@ -3528,6 +3724,7 @@ function relationLabel(rel, aId, bId) {
   if (!rel) return "面識なし";
   const A = getAnyAdv(rel.a), B = getAnyAdv(rel.b);
   const family = A && B && ((A.parentId === B.id) || (B.parentId === A.id));
+  if (rel.flags && rel.flags.married) return "結婚";
   if (A && B && (A.masterId === B.id || B.masterId === A.id)) return "師弟";
   if (rel.love >= 45) return "恋人";
   if (family) return "家族";
@@ -5086,7 +5283,7 @@ function createNewGame(seedInput, guildInput) {
     version: SAVE_VERSION, seedText, rng: h, nextId: 1, year: 1, season: 1, week: 1, calendar4: true, ddTrophies: 0, tournament: null, leagueCeremonyV1: true, leagueChampionV1: true, advSalaryPay2: true, gold: START_GOLD, reputation: 12,
     guild: {}, world: null, adventurers: [], party: [], divisions: [], divisionsAll: [], dungeons: [], facilities: { training: 1, infirmary: 1, tavern: 1, questdesk: 1, chapel: 1, guildhall: 1 }, facility5: true,
     instructors: [], instructorMarket: [], senseiOffers: [], senseiPay2: true, senseiPayHalf: true,
-    cityProjects: [], patronOffers6: true, patronOffers7: true, heraldPatronV2: true, heraldPatronV3: true, season8v1: true, contractYearV1: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {},
+    cityProjects: [], patronOffers6: true, patronOffers7: true, heraldPatronV2: true, heraldPatronV3: true, season8v1: true, contractYearV1: true, guildLeaderId: null, guildLeaderYear: 0, growthNames2: true, patrons: [], activePatrons: [], inventory: [], shop: [], market: [], relations: {}, relationsSeason: {}, pendingWeekEvents: [],
     cityQuests: [], lastQuestReport: null, contractQueue: [], trainingRecruits: { year: 0, list: [] }, tavernGear: [], tavernGearV1: true,
     chronicle: [], worldNews: [], guildLevelHistory: [], ledger: [], financeHistory: [], activity: [], lastReport: null, gameOver: null, potions: 4, selectedDungeon: "d1",
     prep: { policy: "balanced", danger: "mid", retreat: 35, potions: 1 }, stats: { expeditions: 0, clears: 0, deaths: 0, hires: 0, bestRank: 6, seasons: 1 }, savedAt: 0
@@ -5124,6 +5321,806 @@ function playerRankInfo() {
   const sorted = leagueSort(state.divisions[di]);
   const idx = sorted.findIndex(t => t.isPlayer);
   return { divIndex: di, rank: idx + 1, teams: sorted, team: sorted[idx] };
+}
+
+
+/* ===== weekly_events.js ===== */
+"use strict";
+/* ============================================================
+   Dragon's Dream — 週初めの人間関係イベント（結婚・喧嘩）
+   毎週の始まりに各20%で抽選。結婚は信頼100・恋50以上の男女、
+   喧嘩は確執1〜99の組み合わせが対象。
+   ============================================================ */
+const WEEKLY_EVENT_CHANCE = 0.20;
+const QUARREL_SCENES = [
+  {
+    title: "装備の手入れをめぐって",
+    line: (a, b) => `${a}が「${b}、昨日の遠征で盾を手入れせずに置きっぱなしだっただろう」と詰め寄った。${b}は「お前こそ剣を研ぎ忘れてただろ！」と言い返し、言い争いになった。`
+  },
+  {
+    title: "遠征の采配をめぐって",
+    line: (a, b) => `${a}が「あの場面は撤退すべきだった」と振り返ると、${b}は「あそこで引いたら戦利品を逃していた」と反論。二人の口調はだんだん荒くなっていった。`
+  },
+  {
+    title: "食堂のささいなことで",
+    line: (a, b) => `食堂で最後の焼き菓子をめぐり、${a}と${b}が言い争いを始めた。「一口だけのつもりだった」と言う${a}に、${b}は「俺の分まで消えた！」と怒っている。`
+  }
+];
+
+function relationIsMarried(rel) { return !!(rel && rel.flags && rel.flags.married); }
+function isMarriedAnywhere(advId) {
+  for (const rel of Object.values(state.relations || {})) {
+    if (rel && (rel.a === advId || rel.b === advId) && relationIsMarried(rel)) return true;
+  }
+  return false;
+}
+function weeklyMarriageCandidates() {
+  const list = activeAdvs();
+  const out = [];
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const A = list[i], B = list[j];
+    const ga = genderOf(A), gb = genderOf(B);
+    if (!((ga === "male" && gb === "female") || (ga === "female" && gb === "male"))) continue;
+    if (relationIsMarried(getRelation(A.id, B.id)) || isMarriedAnywhere(A.id) || isMarriedAnywhere(B.id)) continue;
+    if (A.parentId === B.id || B.parentId === A.id || A.masterId === B.id || B.masterId === A.id) continue;
+    const rel = getRelation(A.id, B.id);
+    if (!rel || (rel.flags && rel.flags.family)) continue;
+    if (rel.trust >= 100 && rel.love >= 50) out.push({ a: A, b: B, rel: rel });
+  }
+  return out;
+}
+function weeklyTrainingCandidates() {
+  const list = activeAdvs();
+  const out = [];
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const rel = getRelation(list[i].id, list[j].id);
+    if (rel && rel.trust >= 100) out.push({ a: list[i], b: list[j], rel: rel });
+  }
+  return out;
+}
+function weeklyWeaponCandidates() {
+  const list = activeAdvs();
+  const out = [];
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const rel = getRelation(list[i].id, list[j].id);
+    if (rel && rel.trust >= 1 && rel.trust <= 99) out.push({ a: list[i], b: list[j], rel: rel });
+  }
+  return out;
+}
+function weeklyQuarrelCandidates() {
+  const list = activeAdvs();
+  const out = [];
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const rel = getRelation(list[i].id, list[j].id);
+    if (rel && rel.rival >= 1 && rel.rival <= 99) out.push({ a: list[i], b: list[j], rel: rel });
+  }
+  return out;
+}
+
+/* 週が進んだタイミングで呼ぶ。結婚・特訓・喧嘩は各20%、前週勝利時は祝いが10%。 */
+function rollWeeklyEvents(report) {
+  if (!state || state.gameOver) return [];
+  if (!Array.isArray(state.pendingWeekEvents)) state.pendingWeekEvents = [];
+  const created = [];
+  const marriageCands = weeklyMarriageCandidates();
+  if (marriageCands.length && chance(WEEKLY_EVENT_CHANCE)) {
+    const pair = marriageCands[Math.floor(rand() * marriageCands.length)];
+    pair.rel.flags = pair.rel.flags || {};
+    pair.rel.flags.married = true;
+    const ev = { id: uid("we"), kind: "marriage", aId: pair.a.id, bId: pair.b.id, year: state.year, season: state.season, week: state.week };
+    state.pendingWeekEvents.push(ev);
+    created.push(ev);
+    addActivity(`${pair.a.name}と${pair.b.name}が結婚しました`);
+    addChronicle("relation", "結婚", `${dateStr(state)}、${pair.a.name}と${pair.b.name}は固い信頼と愛を確かめ合い、結婚した。`, { entityId: pair.a.id });
+  }
+  const wkReport = report || state.lastReport;
+  const wm = wkReport && wkReport.match;
+  const victoryParty = partyAdvs ? partyAdvs() : [];
+  if (wm && wm.outcome === "win" && victoryParty.length && chance(0.10)) {
+    const ev = {
+      id: uid("we"), kind: "victory", aId: victoryParty[0].id, bId: (victoryParty[1] || victoryParty[0]).id,
+      partyIds: victoryParty.map(a => a.id),
+      matchLabel: wm.label || "", oppName: wm.opp ? wm.opp.name : "",
+      year: state.year, season: state.season, week: state.week,
+      resolved: false
+    };
+    state.pendingWeekEvents.push(ev);
+    created.push(ev);
+  }
+  const trainingCands = weeklyTrainingCandidates();
+  if (trainingCands.length && chance(WEEKLY_EVENT_CHANCE)) {
+    const pair = trainingCands[Math.floor(rand() * trainingCands.length)];
+    const ev = {
+      id: uid("we"), kind: "training", aId: pair.a.id, bId: pair.b.id,
+      year: state.year, season: state.season, week: state.week,
+      resolved: false
+    };
+    state.pendingWeekEvents.push(ev);
+    created.push(ev);
+  }
+  const weaponCands = weeklyWeaponCandidates();
+  if (weaponCands.length && chance(0.10)) {
+    const pair = weaponCands[Math.floor(rand() * weaponCands.length)];
+    const culpritIsA = rand() < 0.5;
+    const victim = culpritIsA ? pair.b : pair.a;
+    const culprit = culpritIsA ? pair.a : pair.b;
+    const ev = {
+      id: uid("we"), kind: "weapon", aId: pair.a.id, bId: pair.b.id,
+      victimId: victim.id, culpritId: culprit.id,
+      year: state.year, season: state.season, week: state.week,
+      resolved: false
+    };
+    state.pendingWeekEvents.push(ev);
+    created.push(ev);
+  }
+  const walletMembers = activeAdvs();
+  if (walletMembers.length >= 2 && chance(0.10)) {
+    const li = Math.floor(rand() * walletMembers.length);
+    let si = Math.floor(rand() * (walletMembers.length - 1));
+    if (si >= li) si++;
+    const loser = walletMembers[li], suspect = walletMembers[si];
+    ensureRelation(loser.id, suspect.id);
+    const ev = {
+      id: uid("we"), kind: "wallet", aId: loser.id, bId: suspect.id,
+      loserId: loser.id, suspectId: suspect.id,
+      year: state.year, season: state.season, week: state.week,
+      resolved: false
+    };
+    state.pendingWeekEvents.push(ev);
+    created.push(ev);
+  }
+  const quarrelCands = weeklyQuarrelCandidates();
+  if (quarrelCands.length && chance(WEEKLY_EVENT_CHANCE)) {
+    const pair = quarrelCands[Math.floor(rand() * quarrelCands.length)];
+    const ev = {
+      id: uid("we"), kind: "quarrel", aId: pair.a.id, bId: pair.b.id,
+      variant: Math.floor(rand() * QUARREL_SCENES.length),
+      year: state.year, season: state.season, week: state.week,
+      resolved: false
+    };
+    state.pendingWeekEvents.push(ev);
+    created.push(ev);
+  }
+  return created;
+}
+
+function resolveWeeklyQuarrel(ev, choice, after) {
+  if (!ev || ev.kind !== "quarrel" || ev.resolved) return false;
+  const A = getAnyAdv(ev.aId), B = getAnyAdv(ev.bId);
+  if (!A || !B) return false;
+  const rel = ensureRelation(A.id, B.id);
+  if (choice === "pay" && state.gold < 50) {
+    showToast("所持金が足りません（必要50G）", "bad");
+    return false;
+  }
+  const before = Math.round(rel.trust);
+  const rivalBefore = Math.round(rel.rival);
+  const changeRival = (delta) => { rel.rival = clamp(rivalBefore + delta, 0, 100); };
+  let outcome = "reconciled";
+  if (choice === "pay") {
+    recordTx("喧嘩の仲裁（二人に50G）", -50);
+    changeRival(-10);
+    addActivity(`喧嘩した${A.name}と${B.name}に50Gを渡して仲直りさせた（確執-10）`);
+    outcome = "reconciled";
+  } else if (choice === "mediate") {
+    if (chance(0.5)) {
+      outcome = "reconciled";
+      changeRival(-10);
+      addActivity(`${A.name}と${B.name}の喧嘩を仲裁し、仲直りさせた（確執-10）`);
+    } else {
+      outcome = "fight";
+      rel.trust = clamp(Math.round(before * 0.67), 0, 100);
+      changeRival(10);
+      addActivity(`${A.name}と${B.name}の喧嘩の仲裁に失敗し、信頼が33%減り、確執が10上がった`);
+    }
+  } else {
+    choice = "ignore";
+    outcome = "fight";
+    rel.trust = clamp(Math.round(before * 0.5), 0, 100);
+    changeRival(10);
+    addActivity(`${A.name}と${B.name}の喧嘩を放置し、信頼が50%減り、確執が10上がった`);
+  }
+  ev.resolved = true;
+  ev.choice = choice;
+  ev.outcome = outcome;
+  ev.trustBefore = before;
+  ev.trustAfter = Math.round(rel.trust);
+  ev.rivalBefore = rivalBefore;
+  ev.rivalAfter = Math.round(rel.rival);
+  const rb = rivalBefore, ra = ev.rivalAfter;
+  const sc = QUARREL_SCENES[((Number(ev.variant) || 0) % QUARREL_SCENES.length + QUARREL_SCENES.length) % QUARREL_SCENES.length];
+  const qDate = dateStr(state);
+  if (outcome === "reconciled" && choice === "pay") {
+    addChronicle("relation", "喧嘩を仲裁（50G）", `${qDate}、${A.name}と${B.name}の喧嘩「${sc.title}」を50Gで仲裁し、二人は仲直りした。信頼 ${before} → ${ev.trustAfter}、確執 ${rb} → ${ra}（−10）。`, { entityId: A.id });
+  } else if (outcome === "reconciled") {
+    addChronicle("relation", "喧嘩を仲裁", `${qDate}、${A.name}と${B.name}の喧嘩「${sc.title}」に仲裁に入り、二人は仲直りした。信頼 ${before} → ${ev.trustAfter}、確執 ${rb} → ${ra}（−10）。`, { entityId: A.id });
+  } else if (choice === "mediate") {
+    addChronicle("relation", "喧嘩の仲裁に失敗", `${qDate}、${A.name}と${B.name}の喧嘩「${sc.title}」に仲裁に入ったが、二人の言い争いは収まらなかった。信頼が33%減り（${before} → ${ev.trustAfter}）、確執が10上がった（${rb} → ${ra}）。`, { entityId: A.id });
+  } else {
+    addChronicle("relation", "喧嘩発生", `${qDate}、${A.name}と${B.name}の喧嘩「${sc.title}」を放置したため、二人の仲は険悪になった。信頼が50%減り（${before} → ${ev.trustAfter}）、確執が10上がった（${rb} → ${ra}）。`, { entityId: A.id });
+  }
+  saveGame(true);
+  showWeeklyEventModal(after || "continue");
+  return true;
+}
+
+function resolveWeeklyTraining(ev, choice, after) {
+  if (!ev || ev.kind !== "training" || ev.resolved) return false;
+  const A = getAnyAdv(ev.aId), B = getAnyAdv(ev.bId);
+  if (!A || !B) return false;
+  const rel = ensureRelation(A.id, B.id);
+  if (choice === "intense" || choice === "normal") {
+    const amount = choice === "intense" ? 200 : 100;
+    const results = [];
+    for (const adv of [A, B]) {
+      const lvBefore = adv.level;
+      const res = awardXp(adv, amount, 1);
+      results.push({ id: adv.id, name: adv.name, xp: amount, gained: res.gained, levels: res.levels || 0, levelBefore: lvBefore, levelAfter: adv.level });
+    }
+    const ups = results.filter(x => x.levels > 0).map(x => `${x.name}がLv.${x.levelAfter}に上昇`);
+    ev.resolved = true;
+    ev.choice = choice;
+    ev.outcome = "training";
+    ev.xp = amount;
+    ev.results = results;
+    addActivity(`${A.name}と${B.name}が${choice === "intense" ? "猛特訓" : "特訓"}を行い、経験値+${amount}を得た${ups.length ? `（${ups.join("、")}）` : ""}`);
+    addChronicle("relation", choice === "intense" ? "いっしょに猛特訓" : "いっしょに特訓", `${dateStr(state)}、固い信頼で結ばれた${A.name}と${B.name}は週初めの特訓で${choice === "intense" ? "猛特訓" : "特訓"}を行い、二人とも経験値+${amount}を得た${ups.length ? `（${ups.join("、")}）` : ""}。`, { entityId: A.id });
+  } else {
+    ev.choice = "cancel";
+    ev.outcome = "cancel";
+    const before = Math.round(rel.trust);
+    rel.trust = clamp(before - 10, 0, 100);
+    ev.trustBefore = before;
+    ev.trustAfter = Math.round(rel.trust);
+    ev.resolved = true;
+    addActivity(`${A.name}と${B.name}の特訓は中止になり、信頼が10減った`);
+    addChronicle("relation", "特訓は中止", `${dateStr(state)}、固い信頼で結ばれていた${A.name}と${B.name}は特訓を中止し、気まずさから信頼が10減った（${before} → ${ev.trustAfter}）。`, { entityId: A.id });
+  }
+  saveGame(true);
+  showWeeklyEventModal(after || "continue");
+  return true;
+}
+
+function resolveVictoryEvent(ev, choice, after) {
+  if (!ev || ev.kind !== "victory" || ev.resolved) return false;
+  if (choice === "pay") {
+    if (state.gold < 100) {
+      showToast("所持金が足りません（必要100G）", "bad");
+      return false;
+    }
+    const goldBefore = state.gold;
+    recordTx("酒場の勝利の祝い（100G）", -100);
+    ev.resolved = true;
+    ev.choice = "pay";
+    ev.outcome = "celebrated";
+    ev.goldBefore = goldBefore;
+    ev.goldAfter = state.gold;
+    addActivity(`${state.guild.name}は酒場で前回の勝利を祝い、出撃パーティに100Gを振る舞った`);
+    addChronicle("relation", "酒場で勝利の祝い", `${dateStr(state)}、${state.guild.name}は前回のリーグ戦勝利を祝して酒場《銀の杯》で宴を開き、出撃パーティをねぎらうために100Gを振る舞った。`);
+  } else {
+    const members = activeAdvs();
+    for (const a of members) {
+      const before = clamp(Math.round(Number(a.loyalty) || 0), 0, 100);
+      a.loyalty = clamp(before - 10, 0, 100);
+    }
+    ev.resolved = true;
+    ev.choice = "cancel";
+    ev.outcome = "canceled";
+    ev.memberCount = members.length;
+    addActivity(`酒場での勝利の祝いを中止し、団員全員の信頼が10下がった`);
+    addChronicle("relation", "勝利の祝いを中止", `${dateStr(state)}、${state.guild.name}は前回のリーグ戦勝利の祝いを中止し、酒場の宴は開かれなかった。団員全員の信頼が10下がった（${members.length}名）。`);
+  }
+  saveGame(true);
+  showWeeklyEventModal(after || "continue");
+  return true;
+}
+
+function resolveWeaponIncident(ev, choice, after) {
+  if (!ev || ev.kind !== "weapon" || ev.resolved) return false;
+  const A = getAnyAdv(ev.aId), B = getAnyAdv(ev.bId);
+  if (!A || !B) return false;
+  const rel = ensureRelation(A.id, B.id);
+  const victim = getAnyAdv(ev.victimId) || A;
+  const culprit = getAnyAdv(ev.culpritId) || B;
+  if (choice === "pay" && state.gold < 50) {
+    showToast("所持金が足りません（必要50G）", "bad");
+    return false;
+  }
+  const before = Math.round(rel.rival);
+  let outcome = "forgiven";
+  let cTitle = "", cText = "", aText = "";
+  const d = dateStr(state);
+  if (choice === "pay") {
+    recordTx("大事な武器の弁償（50G）", -50);
+    outcome = "forgiven";
+    cTitle = "武器の弁償（50G）";
+    cText = `${d}、${culprit.name}が${victim.name}の大事な武器を踏んづけた一件で、${culprit.name}は50Gを渡して謝罪し、${victim.name}は快く許した。確執 ${before} → ${Math.round(rel.rival)}。`;
+    aText = `${culprit.name}が${victim.name}の大事な武器を踏んづけ、50Gを渡して許してもらった`;
+  } else if (choice === "mediate") {
+    if (chance(0.5)) {
+      outcome = "forgiven";
+      cTitle = "仲裁で和解";
+      cText = `${d}、${culprit.name}が${victim.name}の大事な武器を踏んづけた一件に仲裁が入り、${victim.name}は${culprit.name}を許した。確執 ${before} → ${Math.round(rel.rival)}。`;
+      aText = `${culprit.name}と${victim.name}の間に仲裁が入り、${victim.name}が${culprit.name}を許した`;
+    } else {
+      outcome = "unforgiven";
+      rel.rival = clamp(before + 10, 0, 100);
+      cTitle = "武器の件で仲裁に失敗";
+      cText = `${d}、${culprit.name}が${victim.name}の大事な武器を踏んづけた一件に仲裁が入ったが、${victim.name}は許さなかった。二人の確執が10上がった（${before} → ${Math.round(rel.rival)}）。`;
+      aText = `${culprit.name}と${victim.name}の仲裁に失敗し、${victim.name}は${culprit.name}を許さず確執が10上がった`;
+    }
+  } else {
+    choice = "ignore";
+    outcome = "unforgiven";
+    rel.rival = clamp(before + 10, 0, 100);
+    cTitle = "大事な武器を踏んづける";
+    cText = `${d}、${culprit.name}が${victim.name}の大事な武器を踏んづけ、そのまま放置されたため、${victim.name}は${culprit.name}を許さなかった。二人の確執が10上がった（${before} → ${Math.round(rel.rival)}）。`;
+    aText = `${culprit.name}が${victim.name}の大事な武器を踏んづけ、放置したため確執が10上がった`;
+  }
+  ev.resolved = true;
+  ev.choice = choice;
+  ev.outcome = outcome;
+  ev.rivalBefore = before;
+  ev.rivalAfter = Math.round(rel.rival);
+  addActivity(aText);
+  addChronicle("relation", cTitle, cText, { entityId: A.id });
+  saveGame(true);
+  showWeeklyEventModal(after || "continue");
+  return true;
+}
+
+function resolveWalletIncident(ev, choice, after) {
+  if (!ev || ev.kind !== "wallet" || ev.resolved) return false;
+  const loser = getAnyAdv(ev.loserId) || getAnyAdv(ev.aId);
+  const suspect = getAnyAdv(ev.suspectId) || getAnyAdv(ev.bId);
+  if (!loser || !suspect) return false;
+  const rel = ensureRelation(loser.id, suspect.id);
+  if (choice === "pay" && state.gold < 50) {
+    showToast("所持金が足りません（必要50G）", "bad");
+    return false;
+  }
+  const before = Math.round(rel.trust);
+  const rivalBefore = Math.round(rel.rival);
+  const changeRival = (delta) => { rel.rival = clamp(rivalBefore + delta, 0, 100); };
+  let outcome = "found";
+  let cTitle = "", cText = "", aText = "";
+  const d = dateStr(state);
+  if (choice === "pay") {
+    const goldBefore = state.gold;
+    recordTx("財布の弁償（50G）", -50);
+    outcome = "paid";
+    ev.goldBefore = goldBefore;
+    ev.goldAfter = state.gold;
+    cTitle = "財布を弁償（50G）";
+    cText = `${d}、${loser.name}の財布が見つからない件で、ギルドは${loser.name}に50Gを渡して補償した。${loser.name}は納得し、${suspect.name}への疑いも収まった。信頼 ${before} → ${before}、確執 ${rivalBefore} → ${rivalBefore}。`;
+    aText = `${loser.name}の財布紛失で50Gを補償し、${suspect.name}への疑いが収まった`;
+  } else if (choice === "search") {
+    if (chance(0.5)) {
+      outcome = "found";
+      cTitle = "みんなで探して財布発見";
+      cText = `${d}、${loser.name}の財布が見つからない件で、団員みんなで探し回ったところ財布が見つかった。${suspect.name}への疑いは晴れ、二人の信頼は${before}、確執は${rivalBefore}のまま。`;
+      aText = `みんなで探した結果、${loser.name}の財布が見つかり、${suspect.name}への疑いが晴れた`;
+    } else {
+      outcome = "notfound";
+      rel.trust = clamp(Math.round(before * 0.5), 0, 100);
+      changeRival(5);
+      cTitle = "財布が見つからず";
+      cText = `${d}、${loser.name}の財布が見つからない件で、団員みんなで探し回ったが財布は見つからなかった。${loser.name}は${suspect.name}を疑い続け、二人の信頼が50%減り（${before} → ${Math.round(rel.trust)}）、確執が5上がった（${rivalBefore} → ${Math.round(rel.rival)}）。`;
+      aText = `みんなで探したが${loser.name}の財布は見つからず、${suspect.name}を疑って二人の信頼が50%減り、確執が5上がった`;
+    }
+  } else {
+    choice = "ignore";
+    outcome = "notfound";
+    rel.trust = clamp(Math.round(before * 0.5), 0, 100);
+    changeRival(5);
+    cTitle = "財布紛失を放置";
+    cText = `${d}、${loser.name}の財布が見つからない件をそのままにしたため、${loser.name}は${suspect.name}を疑い続け、二人の信頼が50%減り（${before} → ${Math.round(rel.trust)}）、確執が5上がった（${rivalBefore} → ${Math.round(rel.rival)}）。`;
+    aText = `${loser.name}の財布紛失を放置し、${suspect.name}への疑いが残って二人の信頼が50%減り、確執が5上がった`;
+  }
+  ev.resolved = true;
+  ev.choice = choice;
+  ev.outcome = outcome;
+  ev.trustBefore = before;
+  ev.trustAfter = Math.round(rel.trust);
+  ev.rivalBefore = rivalBefore;
+  ev.rivalAfter = Math.round(rel.rival);
+  addActivity(aText);
+  addChronicle("relation", cTitle, cText, { entityId: loser.id });
+  saveGame(true);
+  showWeeklyEventModal(after || "continue");
+  return true;
+}
+
+function finishWeeklyEvent(after) {
+  if (!state) return;
+  if (Array.isArray(state.pendingWeekEvents) && state.pendingWeekEvents.length) state.pendingWeekEvents.shift();
+  saveGame(true);
+  if (Array.isArray(state.pendingWeekEvents) && state.pendingWeekEvents.length) {
+    showWeeklyEventModal(after || "continue");
+    return;
+  }
+  closeModal();
+  if (after === "continue") continueAfterReport();
+  else afterStateChange();
+}
+
+/* ---------- event modal UI ---------- */
+function showWeeklyEventModal(after) {
+  if (!state) return;
+  if (!Array.isArray(state.pendingWeekEvents)) state.pendingWeekEvents = [];
+  while (state.pendingWeekEvents.length) {
+    const ev0 = state.pendingWeekEvents[0];
+    if (ev0 && getAnyAdv(ev0.aId) && getAnyAdv(ev0.bId)) break;
+    state.pendingWeekEvents.shift();
+  }
+  if (!state.pendingWeekEvents.length) {
+    if (after === "continue") continueAfterReport();
+    else afterStateChange();
+    return;
+  }
+  const ev = state.pendingWeekEvents[0];
+  view.modal = { type: "weeklyEvent", after: after || "continue", eventId: ev.id };
+  openModal(weeklyEventModalHTML(ev), "wide weekly-event-modal " + (ev.kind === "marriage" ? "marriage-event" : ev.kind === "training" ? "training-event" : ev.kind === "victory" ? "victory-event" : ev.kind === "weapon" ? "weapon-event" : ev.kind === "wallet" ? "wallet-event" : "quarrel-event"));
+}
+
+function happyFaceOverlayHTML(adv) {
+  const R = RACES[adv.race] || RACES.human;
+  const skin = (adv.appearance && adv.appearance.skin) || R.skin || "#f0c9a8";
+  return `<svg class="happy-face" viewBox="0 0 80 80" aria-hidden="true">
+    <ellipse cx="33.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <ellipse cx="46.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <path d="M30.2 37.2q3.3-3.7 6.6 0M43.2 37.2q3.3-3.7 6.6 0" fill="none" stroke="#3b2a20" stroke-width="1.7" stroke-linecap="round"/>
+    <ellipse cx="29.6" cy="42.4" rx="3.2" ry="1.8" fill="#f08aa0" opacity=".38"/>
+    <ellipse cx="50.4" cy="42.4" rx="3.2" ry="1.8" fill="#f08aa0" opacity=".38"/>
+    <path d="M34 43.7q6 5.7 12 0q-6 1.5-12 0Z" fill="#8a3c32" stroke="#5a2822" stroke-width=".8" stroke-linejoin="round"/>
+    <path d="M35.4 44.5q4.6 2.3 9.2 0" fill="none" stroke="#fff3e8" stroke-width="1.2" stroke-linecap="round" opacity=".9"/>
+  </svg>`;
+}
+
+function marriageEventHTML(ev, A, B) {
+  const brideFirst = genderOf(A) === "female";
+  const person = (adv, isBride) => `<div class="wedding-person ${isBride ? "bride" : "groom"}">${portraitSVG(adv, 124)}${happyFaceOverlayHTML(adv)}${isBride ? '<span class="wedding-veil" aria-hidden="true"></span>' : '<span class="wedding-crown" aria-hidden="true"></span>'}</div>`;
+  return `<div class="we-head">
+      <div class="we-eyebrow marriage">${icon("heart", 13)} 週初めのイベント ／ 結婚</div>
+      <div class="we-title">${esc(A.name)} と ${esc(B.name)} の結婚式</div>
+      <div class="we-sub">${ev.year}年 ${seasonName(ev.season)} 第${ev.week}週 ／ 人間関係に「結婚」が追加されました</div>
+    </div>
+    <div class="we-stage marriage-stage">
+      <div class="we-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+      <div class="wedding-couple">
+        ${brideFirst ? person(A, true) + person(B, false) : person(B, true) + person(A, false)}
+      </div>
+      <div class="wedding-caption">${icon("spark", 13)} 二人は幸せいっぱいの笑顔で寄り添っている ${icon("spark", 13)}</div>
+    </div>
+    <div class="we-text">長い遠征で固い信頼と愛を育んだ${esc(A.name)}と${esc(B.name)}は、仲間たちの祝福の中、結婚しました。<br>これからは夫婦として、他の誰かと結婚することはできません。<br>同じパーティーで戦うと、専用の夫婦連携《比翼》が発動します。</div>
+    <div class="modal-actions"><button class="btn btn-primary btn-lg" data-action="weekly_event_continue">${icon("heart", 16)}二人を祝福する</button></div>`;
+}
+
+function angryFaceOverlayHTML(adv) {
+  const R = RACES[adv.race] || RACES.human;
+  const skin = (adv.appearance && adv.appearance.skin) || R.skin || "#f0c9a8";
+  return `<svg class="angry-face" viewBox="0 0 80 80" aria-hidden="true">
+    <ellipse cx="33.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <ellipse cx="46.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <path d="M30 36.8q3.4 2 6.6 0M43.4 36.8q3.2 2 6.6 0" fill="none" stroke="#3b2a20" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M30 32.6l6.4 1.8M50 32.6l-6.4 1.8" fill="none" stroke="#4a2c22" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M35.2 45.4q4.8-3.2 9.6 0" fill="none" stroke="#6a3028" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>`;
+}
+function quarrelPortraitHTML(adv, side) {
+  return `<div class="quarrel-person ${side}">${portraitSVG(adv, 92)}${angryFaceOverlayHTML(adv)}</div>`;
+}
+function quarrelEventHTML(ev, A, B) {
+  const rel = getRelation(A.id, B.id) || ensureRelation(A.id, B.id);
+  const sc = QUARREL_SCENES[((Number(ev.variant) || 0) % QUARREL_SCENES.length + QUARREL_SCENES.length) % QUARREL_SCENES.length];
+  const an = esc(A.given), bn = esc(B.given);
+  let resultTitle = "", resultText = "", resultCls = "good";
+  if (ev.resolved) {
+    if (ev.outcome === "reconciled") {
+      resultTitle = "仲直り！";
+      resultText = ev.choice === "pay"
+        ? `${an}と${bn}に50Gを手渡すと、二人は照れくさそうに笑い合い、仲直りした。確執が10下がった。`
+        : `仲裁に入ったことで、${an}と${bn}は素直に謝り合い、仲直りした。確執が10下がった。`;
+    } else {
+      resultTitle = "喧嘩発生…";
+      resultCls = "bad";
+      resultText = ev.choice === "mediate"
+        ? `仲裁に入ったが、${an}と${bn}の言い争いは収まらなかった…。信頼が33%減り、確執が10上がった。`
+        : `${an}と${bn}の喧嘩は収まらず、そのまま言い争いになってしまった…。信頼が50%減り、確執が10上がった。`;
+    }
+  }
+  const goldShort = state.gold < 50;
+  const tBefore = ev.trustBefore, tAfter = ev.trustAfter;
+  const tDiff = Math.max(0, (tBefore || 0) - (tAfter || 0));
+  const rBefore = ev.rivalBefore == null ? Math.round(rel.rival) : ev.rivalBefore;
+  const rAfter = ev.rivalAfter == null ? Math.round(rel.rival) : ev.rivalAfter;
+  const rDiff = rAfter - rBefore;
+  const rDiffTxt = rDiff > 0 ? `（+${rDiff}）` : rDiff < 0 ? `（−${-rDiff}）` : "（変化なし）";
+  return `<div class="we-head">
+      <div class="we-eyebrow quarrel">${icon("swords", 13)} 週初めのイベント ／ 喧嘩</div>
+      <div class="we-title">${esc(sc.title)}</div>
+      <div class="we-sub">${ev.year}年 ${seasonName(ev.season)} 第${ev.week}週 ／ 確執 ${Math.round(rel.rival)} の二人</div>
+    </div>
+    <div class="we-stage quarrel-stage">
+      <div class="quarrel-couple">${quarrelPortraitHTML(A, "left")}<div class="quarrel-bolt">${icon("swords", 30)}</div>${quarrelPortraitHTML(B, "right")}</div>
+      <div class="quarrel-caption">${an} と ${bn} が言い争っている…</div>
+    </div>
+    <div class="we-text">${esc(sc.line(A.given, B.given))}</div>
+    ${!ev.resolved ? `<div class="we-choices">
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="ignore">
+        <span class="we-choice-ico">${icon("clock", 16)}</span><span class="grow"><b>ほっておく</b><small>100%で喧嘩発生・信頼が50%減り、確執が10上がる</small></span>
+      </button>
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="mediate">
+        <span class="we-choice-ico">${icon("users", 16)}</span><span class="grow"><b>仲裁する</b><small>50%で仲直り（確執−10）／50%で喧嘩発生・信頼33%減・確執+10</small></span>
+      </button>
+      <button type="button" class="we-choice pay" data-action="weekly_event_choice" data-choice="pay" ${goldShort ? "disabled" : ""}>
+        <span class="we-choice-ico">${icon("coins", 16)}</span><span class="grow"><b>二人に50Gを渡す</b><small>100%で仲直り（確執−10・所持金 −50G${goldShort ? "／所持金不足" : ""}）</small></span>
+      </button>
+    </div>` : `<div class="we-result ${resultCls}">
+      <div class="we-result-title">${esc(resultTitle)}</div>
+      <div class="we-result-text">${esc(resultText)}</div>
+      <div class="we-result-change">信頼 ${tBefore} → ${tAfter}${tDiff ? `（−${tDiff}）` : "（変化なし）"} ／ 確執 ${rBefore} → ${rAfter}${rDiffTxt}${ev.choice === "pay" ? " ／ 所持金 −50G" : ""}</div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" data-action="weekly_event_continue">次へ進む</button></div>`}`;
+}
+
+function trainingFaceOverlayHTML(adv) {
+  const R = RACES[adv.race] || RACES.human;
+  const skin = (adv.appearance && adv.appearance.skin) || R.skin || "#f0c9a8";
+  return `<svg class="training-face" viewBox="0 0 80 80" aria-hidden="true">
+    <ellipse cx="40" cy="44.8" rx="6.8" ry="3.4" fill="${skin}"/>
+    <path d="M29.6 32.4l6.4 1.6M50.4 32.4l-6.4 1.6" fill="none" stroke="#4a2c22" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="29.6" cy="42.4" rx="3" ry="1.7" fill="#f08aa0" opacity=".32"/>
+    <ellipse cx="50.4" cy="42.4" rx="3" ry="1.7" fill="#f08aa0" opacity=".32"/>
+    <path d="M34.6 43.8q5.4 4.4 10.8 0" fill="none" stroke="#6a3028" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M61.5 22.5c1.8 2.6 2.6 4.2 2.6 5.4a2.6 2.6 0 0 1-5.2 0c0-1.2.8-2.8 2.6-5.4Z" fill="#8ed3ff" stroke="#dff4ff" stroke-width=".7"/>
+  </svg>`;
+}
+function trainingEventHTML(ev, A, B) {
+  const rel = getRelation(A.id, B.id) || ensureRelation(A.id, B.id);
+  const an = esc(A.name), bn = esc(B.name);
+  const person = (adv, side) => `<div class="training-person ${side}">${portraitSVG(adv, 112)}${trainingFaceOverlayHTML(adv)}</div>`;
+  let resultHTML = "";
+  if (ev.resolved) {
+    if (ev.outcome === "training") {
+      const intense = ev.choice === "intense";
+      const rows = (ev.results || []).map(r => `<div class="we-training-row"><b>${esc(r.name)}</b><span>経験値 +${ev.xp || r.xp}${r.levels > 0 ? `　Lv.${r.levelBefore} → Lv.${r.levelAfter}` : ""}</span></div>`).join("");
+      resultHTML = `<div class="we-result good">
+        <div class="we-result-title">${intense ? "猛特訓完了！" : "特訓完了！"}</div>
+        <div class="we-result-text">${esc(A.name)}と${esc(B.name)}は${intense ? "汗だくになりながらも互いを鼓舞し合い" : "息を合わせて声をかけ合い"}、${intense ? "猛特訓" : "特訓"}をやり遂げた！</div>
+        <div class="we-training-gains">${rows}</div>
+      </div>`;
+    } else {
+      const diff = Math.max(0, (ev.trustBefore || 0) - (ev.trustAfter || 0));
+      resultHTML = `<div class="we-result bad">
+        <div class="we-result-title">特訓は中止…</div>
+        <div class="we-result-text">声をかけづらくなり、${esc(A.name)}と${esc(B.name)}の特訓は中止になった…。二人の信頼が10減った。</div>
+        <div class="we-result-change">信頼 ${ev.trustBefore} → ${ev.trustAfter}${diff ? `（−${diff}）` : "（変化なし）"}</div>
+      </div>`;
+    }
+  }
+  return `<div class="we-head">
+      <div class="we-eyebrow training">${icon("spark", 13)} 週初めのイベント ／ 特訓</div>
+      <div class="we-title">${an} と ${bn} のいっしょに特訓</div>
+      <div class="we-sub">${ev.year}年 ${seasonName(ev.season)} 第${ev.week}週 ／ 信頼 ${Math.round(rel.trust)} の二人</div>
+    </div>
+    <div class="we-stage training-stage">
+      <div class="training-sparks" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+      <div class="training-couple">${person(A, "left")}<div class="training-burst">${icon("spark", 28)}</div>${person(B, "right")}</div>
+      <div class="training-caption">${icon("activity", 13)} 二人は息を合わせて稽古に励んでいる ${icon("activity", 13)}</div>
+    </div>
+    <div class="we-text">信頼で固く結ばれた${an}と${bn}は、休憩時間に一緒に腕を磨くことにした。${esc(A.given)}と${esc(B.given)}、二人きりの特訓にどう挑む？</div>
+    ${!ev.resolved ? `<div class="we-choices">
+      <button type="button" class="we-choice intense" data-action="weekly_event_choice" data-choice="intense">
+        <span class="we-choice-ico">${icon("spark", 16)}</span><span class="grow"><b>猛特訓</b><small>二人の経験値 +200</small></span>
+      </button>
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="normal">
+        <span class="we-choice-ico">${icon("activity", 16)}</span><span class="grow"><b>特訓</b><small>二人の経験値 +100</small></span>
+      </button>
+      <button type="button" class="we-choice cancel" data-action="weekly_event_choice" data-choice="cancel">
+        <span class="we-choice-ico">${icon("x", 16)}</span><span class="grow"><b>中止</b><small>特訓をやめる（信頼が10減る）</small></span>
+      </button>
+    </div>` : `${resultHTML}<div class="modal-actions"><button class="btn btn-primary" data-action="weekly_event_continue">次へ進む</button></div>`}`;
+}
+
+function victoryEventHTML(ev) {
+  const ids = Array.isArray(ev.partyIds) && ev.partyIds.length ? ev.partyIds : (state.party || []);
+  let party = ids.map(getAnyAdv).filter(a => a && a.status === "active");
+  if (!party.length) party = partyAdvs();
+  const head = `${ev.matchLabel ? esc(ev.matchLabel) : "前回のリーグ戦"}の勝利${ev.oppName ? `（vs ${esc(ev.oppName)}）` : ""}`;
+  const people = party.map(a => `<div class="victory-person">${portraitSVG(a, 72)}<span>${esc(a.given || a.name)}</span></div>`).join("");
+  let resultHTML = "";
+  if (ev.resolved) {
+    if (ev.outcome === "celebrated") {
+      const spent = Math.max(0, (ev.goldBefore || 0) - (ev.goldAfter || 0));
+      resultHTML = `<div class="we-result good">
+        <div class="we-result-title">祝杯をあげた！</div>
+        <div class="we-result-text">100Gで酒と料理を振る舞い、酒場《銀の杯》は大いに盛り上がった。出撃パーティは勝利の余韻に浸り、団員たちの笑い声が響いている。</div>
+        <div class="we-result-change">所持金 ${fmt(ev.goldBefore || 0)}G → ${fmt(ev.goldAfter || 0)}G（−${fmt(spent)}G）</div>
+      </div>`;
+    } else {
+      resultHTML = `<div class="we-result bad">
+        <div class="we-result-title">祝いを中止…</div>
+        <div class="we-result-text">宴は開かれず、酒場《銀の杯》は静まり返った。楽しみにしていた団員全員の信頼が10下がった…。</div>
+        <div class="we-result-change">団員 ${ev.memberCount || 0}名の信頼 −10（忠誠心ダウン）</div>
+      </div>`;
+    }
+  }
+  const goldShort = state.gold < 100;
+  return `<div class="we-head">
+      <div class="we-eyebrow victory">${icon("trophy", 13)} 週初めのイベント ／ 勝利の祝い</div>
+      <div class="we-title">酒場の勝利の祝い</div>
+      <div class="we-sub">${ev.year}年 ${seasonName(ev.season)} 第${ev.week}週 ／ ${head}</div>
+    </div>
+    <div class="we-stage victory-stage">
+      <div class="victory-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="victory-banner">${icon("trophy", 15)} 酒場《銀の杯》・祝杯 ${icon("spark", 15)}</div>
+      <div class="victory-party">${people}</div>
+      <div class="victory-caption">${icon("coins", 13)} 主役の出撃パーティが勢ぞろい ${icon("spark", 13)}</div>
+    </div>
+    <div class="we-text">前回のリーグ戦で勝利を収めた${party.length}人の出撃パーティが、酒場《銀の杯》で祝杯をあげている。このまま宴を開いて100Gを振る舞うか、それとも中止するか。<br><b>中止すると、団員全員の信頼が10下がります。</b></div>
+    ${!ev.resolved ? `<div class="we-choices">
+      <button type="button" class="we-choice pay" data-action="weekly_event_choice" data-choice="pay" ${goldShort ? "disabled" : ""}>
+        <span class="we-choice-ico">${icon("coins", 16)}</span><span class="grow"><b>100Gを出す</b><small>酒場で祝いを開く（所持金 −100G${goldShort ? "／所持金不足" : ""}）</small></span>
+      </button>
+      <button type="button" class="we-choice cancel" data-action="weekly_event_choice" data-choice="cancel">
+        <span class="we-choice-ico">${icon("x", 16)}</span><span class="grow"><b>中止</b><small>祝いをやめる（団員全員の信頼が10ダウン）</small></span>
+      </button>
+    </div>` : `${resultHTML}<div class="modal-actions"><button class="btn btn-primary" data-action="weekly_event_continue">次へ進む</button></div>`}`;
+}
+
+function guiltyFaceOverlayHTML(adv) {
+  const R = RACES[adv.race] || RACES.human;
+  const skin = (adv.appearance && adv.appearance.skin) || R.skin || "#f0c9a8";
+  return `<svg class="guilty-face" viewBox="0 0 80 80" aria-hidden="true">
+    <ellipse cx="33.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <ellipse cx="46.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <path d="M30 36.8q3.4 1.8 6.6 0M43.4 36.8q3.2 1.8 6.6 0" fill="none" stroke="#3b2a20" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M29.8 32.8q3.6-2.2 7-.6M50.2 32.8q-3.6-2.2-7-.6" fill="none" stroke="#4a2c22" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M35.4 44.8q4.6-2.2 9.2 0" fill="none" stroke="#6a3028" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M61 22c1.8 2.6 2.6 4.2 2.6 5.4a2.6 2.6 0 0 1-5.2 0c0-1.2.8-2.8 2.6-5.4Z" fill="#8ed3ff" stroke="#dff4ff" stroke-width=".7"/>
+  </svg>`;
+}
+function weaponPersonHTML(adv, side, face) {
+  return `<div class="weapon-person ${side}">${portraitSVG(adv, 96)}${face}</div>`;
+}
+function weaponEventHTML(ev, A, B) {
+  const rel = getRelation(A.id, B.id) || ensureRelation(A.id, B.id);
+  const victim = getAnyAdv(ev.victimId) || A;
+  const culprit = getAnyAdv(ev.culpritId) || B;
+  const vn = esc(victim.given), cn = esc(culprit.given);
+  let resultTitle = "", resultText = "", resultCls = "good";
+  if (ev.resolved) {
+    if (ev.outcome === "forgiven") {
+      if (ev.choice === "pay") {
+        resultTitle = "許してもらった！";
+        resultText = `${cn}は${vn}に50Gを渡して謝罪し、${vn}は快く許した。`;
+      } else {
+        resultTitle = "仲直り！";
+        resultText = `仲裁に入ったことで、${vn}は${cn}を許し、二人は和解した。`;
+      }
+    } else {
+      resultCls = "bad";
+      if (ev.choice === "mediate") {
+        resultTitle = "仲裁失敗…";
+        resultText = `仲裁に入ったが、${vn}の怒りは収まらず、${cn}を許さなかった…。確執が10上がった。`;
+      } else {
+        resultTitle = "こじれてしまった…";
+        resultText = `${vn}は大事な武器を踏まれたまま、${cn}を許さなかった…。確執が10上がった。`;
+      }
+    }
+  }
+  const diff = Math.max(0, (ev.rivalAfter || 0) - (ev.rivalBefore || 0));
+  const goldShort = state.gold < 50;
+  return `<div class="we-head">
+      <div class="we-eyebrow weapon">${icon("alert", 13)} 週初めのイベント ／ 武器を踏んづける</div>
+      <div class="we-title">大事な武器を踏んづけた！</div>
+      <div class="we-sub">${ev.year}年 ${seasonName(ev.season)} 第${ev.week}週 ／ 信頼 ${Math.round(rel.trust)} の二人</div>
+    </div>
+    <div class="we-stage weapon-stage">
+      <div class="weapon-couple">${weaponPersonHTML(victim, "left", angryFaceOverlayHTML(victim))}<div class="weapon-drop">${icon("swords", 28)}<span>大事な武器</span></div>${weaponPersonHTML(culprit, "right", guiltyFaceOverlayHTML(culprit))}</div>
+      <div class="weapon-caption">${vn} の大事な武器を ${cn} が踏んづけてしまった…</div>
+    </div>
+    <div class="we-text">${cn}がうっかり${vn}の大事な武器を踏んづけてしまった！${vn}は怒りをあらわにしている。この場をどう収める？</div>
+    ${!ev.resolved ? `<div class="we-choices">
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="ignore">
+        <span class="we-choice-ico">${icon("clock", 16)}</span><span class="grow"><b>ほっておく</b><small>そのまま放置する（確執が10上がる）</small></span>
+      </button>
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="mediate">
+        <span class="we-choice-ico">${icon("users", 16)}</span><span class="grow"><b>仲裁する</b><small>50%で許す／失敗すると確執が10上がる</small></span>
+      </button>
+      <button type="button" class="we-choice pay" data-action="weekly_event_choice" data-choice="pay" ${goldShort ? "disabled" : ""}>
+        <span class="we-choice-ico">${icon("coins", 16)}</span><span class="grow"><b>50Gを渡す</b><small>100%で許す（所持金 −50G${goldShort ? "／所持金不足" : ""}）</small></span>
+      </button>
+    </div>` : `<div class="we-result ${resultCls}">
+      <div class="we-result-title">${esc(resultTitle)}</div>
+      <div class="we-result-text">${esc(resultText)}</div>
+      <div class="we-result-change">確執 ${ev.rivalBefore} → ${ev.rivalAfter}${diff ? `（+${diff}）` : "（変化なし）"}${ev.choice === "pay" ? " ／ 所持金 −50G" : ""}</div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" data-action="weekly_event_continue">次へ進む</button></div>`}`;
+}
+
+function sadFaceOverlayHTML(adv) {
+  const R = RACES[adv.race] || RACES.human;
+  const skin = (adv.appearance && adv.appearance.skin) || R.skin || "#f0c9a8";
+  return `<svg class="sad-face" viewBox="0 0 80 80" aria-hidden="true">
+    <ellipse cx="33.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <ellipse cx="46.5" cy="37" rx="3.9" ry="3.5" fill="${skin}"/>
+    <path d="M30 37.2q3.3-1.8 6.6 0M43.4 37.2q3.2-1.8 6.6 0" fill="none" stroke="#3b2a20" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M29.8 32.4q3.6 1.4 6.8-.3M50.2 32.4q-3.6 1.4-6.8-.3" fill="none" stroke="#4a2c22" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M35 46.4q5-3.4 10 0" fill="none" stroke="#6a3028" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M33.5 41.6c1 1.6 1.5 2.6 1.5 3.4a1.5 1.5 0 0 1-3 0c0-.8.5-1.8 1.5-3.4Z" fill="#8ed3ff" stroke="#dff4ff" stroke-width=".5"/>
+  </svg>`;
+}
+function walletPersonHTML(adv, side, face) {
+  return `<div class="wallet-person ${side}">${portraitSVG(adv, 96)}${face}</div>`;
+}
+function walletEventHTML(ev, A, B) {
+  const rel = getRelation(A.id, B.id) || ensureRelation(A.id, B.id);
+  const loser = getAnyAdv(ev.loserId) || A;
+  const suspect = getAnyAdv(ev.suspectId) || B;
+  const ln = esc(loser.given), sn = esc(suspect.given);
+  const before = ev.trustBefore == null ? Math.round(rel.trust) : ev.trustBefore;
+  const after = ev.trustAfter == null ? Math.round(rel.trust) : ev.trustAfter;
+  const diff = Math.max(0, before - after);
+  const rBefore = ev.rivalBefore == null ? Math.round(rel.rival) : ev.rivalBefore;
+  const rAfter = ev.rivalAfter == null ? Math.round(rel.rival) : ev.rivalAfter;
+  const rDiff = Math.max(0, rAfter - rBefore);
+  let resultTitle = "", resultText = "", resultCls = "good";
+  if (ev.resolved) {
+    if (ev.outcome === "found") {
+      resultTitle = "財布が見つかった！";
+      resultText = `みんなで探し回ると、${ln}の財布がひっそりと見つかった！ ${sn}への疑いは晴れ、二人はほっとした。`;
+    } else if (ev.outcome === "paid") {
+      resultTitle = "財布を補償した";
+      resultText = `${ln}に50Gを渡して新しい財布を買ってもらった。${ln}は納得し、${sn}への疑いも収まった。`;
+    } else {
+      resultCls = "bad";
+      resultTitle = ev.choice === "search" ? "見つからなかった…" : "疑いが残った…";
+      resultText = ev.choice === "search"
+        ? `みんなで探し回ったが、財布は見つからなかった…。${ln}は${sn}を疑い続け、二人の信頼が50%減り、確執も5上がった。`
+        : `財布は見つからないまま、${ln}は${sn}を疑い続けた…。二人の信頼が50%減り、確執も5上がった。`;
+    }
+  }
+  const goldShort = state.gold < 50;
+  const goldSpent = ev.goldBefore != null && ev.goldAfter != null ? Math.max(0, ev.goldBefore - ev.goldAfter) : 50;
+  return `<div class="we-head">
+      <div class="we-eyebrow wallet">${icon("coins", 13)} 週初めのイベント ／ 財布紛失</div>
+      <div class="we-title">財布がなくなった！</div>
+      <div class="we-sub">${ev.year}年 ${seasonName(ev.season)} 第${ev.week}週 ／ 信頼 ${Math.round(rel.trust)} の二人</div>
+    </div>
+    <div class="we-stage wallet-stage">
+      <div class="wallet-couple">${walletPersonHTML(loser, "left", sadFaceOverlayHTML(loser))}<div class="wallet-missing">${icon("coins", 26)}<span>財布がない</span></div>${walletPersonHTML(suspect, "right", angryFaceOverlayHTML(suspect))}</div>
+      <div class="wallet-caption">${ln} の財布が消え、${sn} が疑われている…</div>
+    </div>
+    <div class="we-text">${ln}の財布が見当たらない！ ${ln}は「${sn}が盗んだに違いない」と疑っているが、${sn}は「身に覚えがない」と反論している。この疑いをどうする？</div>
+    ${!ev.resolved ? `<div class="we-choices">
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="ignore">
+        <span class="we-choice-ico">${icon("clock", 16)}</span><span class="grow"><b>ほっておく</b><small>そのままにする（二人の信頼が50%ダウン・確執+5）</small></span>
+      </button>
+      <button type="button" class="we-choice" data-action="weekly_event_choice" data-choice="search">
+        <span class="we-choice-ico">${icon("search", 16)}</span><span class="grow"><b>みんなで探す</b><small>50%で見つかる／見つからないと二人の信頼が50%ダウン・確執+5</small></span>
+      </button>
+      <button type="button" class="we-choice pay" data-action="weekly_event_choice" data-choice="pay" ${goldShort ? "disabled" : ""}>
+        <span class="we-choice-ico">${icon("coins", 16)}</span><span class="grow"><b>お金を渡す</b><small>50Gを渡して補償する（所持金 −50G${goldShort ? "／所持金不足" : ""}）</small></span>
+      </button>
+    </div>` : `<div class="we-result ${resultCls}">
+      <div class="we-result-title">${esc(resultTitle)}</div>
+      <div class="we-result-text">${esc(resultText)}</div>
+      <div class="we-result-change">信頼 ${before} → ${after}${diff ? `（−${diff}）` : "（変化なし）"} ／ 確執 ${rBefore} → ${rAfter}${rDiff ? `（+${rDiff}）` : "（変化なし）"}${ev.choice === "pay" ? ` ／ 所持金 −${fmt(goldSpent)}G` : ""}</div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" data-action="weekly_event_continue">次へ進む</button></div>`}`;
+}
+
+function weeklyEventModalHTML(ev) {
+  const A = getAnyAdv(ev.aId), B = getAnyAdv(ev.bId);
+  if (!A || !B) return "";
+  if (ev.kind === "marriage") return marriageEventHTML(ev, A, B);
+  if (ev.kind === "training") return trainingEventHTML(ev, A, B);
+  if (ev.kind === "victory") return victoryEventHTML(ev);
+  if (ev.kind === "weapon") return weaponEventHTML(ev, A, B);
+  if (ev.kind === "wallet") return walletEventHTML(ev, A, B);
+  return quarrelEventHTML(ev, A, B);
 }
 
 
@@ -5370,6 +6367,16 @@ function trySynergy(hero, target, ctx) {
   for (const a of helpers) {
     const rel = getRelation(hero.advId, a.advId);
     if (!rel) continue;
+    if (relationIsMarried(rel)) {
+      if (!ctx.comboUsed.has(a.uid) && chance(0.45)) {
+        ctx.comboUsed.add(a.uid);
+        roundLog(ctx, `夫婦連携《比翼》！ ${a.name}が${hero.name}に寄り添い、続けて攻撃する！`, "rl-good");
+        const mp = a.role === "tank" ? a.atk * 0.64 : a.role === "support" ? a.mag * 0.68 : a.atk * 0.56;
+        strike(a, target, mp, { type: "phys", label: "夫婦連携", defFactor: 0.42, canCrit: true, critChance: 0.08 + a.luck * 0.005 }, ctx);
+        break;
+      }
+      continue;
+    }
     if (rel.friend >= 35 && !ctx.comboUsed.has(a.uid) && chance(0.28 + rel.friend / 450)) {
       ctx.comboUsed.add(a.uid);
       roundLog(ctx, `連携《${rel.friend >= 60 ? "盟友" : "息吹"}》！ ${a.name}が${hero.name}に続く！`, "rl-good");
@@ -6884,6 +7891,7 @@ function advanceWeek(report) {
   updatePlayerPower();
   playerGameOverCheck();
   if (state.gameOver) report.gameOver = state.gameOver;
+  if (!state.gameOver) rollWeeklyEvents(report);
   recordGuildLevelHistory();
   saveGame(true);
   return report;
@@ -6959,6 +7967,7 @@ function report_finish_rest(report, playedWeek) {
   updatePlayerPower();
   playerGameOverCheck();
   if (state.gameOver) report.gameOver = state.gameOver;
+  if (!state.gameOver) rollWeeklyEvents(report);
   recordGuildLevelHistory();
 }
 
@@ -8219,8 +9228,9 @@ function pageParty() {
   for (let i = 0; i < party.length; i++) for (let j = i + 1; j < party.length; j++) {
     const rel = getRelation(party[i].id, party[j].id); if (!rel) continue;
     const label = relationLabel(rel, party[i].id, party[j].id);
-    if (rel.friend >= 30 || rel.rival >= 30 || label === "家族" || label === "恋人" || label === "師弟") bonds.push({ a: party[i], b: party[j], label, rel });
+    if (rel.friend >= 30 || rel.rival >= 30 || label === "家族" || label === "恋人" || label === "結婚" || label === "師弟") bonds.push({ a: party[i], b: party[j], label, rel });
   }
+  const marriedBond = bonds.some(b => b.label === "結婚");
   const roleCounts = { tank: 0, dps: 0, support: 0 }; party.forEach(a => roleCounts[a.role]++);
   return `<div class="page">
     <div class="page-head"><div><h2>パーティー編成</h2><p>最大${pcap}人（${DIVISION_SHORT[pdi]}は${pcap}人PT。1部・2部は6人、3部・4部は5人、5部・6部は4人）。盾役が仲間をかばい、支援役が癒やし、攻撃役が敵を討ちます。同じ顔ぶれで遠征を重ねると絆が育ち、連携が生まれます。キャラクターをクリックすると能力・装備・契約を確認できます。</p></div>
@@ -8231,7 +9241,7 @@ function pageParty() {
         ${advCardHTML(a)}
         <button class="btn btn-round btn-subtle party-x" data-action="party_remove" data-id="${a.id}" aria-label="${esc(a.name)}を外す" title="パーティーから外す">${icon("x", 14)}</button>
       </div>` : `<button class="party-slot empty" data-action="nav" data-tab="adventurers"><div class="facility-icon" style="opacity:.6">${icon("plus", 18)}</div><div class="small">空き枠 ${i + 1}</div><div class="xs">冒険者を追加</div></button>`).join("")}</div>
-      <div class="synergy-box">${bonds.length ? bonds.map(b => `<span class="badge ${b.label === "家族" || b.label === "恋人" || b.label === "親友" ? "badge-gold" : b.label === "宿敵" || b.label === "ライバル" ? "badge-red" : "badge-green"}" title="友情${Math.round(b.rel.friend)}・信頼${Math.round(b.rel.trust)}・確執${Math.round(b.rel.rival)}">${esc(b.a.given)} × ${esc(b.b.given)}：${b.label}</span>`).join("") : `<span class="small muted">まだ特別な絆はありません。同じパーティーで遠征を重ねると人間関係が育ちます。</span>`}</div>
+      <div class="synergy-box">${bonds.length ? bonds.map(b => `<span class="badge ${b.label === "家族" || b.label === "恋人" || b.label === "結婚" || b.label === "親友" ? "badge-gold" : b.label === "宿敵" || b.label === "ライバル" ? "badge-red" : "badge-green"}" title="友情${Math.round(b.rel.friend)}・信頼${Math.round(b.rel.trust)}・確執${Math.round(b.rel.rival)}${b.label === "結婚" ? "／夫婦連携《比翼》" : ""}">${esc(b.a.given)} × ${esc(b.b.given)}：${b.label}</span>`).join("") : `<span class="small muted">まだ特別な絆はありません。同じパーティーで遠征を重ねると人間関係が育ちます。</span>`}${marriedBond ? `<div class="synergy-married-note">${icon("heart", 13)}<span><b>夫婦連携《比翼》</b>：結婚した夫婦が同じパーティーで戦うと、より強力な追撃が発動しやすくなります。</span></div>` : ""}</div>
     </section>
     <section class="card mt16">
       <div class="card-head"><h3>${icon("users", 16)} 控えの冒険者</h3><span class="more">療養中の団員は配置できません。治療は冒険者詳細から。</span></div>
@@ -8420,7 +9430,7 @@ function pageLeague() {
           <div class="reward-line"><span class="reward-pill">今節 残り <b>${SEASON_WEEKS - state.week + 1}週</b></span><span class="reward-pill">最高順位 <b>${Math.min(state.stats.bestRank || 6, pdi + 1)}部</b></span></div>
         </section>
         <section class="card mt16"><div class="card-head"><h3>${icon("trophy", 16)} ${DD_TOURNAMENT_NAME}</h3><span class="more">1部・2部 16ギルド</span></div>
-          <div class="small muted">1年の締めくくり、冬の後に開催される一発勝負のノックアウト。1部と2部の16ギルドが1回戦→準々決勝→準決勝→決勝の4ラウンドで戦います。組み合わせはルーレットで決定。優勝ギルドには${icon("trophy", 12)} Dragon's Dreamトロフィーと賞金 ${fmt(DD_CHAMPION_PRIZE)}G（準優勝 ${fmt(DD_RUNNERUP_PRIZE)}G）。</div>
+          <div class="small muted">1年の締めくくり、冬の後に開催される一発勝負のノックアウト。1部と2部の16ギルドが1回戦→準々決勝→準決勝→決勝の4ラウンドで戦います。組み合わせはルーレットで決定。自分のギルドの試合はスキップ不可で観戦します。優勝ギルドには${icon("trophy", 12)} Dragon's Dreamトロフィーと賞金 ${fmt(DD_CHAMPION_PRIZE)}G（準優勝 ${fmt(DD_RUNNERUP_PRIZE)}G）。</div>
           ${state.tournament ? `<div class="dd-league-now"><div class="small">${state.tournament.year}年 ・ ${state.tournament.done ? `優勝：<b class="gold">${esc(state.tournament.champion != null ? state.tournament.teams[state.tournament.champion].name : "-")}</b>` : state.tournament.phase === "roulette" ? "組み合わせ抽選待ち" : state.tournament.phase === "ready" ? "開幕待ち" : "試合進行中"}</div><button class="btn btn-sm btn-primary" data-action="open_tournament">${icon("trophy", 13)}${state.tournament.done ? "トーナメント表を見る" : "トーナメントへ"}</button></div>` : `<div class="small muted mt8">記録はまだありません。</div>`}
         </section>
       </div>
@@ -8893,14 +9903,14 @@ function pageRelations() {
   const rels = Object.values(state.relations || {}).filter(r => ids.has(r.a) && ids.has(r.b) && (r.meetings > 0 || r.friend > 0 || r.rival > 0 || r.love > 0 || Object.keys(r.flags || {}).length));
   rels.sort((x, y) => (y.friend + y.trust + y.love - y.rival) - (x.friend + x.trust + x.love - x.rival));
   const sort = view.relationSort || "all";
-  const filtered = rels.filter(r => sort === "all" ? true : sort === "friend" ? (r.friend >= 30 || (r.flags && r.flags.friend)) : sort === "rival" ? r.rival >= 25 : sort === "love" ? (r.love >= 20 || (r.flags && r.flags.love)) : sort === "family" ? (r.flags && (r.flags.family || r.love >= 45)) || relationLabel(r, r.a, r.b) === "師弟" : true);
+  const filtered = rels.filter(r => sort === "all" ? true : sort === "friend" ? (r.friend >= 30 || (r.flags && r.flags.friend)) : sort === "rival" ? r.rival >= 25 : sort === "love" ? (r.love >= 20 || (r.flags && r.flags.love)) : sort === "married" ? !!(r.flags && r.flags.married) : sort === "family" ? (r.flags && (r.flags.family || r.love >= 45)) || relationLabel(r, r.a, r.b) === "師弟" : true);
   const counts = { all: rels.length, friend: rels.filter(r => r.friend >= 30).length, rival: rels.filter(r => r.rival >= 25).length, love: rels.filter(r => r.love >= 20).length };
-  const labels = [["all", "すべて"], ["friend", "友情"], ["rival", "確執"], ["family", "家族・師弟"], ["love", "恋"]];
+  const labels = [["all", "すべて"], ["friend", "友情"], ["rival", "確執"], ["family", "家族・師弟"], ["love", "恋"], ["married", "結婚"]];
   const cards = filtered.map(r => {
     const A = getAdv(r.a), B = getAdv(r.b); if (!A || !B) return "";
     const label = relationLabel(r, r.a, r.b);
     const inParty = state.party.includes(A.id) && state.party.includes(B.id);
-    const cls = label === "宿敵" ? "badge-red" : ["親友", "友人", "家族", "恋人"].includes(label) ? "badge-gold" : label === "ライバル" ? "badge-purple" : "badge-blue";
+    const cls = label === "宿敵" ? "badge-red" : ["親友", "友人", "家族", "恋人", "結婚"].includes(label) ? "badge-gold" : label === "ライバル" ? "badge-purple" : "badge-blue";
     return `<div class="rel-card">
       <div class="row" style="gap:6px">${portraitSVG(A, 40)}${portraitSVG(B, 40)}</div>
       <div class="grow rel-body" style="min-width:200px">
@@ -8908,11 +9918,11 @@ function pageRelations() {
         <div class="xs muted" style="margin-top:2px">${A.role === "support" ? "支援" : A.role === "tank" ? "盾" : "攻"}の${esc(A.given)} と ${B.role === "support" ? "支援" : B.role === "tank" ? "盾" : "攻"}の${esc(B.given)}・顔を合わせた遠征 ${r.meetings || 0}回</div>
         ${relationBars(r)}
       </div>
-      <div class="small muted" style="max-width:210px;line-height:1.65">${label === "宿敵" || label === "ライバル" ? "同じ戦場に立つと集中を乱し、連携が乱れることがあります。" : label === "恋人" || label === "親友" || label === "友人" ? "同じ戦場に立つと、追撃の連携が生まれやすくなります。" : label === "家族" || label === "師弟" ? "固い信頼で結ばれ、連携や契約更新に好影響を与えます。" : "遠征を共にするほど、友情や確執が育まれます。"}</div>
+      <div class="small muted" style="max-width:210px;line-height:1.65">${label === "宿敵" || label === "ライバル" ? "同じ戦場に立つと集中を乱し、連携が乱れることがあります。" : label === "結婚" ? "固い絆で結ばれた夫婦。他の団員と結婚することはもうできません。同じパーティーで戦うと夫婦連携《比翼》が発動します。" : label === "恋人" || label === "親友" || label === "友人" ? "同じ戦場に立つと、追撃の連携が生まれやすくなります。" : label === "家族" || label === "師弟" ? "固い信頼で結ばれ、連携や契約更新に好影響を与えます。" : "遠征を共にするほど、友情や確執が育まれます。"}</div>
     </div>`;
   }).join("");
   return `<div class="page">
-    <div class="page-head"><div><h2>人間関係</h2><p>冒険者たちは同じ遠征で顔を合わせるたびに、友情・信頼・確執・恋を育みます。性格や特性、共に生還したかどうかが関係の行方を左右します。</p></div><div class="head-actions"><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
+    <div class="page-head"><div><h2>人間関係</h2><p>冒険者たちは同じ遠征で顔を合わせるたびに、友情・信頼・確執・恋を育みます。性格や特性、共に生還したかどうかが関係の行方を左右します。信頼と恋が深まった男女は結婚し、信頼100の二人は特訓イベント、確執1〜99の二人は喧嘩イベントを起こすことがあります。前週のリーグ戦に勝利すると、10％で酒場の勝利の祝いイベントが、信頼1〜99の二人がいると10％で大事な武器を踏んづけたことから始まるイベントが、さらに10％で財布紛失をめぐるイベントが起こることがあります。</p></div><div class="head-actions"><button class="btn" data-action="nav" data-tab="party">${icon("shield", 15)}パーティー編成</button></div></div>
     <div class="stat-grid stat-grid-4" style="grid-template-columns:repeat(4,1fr)">
       <div class="stat-tile"><div class="label">記録された関係</div><div class="value">${counts.all}<small>組</small></div></div>
       <div class="stat-tile"><div class="label">友情を育んだ組</div><div class="value green">${counts.friend}<small>組</small></div></div>
@@ -9043,6 +10053,7 @@ function refreshModal() {
   else if (m.type === "poachResult") showPoachResult(m.result);
   else if (m.type === "dismissals") showDismissalModal();
   else if (m.type === "foundingIntro") openModal(foundingIntroHTML(), "wide founding-intro");
+  else if (m.type === "weeklyEvent") showWeeklyEventModal(m.after);
 }
 
 /* ---------- shared costs ---------- */
@@ -9547,7 +10558,7 @@ function showManualModal() {
       { icon: "coins", title: "財務", desc: "所持金、毎週の収入・支出・収支、最近の家計の推移を確認できます。所持金が-500Gを下回るとギルドは倒産します。評判やリーグの条件を満たすと後援者と契約でき、毎週支援を受けられます。" }
     ] },
     { name: "記録", sub: "冒険者たちの歩みを振り返る", items: [
-      { icon: "heart", title: "人間関係", desc: "同じ遠征を共にした団員のあいだに、友情・信頼・確執・恋が育ちます。仲が良いと連携が生まれやすく、確執があると集中が乱れることがあります。" },
+      { icon: "heart", title: "人間関係", desc: "同じ遠征を共にした団員のあいだに、友情・信頼・確執・恋が育ちます。仲が良いと連携が生まれやすく、確執があると集中が乱れることがあります。週の初めには、信頼100・恋50以上の男女が結婚するイベント、信頼100の二人がいっしょに特訓するイベント、確執1〜99の二人が喧嘩するイベントが起こることがあります。結婚した夫婦が同じパーティーで戦うと、専用の夫婦連携《比翼》で強力な追撃が発動します。前週のリーグ戦に勝利していると、10％で酒場の勝利の祝いイベントも起こります。また、信頼1〜99の二人がいると10％で、大事な武器を踏んづけたことから始まるイベントが起こることがあります。さらに10％で、団員の誰かが財布をなくし別の団員を疑う「財布がなくなった」イベントも起こります。" },
       { icon: "tree", title: "血統", desc: "英雄の子や弟子が酒場に現れることがあり、雇用すると家系図に新しい世代が加わります。一族の功績や継承の記録をここで振り返れます。" },
       { icon: "book", title: "年代記", desc: "リーグの勝敗、英雄の誕生と永眠、契約や継承など、実際にギルドで起きた出来事を時系列で残しています。カテゴリで絞り込んで振り返れます。" }
     ] }
@@ -11696,8 +12707,8 @@ function openDdTournament() {
     sub: root.querySelector(".ddt-sub"), reel: root.querySelector(".ddt-reel"), reelName: root.querySelector(".ddt-reel-name"),
     roll: root.querySelector(".ddt-roll"), rollNote: root.querySelector(".ddt-roll-note"), banner: root.querySelector(".ddt-banner"),
     bracket: root.querySelector(".ddt-bracket"), msg: root.querySelector(".ddt-msg"), go: root.querySelector(".ddt-go"), goWrap: root.querySelector(".ddt-go-wrap"),
-    skipBtn: root.querySelector(".ddt-skip"), cel: root.querySelector(".ddt-celebrate"), confetti: root.querySelector(".ddt-confetti"),
-    live: root.querySelector(".ddt-live"), flashEl: root.querySelector(".ddt-flash"),
+    skipBtn: root.querySelector(".ddt-skip"), closeBtn: root.querySelector(".ddt-close"), cel: root.querySelector(".ddt-celebrate"), confetti: root.querySelector(".ddt-confetti"),
+    live: root.querySelector(".ddt-live"), flashEl: root.querySelector(".ddt-flash"), watchingPlayer: false,
     timer: 0, rouletteTimer: 0, reelTimer: 0, confettiRaf: 0, flash: null, flashTimer: 0, liveTimer: 0, liveOutTimer: 0, sfxTimer: 0
   };
   root.addEventListener("click", ddOnClick);
@@ -11706,6 +12717,7 @@ function openDdTournament() {
 
 function ddCloseOverlay() {
   if (!ddUI) return;
+  if (ddPlayerMatchLocked(state && state.tournament)) return;
   clearTimeout(ddUI.timer); clearTimeout(ddUI.rouletteTimer); clearTimeout(ddUI.reelTimer); clearTimeout(ddUI.flashTimer); clearTimeout(ddUI.liveTimer); clearTimeout(ddUI.liveOutTimer); clearTimeout(ddUI.sfxTimer);
   if (ddUI.confettiRaf) cancelAnimationFrame(ddUI.confettiRaf);
   try { ddUI.root.remove(); } catch (err) { /* ignore */ }
@@ -11719,7 +12731,7 @@ function ddOnClick(e) {
   if (!btn) return;
   const act = btn.dataset.ddt;
   if (act === "skip") { e.preventDefault(); ddSkip(); }
-  else if (act === "close") { e.preventDefault(); ddCloseOverlay(); }
+  else if (act === "close") { e.preventDefault(); if (!ddPlayerMatchLocked(state && state.tournament)) ddCloseOverlay(); }
   else if (act === "go") { e.preventDefault(); ddGo(); }
   else if (act === "celebrate-close") { e.preventDefault(); ddBannerClose(); }
 }
@@ -11788,6 +12800,16 @@ function ddRouletteDone() {
 }
 
 /* ---------- match playback ---------- */
+function ddMatchHasPlayer(t, m) {
+  return !!(t && m && t.teams && ((m.a != null && t.teams[m.a] && t.teams[m.a].isPlayer) || (m.b != null && t.teams[m.b] && t.teams[m.b].isPlayer)));
+}
+/* 自ギルドの試合は観戦中・試合待ちのどちらでもスキップ／閉じるを禁止する */
+function ddPlayerMatchLocked(t) {
+  if (!t || t.done || t.phase !== "running") return false;
+  if (ddUI && ddUI.watchingPlayer) return true;
+  const pm = ddPending(t);
+  return !!(pm && ddMatchHasPlayer(t, pm.m));
+}
 function ddSchedule(delay) {
   if (!ddUI || !state || !state.tournament) return;
   clearTimeout(ddUI.timer);
@@ -11796,8 +12818,9 @@ function ddSchedule(delay) {
 function ddHideLive() {
   if (!ddUI) return;
   clearTimeout(ddUI.liveTimer); clearTimeout(ddUI.liveOutTimer);
+  ddUI.watchingPlayer = false;
   if (ddUI.live) { ddUI.live.hidden = true; ddUI.live.className = "ddt-live"; ddUI.live.innerHTML = ""; }
-  if (ddUI.root) ddUI.root.classList.remove("ddt-shake");
+  if (ddUI.root) { ddUI.root.classList.remove("ddt-shake"); ddUI.root.classList.remove("ddt-watching-me"); }
 }
 function ddFlash(color, alpha) {
   if (!ddUI || !ddUI.flashEl) return;
@@ -11831,10 +12854,15 @@ function ddShowLive(t, pm, m, involvesPlayer, playerWon) {
     <div class="ddt-live-crowd">${icon("users", 12)}<span>${esc(crowd)}</span>${involvesPlayer ? `<b class="ddt-live-res">${playerWon ? "勝利！" : "敗北…"}</b>` : ""}</div>`;
   liveEl.hidden = false;
   liveEl.classList.remove("in", "out"); void liveEl.offsetWidth; liveEl.classList.add("in");
+  ddUI.watchingPlayer = !!involvesPlayer;
+  if (ddUI.root) ddUI.root.classList.toggle("ddt-watching-me", !!involvesPlayer);
   clearTimeout(ddUI.liveTimer); clearTimeout(ddUI.liveOutTimer);
   ddUI.liveTimer = setTimeout(() => {
     if (!ddUI || !ddUI.live) return;
     ddUI.live.classList.remove("in"); ddUI.live.classList.add("out");
+    ddUI.watchingPlayer = false;
+    if (ddUI.root) ddUI.root.classList.remove("ddt-watching-me");
+    ddUpdateStatus();
     ddUI.liveOutTimer = setTimeout(() => { if (!ddUI || !ddUI.live) return; ddUI.live.hidden = true; ddUI.live.className = "ddt-live"; ddUI.live.innerHTML = ""; }, 220);
   }, involvesPlayer ? 1250 : 620);
   if (involvesPlayer) {
@@ -11852,7 +12880,7 @@ function ddPlayNext() {
   if (!pm) { ddFinish(t); ddRender(); ddFinishUI(); return; }
   const m = pm.m;
   const A0 = t.teams[m.a], B0 = t.teams[m.b];
-  const involvesPlayer = A0.isPlayer || B0.isPlayer;
+  const involvesPlayer = ddMatchHasPlayer(t, m);
   const pIdx = A0.isPlayer ? m.a : (B0.isPlayer ? m.b : -1);
   ddResolve(t, pm.ri, pm.mi);
   const playerWon = pIdx >= 0 && m.w === pIdx;
@@ -11899,6 +12927,7 @@ function ddSkip() {
   if (t.phase === "roulette") { ddStopRoulette(); ddRouletteDone(); return; }
   if (t.phase === "ready") { ddBegin(); return; }
   if (t.phase !== "running") return;
+  if (ddPlayerMatchLocked(t)) return;
   clearTimeout(ddUI.timer);
   ddHideLive(); clearTimeout(ddUI.sfxTimer);
   let pm = ddPending(t);
@@ -11981,9 +13010,15 @@ function ddUpdateStatus() {
   ddUI.msg.textContent = ddNextStatusText(t);
   ddUI.sub.textContent = `${t.year}年 冬 ／ 1部・2部 ${DD_TEAM_COUNT}ギルド`;
   ddUI.roll.classList.toggle("is-hidden", t.phase === "running" || t.phase === "done" ? false : false);
-  ddUI.skipBtn.hidden = !(t.phase === "roulette" || (t.phase === "running" && !t.done));
+  const locked = ddPlayerMatchLocked(t);
+  ddUI.skipBtn.hidden = locked || !(t.phase === "roulette" || (t.phase === "running" && !t.done));
   ddUI.skipBtn.title = t.phase === "roulette" ? "ルーレット抽選を最後まで進める" : "自分のギルドの試合以外をスキップ";
   ddUI.skipBtn.innerHTML = t.phase === "roulette" ? "抽選をスキップ" : (t.phase === "running" ? `<span class="ddt-skip-long">自分の試合以外</span>スキップ` : "スキップ");
+  if (ddUI.closeBtn) {
+    ddUI.closeBtn.disabled = locked;
+    ddUI.closeBtn.setAttribute("aria-disabled", locked ? "true" : "false");
+    ddUI.closeBtn.title = locked ? "自分のギルドの試合を観戦中は閉じられません" : "閉じる";
+  }
   if (t.phase === "ready") {
     ddUI.goWrap.hidden = false; ddUI.go.hidden = false; ddUI.go.textContent = "トーナメント開幕";
   } else if (t.phase === "done") {
@@ -12007,7 +13042,7 @@ function ddRender() {
   } else if (t.phase === "ready") {
     ddUI.reel.classList.add("is-lock"); ddUI.reel.classList.remove("is-champ");
     ddUI.reelName.textContent = "組み合わせ決定";
-    ddUI.rollNote.textContent = "1回戦から決勝まで一発勝負。自分のギルドの試合は見届け、それ以外はスキップできます。";
+    ddUI.rollNote.textContent = "1回戦から決勝まで一発勝負。自分のギルドの試合はスキップできません（自動で観戦）。それ以外の試合はスキップできます。";
   } else if (t.phase === "running") {
     ddUI.roll.hidden = true;
   } else if (t.phase === "done") {
@@ -12527,6 +13562,7 @@ function chooseGuildLeader(id) {
   return true;
 }
 function continueAfterReport() {
+  if (state && Array.isArray(state.pendingWeekEvents) && state.pendingWeekEvents.length) { showWeeklyEventModal("continue"); return; }
   if (state && state.tournament && !state.tournament.done && state.lastReport && state.lastReport.seasonEnd && state.lastReport.seasonEnd.ddTournament) { openDdTournament(); return; }
   view.tab = state.gameOver ? "home" : "prep"; if (state) syncPrep(); render({ top: true });
 }
@@ -12619,7 +13655,10 @@ function finishModalClose(m) {
     continueAfterReport();
     return;
   }
-  if (m && m.type === "report" && pendingContractCount() > 0) { showContractNegotiationModal(null); return; }
+  if (m && m.type === "report") {
+    if (pendingContractCount() > 0) { showContractNegotiationModal(null); return; }
+    if (state && Array.isArray(state.pendingWeekEvents) && state.pendingWeekEvents.length) { showWeeklyEventModal("close"); return; }
+  }
 }
 function fireAdv(id) {
   const a = getAdv(id); if (!a || a.status !== "active") return;
@@ -12928,7 +13967,7 @@ function handleClick(e) {
   const el = e.target.closest("[data-action]");
   if (!el) return;
   const action = el.dataset.action;
-  if (action === "modal_backdrop") { if (e.target === el) { const m = view.modal; if (m && m.type === "contract") return; closeModal(); finishModalClose(m); } return; }
+  if (action === "modal_backdrop") { if (e.target === el) { const m = view.modal; if (m && (m.type === "contract" || m.type === "weeklyEvent")) return; closeModal(); finishModalClose(m); } return; }
   if (el.disabled) return;
   const id = el.dataset.id, div = el.dataset.div != null ? Number(el.dataset.div) : null, value = el.dataset.value, key = el.dataset.key;
   switch (action) {
@@ -12942,6 +13981,26 @@ function handleClick(e) {
     }
     case "go_prep": closeModal(); view.tab = "prep"; if (state) syncPrep(); render({ top: true }); break;
     case "close_modal": { const m = view.modal; closeModal(); finishModalClose(m); break; }
+    case "weekly_event_choice": {
+      const m = view.modal;
+      if (!m || m.type !== "weeklyEvent") break;
+      const ev = state && Array.isArray(state.pendingWeekEvents) ? state.pendingWeekEvents[0] : null;
+      if (!ev) break;
+      if (ev.kind === "quarrel") resolveWeeklyQuarrel(ev, el.dataset.choice || "ignore", m.after || "continue");
+      else if (ev.kind === "training") resolveWeeklyTraining(ev, el.dataset.choice || "normal", m.after || "continue");
+      else if (ev.kind === "victory") resolveVictoryEvent(ev, el.dataset.choice || "cancel", m.after || "continue");
+      else if (ev.kind === "weapon") resolveWeaponIncident(ev, el.dataset.choice || "ignore", m.after || "continue");
+      else if (ev.kind === "wallet") resolveWalletIncident(ev, el.dataset.choice || "ignore", m.after || "continue");
+      break;
+    }
+    case "weekly_event_continue": {
+      const m = view.modal;
+      if (!m || m.type !== "weeklyEvent") break;
+      const ev = state && Array.isArray(state.pendingWeekEvents) ? state.pendingWeekEvents[0] : null;
+      if (ev && ev.kind !== "marriage" && !ev.resolved) break;
+      finishWeeklyEvent(m.after || "continue");
+      break;
+    }
     case "league_ceremony_close": { closeLeagueCeremony(); break; }
     case "founding_intro_done": {
       const pick = view.foundingLeaderId;
@@ -13154,7 +14213,7 @@ function handleKeydown(e) {
   if (e.key === "Escape" && theaterActive()) { thFinish(); return; }
   if (e.key === "Escape" && document.getElementById("modalRoot").classList.contains("open")) {
     const m = view.modal;
-    if (m && m.type === "contract") return;
+    if (m && (m.type === "contract" || m.type === "weeklyEvent")) return;
     closeModal(); finishModalClose(m);
   }
 }
